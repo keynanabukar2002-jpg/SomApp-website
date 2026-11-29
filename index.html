@@ -1,170 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="so">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English 10,000 Words</title>
+<meta name="theme-color" content="#155eef">
+<title>Keynaan English Speaking</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:15px;
- background:#F4ECE1;
- color:#493A2D;
- font-family:Arial,sans-serif
-}
-.container{max-width:650px;margin:auto}
-header{text-align:center;padding:20px 5px}
-header h1{font-size:24px;margin:0}
-header p{color:#806448}
-.card{
- background:white;padding:16px;
- border-radius:14px;margin-bottom:15px
-}
-.sections{
- display:grid;grid-template-columns:repeat(5,1fr);gap:8px
-}
-button{
- border:0;border-radius:8px;padding:12px;
- cursor:pointer;font-weight:bold
-}
-.sections button{background:#F4ECE1;color:#493A2D}
-.sections button.active{background:#806448;color:white}
-input{
- width:100%;padding:13px;
- border:1px solid #D7C5B1;border-radius:9px;
- margin-bottom:15px;font-size:15px
-}
-.info{display:flex;justify-content:space-between;
- color:#806448;font-size:14px;margin-bottom:12px}
-.word{padding:13px 0;border-bottom:1px solid #EEE5DA}
-.wordtop{display:flex;justify-content:space-between;gap:8px}
-.english{font-weight:bold}
-.somali{color:#806448;text-align:right}
-.small{font-size:13px;color:#988675;margin-top:5px}
-.example{font-size:13px;margin-top:6px;color:#65513E}
-.navigation{display:flex;justify-content:space-between;margin-top:18px}
-.navigation button{background:#806448;color:white}
-.navigation button:disabled{opacity:.35}
+:root{--blue:#155eef;--blue2:#0b3ea8;--ink:#17233c;--muted:#68758b;--bg:#f4f7fc;--white:#fff;--line:#e5eaf3;--green:#15966a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.app{max-width:480px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:84px}
+header{background:linear-gradient(135deg,#155eef,#347cf6);color:white;padding:22px 19px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:800;font-size:18px;letter-spacing:.2px}.pill{font-size:11px;background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:6px 10px}
+header h1{font-size:25px;line-height:1.2;margin:23px 0 6px}header p{margin:0;color:#e6eeff;font-size:13px}
+.progressbox{margin-top:19px;background:#ffffff20;border-radius:15px;padding:12px}.progressrow{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.track{height:8px;border-radius:10px;background:#ffffff45;overflow:hidden}.fill{height:100%;background:#fff;border-radius:10px;width:0}
+main{padding:17px}.screen{display:none}.screen.active{display:block}.sectiontitle{font-size:18px;font-weight:800;margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel,.item{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #1c3c7210}
+.tile{min-height:112px;cursor:pointer}.tile .emoji{font-size:25px}.tile b{display:block;margin-top:8px}.tile small{color:var(--muted)}
+.panel{margin-bottom:13px}.muted{color:var(--muted);font-size:13px}.big{font-size:22px;font-weight:800;margin:7px 0}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:#eaf1ff;color:var(--blue)}.btn.green{background:var(--green)}.btn.full{width:100%}.btn:active{transform:scale(.98)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.word{font-size:22px;font-weight:800}.translation{font-size:15px;color:var(--muted);margin:3px 0 12px}.list{display:grid;gap:10px}.item{padding:13px}.item .row{align-items:flex-start}.tag{font-size:11px;background:#edf3ff;color:var(--blue);padding:5px 8px;border-radius:20px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#7b879b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--blue);font-weight:800}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white;margin:7px 0}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;cursor:pointer}.answer.correct{border-color:#15966a;background:#eafaf3}.answer.wrong{border-color:#dc4545;background:#fff0f0}
+.note{background:#fff8e8;border:1px solid #f3dfb4;border-radius:12px;padding:11px;color:#77561b;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#8994a7;font-size:11px;padding:12px}
 </style>
 </head>
 <body>
-<div class="container">
-
+<div class="app">
 <header>
-<h1>ENGLISH 10,000 WORDS</h1>
-<p>Learn English • Somali Translation</p>
+ <div class="top"><div class="logo">🔵 Keynaan English</div><div class="pill">OFFLINE • FREE</div></div>
+ <h1>Ku hadal English<br>maalin kasta!</h1>
+ <p>Casharro Somali ku sharaxan · Bilow heerkaaga maanta</p>
+ <div class="progressbox">
+  <div class="progressrow"><span>Horumarkaaga</span><b id="progressText">0 / 180 maalmood</b></div>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+ </div>
 </header>
+<main>
+<section class="screen active" id="home">
+ <div class="sectiontitle">Maanta maxaad baranaysaa?</div>
+ <div class="grid">
+  <div class="tile" onclick="show('words')"><div class="emoji">📚</div><b>English Words</b><small>Erayo iyo macnahooda</small></div>
+  <div class="tile" onclick="show('speak')"><div class="emoji">🗣️</div><b>Speaking</b><small>Ku celceli jumlado</small></div>
+  <div class="tile" onclick="show('conversation')"><div class="emoji">💬</div><b>Conversation</b><small>Wadahadal maalinle ah</small></div>
+  <div class="tile" onclick="show('quiz')"><div class="emoji">📝</div><b>Imtixaan</b><small>Tijaabi aqoontaada</small></div>
+ </div>
+ <div class="sectiontitle" style="margin-top:20px">Casharka maanta</div>
+ <div class="panel">
+  <div class="tag">DAY 1 · BEGINNER</div>
+  <div class="big">Introducing yourself</div>
+  <div class="muted">Baro sida aad naftaada English ugu soo bandhigi lahayd.</div>
+  <button class="btn full" style="margin-top:13px" onclick="show('speak')">Bilow casharka</button>
+ </div>
+ <div class="note">Talo: Maalin kasta 20 daqiiqo ku celceli. Eray kasta cod dheer ku akhri, kadibna isku day inaad jumlad ku isticmaasho.</div>
+</section>
 
-<div class="card">
-<h3>Choose Section</h3>
-<div class="sections" id="sections"></div>
+<section class="screen" id="words">
+ <div class="sectiontitle">📚 Erayada English-ka</div>
+ <p class="muted">Taabo 🔊 si aad u maqasho dhawaaqa erayga.</p>
+ <input id="wordSearch" placeholder="Raadi eray... (tusaale: water)" oninput="renderWords()">
+ <div class="list" id="wordList"></div>
+</section>
+
+<section class="screen" id="speak">
+ <div class="sectiontitle">🗣️ Speaking Practice</div>
+ <div class="panel">
+  <div class="tag">LESSON 1</div>
+  <div class="word">My name is Keynaan.</div>
+  <div class="translation">Magacaygu waa Keynaan.</div>
+  <div class="row"><button class="btn" onclick="say('My name is Keynaan.')">🔊 Dhageyso</button><button class="btn secondary" onclick="markLearned()">✓ Waan ku celceliyey</button></div>
+ </div>
+ <div class="list" id="phraseList"></div>
+ <div class="note">Codka waxaa akhrinaya codka English-ka ee ku jira telefoonkaaga. Haddii telefoonkaagu uusan haysan cod English oo la soo dejiyey, fur Settings-ka telefoonka oo ka soo dejiso English Text-to-Speech voice. Codka qaar wuxuu u baahan karaa internet.</div>
+</section>
+
+<section class="screen" id="conversation">
+ <div class="sectiontitle">💬 Conversation</div>
+ <div class="panel">
+  <div class="tag">GREETINGS · SALAANTA</div>
+  <p><b>A:</b> Hello! How are you?</p><p class="muted">Salaan! Sidee tahay?</p>
+  <button class="btn secondary" onclick="say('Hello! How are you?')">🔊 Dhageyso A</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <p><b>B:</b> I am fine, thank you. And you?</p><p class="muted">Waan fiicanahay, mahadsanid. Adiguna?</p>
+  <button class="btn secondary" onclick="say('I am fine, thank you. And you?')">🔊 Dhageyso B</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <p><b>A:</b> I am good. What is your name?</p><p class="muted">Waan fiicanahay. Magacaa?</p>
+  <button class="btn secondary" onclick="say('I am good. What is your name?')">🔊 Dhageyso A</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <p><b>B:</b> My name is Keynaan.</p><p class="muted">Magacaygu waa Keynaan.</p>
+  <button class="btn secondary" onclick="say('My name is Keynaan.')">🔊 Dhageyso B</button>
+ </div>
+</section>
+
+<section class="screen" id="quiz">
+ <div class="sectiontitle">📝 Imtixaankaaga</div>
+ <div class="panel">
+  <div class="muted" id="quizCount">Su'aal 1 / 5</div>
+  <div class="big" id="question">“Water” micnaheedu waa maxay?</div>
+  <div id="answers"></div>
+  <div id="feedback" class="muted"></div>
+  <button class="btn full" id="nextBtn" style="display:none;margin-top:12px" onclick="nextQuestion()">Su'aasha xigta</button>
+ </div>
+</section>
+
+<section class="screen" id="plan">
+ <div class="sectiontitle">📅 Qorshaha 6-da bilood</div>
+ <div class="panel"><b>Bisha 1–2: Aasaaska</b><p class="muted">Erayo, salaanta, isbarashada iyo jumlado fudud.</p></div>
+ <div class="panel"><b>Bisha 3–4: Wadahadal</b><p class="muted">Su'aalo iyo jawaabo, waxbarasho, qoys iyo nolol maalmeed.</p></div>
+ <div class="panel"><b>Bisha 5–6: Hadal firfircoon</b><p class="muted">Sheeko gaaban, fikrad dhiibasho iyo wada sheekaysi dheer.</p></div>
+ <div class="panel"><b>Hadafkaaga</b><p class="muted">180 maalmood oo tababar joogto ah. Horumarkaaga waxaa lagu kaydinayaa qalabkaaga.</p><button class="btn green full" onclick="completeDay()">✓ Maanta waan wax bartay</button><p class="muted" id="dayMessage"></p></div>
+</section>
+</main>
+<footer>Keynaan English Speaking · Casharrada aasaasiga ah waxay ku shaqeeyaan offline.</footer>
+<nav>
+ <button class="active" data-screen="home" onclick="show('home')"><span>🏠</span>Home</button>
+ <button data-screen="words" onclick="show('words')"><span>📚</span>Words</button>
+ <button data-screen="speak" onclick="show('speak')"><span>🎤</span>Speak</button>
+ <button data-screen="conversation" onclick="show('conversation')"><span>💬</span>Chat</button>
+ <button data-screen="plan" onclick="show('plan')"><span>📅</span>Plan</button>
+</nav>
 </div>
-
-<div class="card">
-<input id="search" placeholder="Search English or Somali..."
-oninput="searchWords()">
-
-<div class="info">
-<span id="sectionTitle">Section 1</span>
-<span id="pageInfo">Page 1 / 20</span>
-</div>
-
-<div id="wordList"></div>
-
-<div class="navigation">
-<button id="prev" onclick="move(-1)">← Previous</button>
-<button id="next" onclick="move(1)">Next →</button>
-</div>
-</div>
-</div>
-
 <script>
-// 10 eray oo tusaale ah.
-// Ku dar erayada kale array-gan si aad u buuxiso 10,000.
-
-const words = [
-["Business","Ganacsi","Biznis","Business is important.","Ganacsigu waa muhiim."],
-["Management","Maamul","Manijmant","Good management helps a company.","Maamul wanaagsan wuxuu caawiyaa shirkad."],
-["Profit","Faa'iido","Profit","The company makes a profit.","Shirkaddu faa'iido ayay samaysaa."],
-["Loss","Khasaare","Loos","The business made a loss.","Ganacsigu khasaare ayuu galay."],
-["Revenue","Dakhli","Revinyuu","Revenue increased this year.","Dakhliga ayaa kordhay sanadkan."],
-["Market","Suuq","Maarkit","The market is growing.","Suuqu wuu korayaa."],
-["Customer","Macmiil","Kastamar","The customer bought a product.","Macmiilku badeeco ayuu iibsaday."],
-["Product","Badeeco","Prodakt","This product is useful.","Badeecadani waa faa'iido."],
-["Company","Shirkad","Kampani","The company employs workers.","Shirkaddu shaqaale ayay qortaa."],
-["Investment","Maalgelin","Investmant","Investment supports business growth.","Maalgelintu waxay taageertaa kobaca ganacsiga."]
+const words=[
+["Hello","Salaan"],["Goodbye","Nabadgelyo"],["Please","Fadlan"],["Thank you","Mahadsanid"],["Water","Biyo"],["Food","Cunto"],["House","Guri"],["School","Iskuul"],["Book","Buug"],["Friend","Saaxiib"],["Family","Qoys"],["Mother","Hooyo"],["Father","Aabbe"],["Student","Arday"],["Teacher","Macallin"],["Learn","Baro"],["Speak","Hadal"],["Listen","Dhageyso"],["Understand","Faham"],["Work","Shaqo"],["Eat","Cun"],["Drink","Cab"],["Go","Tag"],["Come","Kaalay"],["Read","Akhri"],["Write","Qor"],["Good","Wanaagsan"],["Bad","Xun"],["Happy","Faraxsan"],["Today","Maanta"],["Tomorrow","Berri"],["Yesterday","Shalay"],["What","Maxay"],["Where","Xaggee"],["When","Goorma"],["Why","Sababtee"],["How","Sidee"],["Who","Yaa"],["I","Aniga"],["You","Adiga"]
 ];
-
-let section=1;
-let page=1;
-let filtered=null;
-
-const sectionBox=document.getElementById("sections");
-
-for(let i=1;i<=50;i++){
- const b=document.createElement("button");
- b.textContent=i;
- b.onclick=()=>{
-  section=i;page=1;filtered=null;
-  document.getElementById("search").value="";
-  render();
- };
- b.id="s"+i;
- sectionBox.appendChild(b);
-}
-
-function move(n){
- if(filtered!==null)return;
- page=Math.max(1,Math.min(20,page+n));
- render();
-}
-
-function render(){
- document.querySelectorAll(".sections button")
- .forEach(b=>b.classList.remove("active"));
- document.getElementById("s"+section).classList.add("active");
-
- document.getElementById("sectionTitle").textContent=
- "Section "+section;
- document.getElementById("pageInfo").textContent=
- "Page "+page+" / 20";
-
- let data=filtered!==null?filtered:
- words.slice((page-1)*10,page*10);
-
- let html="";
- if(data.length===0){
-  html="<p>No words found.</p>";
- }
-
- data.forEach((w,i)=>{
- html+=`
- <div class="word">
-  <div class="wordtop">
-   <span class="english">${i+1}. ${w[0]}</span>
-   <span class="somali">${w[1]}</span>
-  </div>
-  <div class="small">Pronunciation: ${w[2]}</div>
-  <div class="example">${w[3]}<br>${w[4]}</div>
- </div>`;
- });
-
- document.getElementById("wordList").innerHTML=html;
- document.getElementById("prev").disabled=page===1||filtered!==null;
- document.getElementById("next").disabled=page===20||filtered!==null;
-}
-
-function searchWords(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- if(!q){filtered=null;render();return;}
- filtered=words.filter(w=>w.some(x=>x.toLowerCase().includes(q)));
- render();
- document.getElementById("pageInfo").textContent=
- filtered.length+" results";
-}
-
-render();
+const phrases=[
+["I am a student.","Waxaan ahay arday."],["I live in Somalia.","Waxaan ku noolahay Soomaaliya."],["I want to learn English.","Waxaan rabaa inaan barto English."],["I don't understand.","Ma fahmin."],["Please speak slowly.","Fadlan si tartiib ah u hadal."],["Can you help me?","Ma i caawin kartaa?"],["What is your name?","Magacaa?"],["How old are you?","Immisa jir ayaad tahay?"],["Where do you live?","Xaggee ku nooshahay?"],["I am learning every day.","Maalin kasta wax baan baranayaa."] 
+];
+function say(text){if(!('speechSynthesis'in window)){alert('Telefoonkaagu ma taageerayo akhrinta codka.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.83;speechSynthesis.speak(u)}
+function renderWords(){let q=(document.getElementById('wordSearch')?.value||'').toLowerCase();let list=document.getElementById('wordList');if(!list)return;list.innerHTML='';words.filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(q)).forEach(w=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="row"><div><div class="word">${w[0]}</div><div class="translation">${w[1]}</div></div><button class="btn secondary">🔊</button></div>`;d.querySelector('button').onclick=()=>say(w[0]);list.appendChild(d)})}
+function renderPhrases(){let el=document.getElementById('phraseList');el.innerHTML='';phrases.forEach(p=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="word" style="font-size:17px">${p[0]}</div><div class="translation">${p[1]}</div><button class="btn secondary">🔊 Dhageyso</button>`;d.querySelector('button').onclick=()=>say(p[0]);el.appendChild(d)})}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='words')renderWords()}
+function markLearned(){alert('Aad baad u fiican tahay! Ku celi jumladda dhowr jeer.')}
+let quiz=[{q:'“Water” micnaheedu waa maxay?',a:['Biyo','Cunto','Guri'],c:0},{q:'“Thank you” waxaa loola jeedaa?',a:['Nabadgelyo','Mahadsanid','Fadlan'],c:1},{q:'“I am a student” waa?',a:['Waxaan ahay macallin','Waxaan ahay arday','Waxaan ahay shaqaale'],c:1},{q:'“Speak” micnaheedu waa?',a:['Hadal','Qor','Akhri'],c:0},{q:'“Good morning” waa?',a:['Habeen wanaagsan','Subax wanaagsan','Galab wanaagsan'],c:1}];let qi=0,score=0,answered=false;
+function drawQuiz(){let q=quiz[qi];document.getElementById('quizCount').textContent=`Su'aal ${qi+1} / ${quiz.length}`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').style.display='none';answered=false;let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;if(i===q.c){score++;b.classList.add('correct');document.getElementById('feedback').textContent='Sax! Aad baad u fiican tahay.'}else{b.classList.add('wrong');document.getElementById('feedback').textContent='Jawaabta saxda ah: '+q.a[q.c]}document.getElementById('nextBtn').style.display='block';document.getElementById('nextBtn').textContent=qi===quiz.length-1?'Dhamee imtixaanka':'Su'aasha xigta'};box.appendChild(b)})}
+function nextQuestion(){if(qi<quiz.length-1){qi++;drawQuiz()}else{document.getElementById('question').textContent=`Waad dhamaysay! Natiijadaadu waa ${score}/${quiz.length}.`;document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent='Ku celi casharka si aad u sii fiicnaato.';document.getElementById('nextBtn').textContent='Mar kale';document.getElementById('nextBtn').onclick=()=>{qi=0;score=0;document.getElementById('nextBtn').onclick=nextQuestion;drawQuiz()}}}
+function getDays(){return Number(localStorage.getItem('kes_days')||0)}
+function updateProgress(){let n=getDays();document.getElementById('progressText').textContent=`${n} / 180 maalmood`;document.getElementById('progressFill').style.width=Math.min(100,n/180*100)+'%'}
+function completeDay(){let n=getDays();if(n<180){n++;localStorage.setItem('kes_days',n)}updateProgress();document.getElementById('dayMessage').textContent=`Wanaagsan! Waxaad dhammaysay ${n} maalmood.`}
+renderPhrases();drawQuiz();updateProgress();
 </script>
 </body>
 </html>

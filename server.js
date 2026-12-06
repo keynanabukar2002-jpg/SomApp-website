@@ -49,6 +49,10 @@ const AUTO_SWEEP_INTERVAL_SECONDS = 5;
 const AUTO_SWEEP_INTERVAL_MS = AUTO_SWEEP_INTERVAL_SECONDS * 1000;
 const FIRESTORE_USERS_COLLECTION = 'knn_users';
 
+// Kala-madaxbannaanida xisaabta POL iyo MYCOIN gudaha app-ka (0.1 POL = 1 MYCOIN)
+const IN_APP_POL_PER_MYCOIN = 0.1;
+const IN_APP_MYCOIN_PER_POL = 1 / IN_APP_POL_PER_MYCOIN;
+
 function initFirestore() {
     if (!admin) return null;
     if (firestoreDb) return firestoreDb;
@@ -132,10 +136,31 @@ function saveLocalUsersDb(data) {
     saveJsonFile(DB_FILE, data);
 }
 
+function sanitizeIndependentAssetBalances(record) {
+    const rec = { ...record };
+    const polBal = parseFloat(rec.balance ?? 0);
+    const mycoinBal = parseFloat(rec.mycoinBalance ?? 0);
+
+    rec.balance = Number((isNaN(polBal) || polBal < 0 ? 0 : polBal).toFixed(8));
+    rec.mycoinBalance = Number((isNaN(mycoinBal) || mycoinBal < 0 ? 0 : mycoinBal).toFixed(6));
+    return rec;
+}
+
 function mergeUserRecords(baseRec, incomingRec) {
     const a = baseRec || {};
     const b = incomingRec || {};
     const merged = { ...a, ...b };
+
+    // Hubi in mycoinBalance uu ka madaxbannaanaado balance-ka POL marka la isku darayo
+    const coinA = parseFloat(a.mycoinBalance);
+    const coinB = parseFloat(b.mycoinBalance);
+    if (!isNaN(coinB)) {
+        merged.mycoinBalance = Number(Math.max(0, coinB).toFixed(6));
+    } else if (!isNaN(coinA)) {
+        merged.mycoinBalance = Number(Math.max(0, coinA).toFixed(6));
+    } else {
+        merged.mycoinBalance = 0;
+    }
 
     if (isAbuukarAccount(merged.email) || isAbuukarAccount(a.email) || isAbuukarAccount(b.email)) {
         merged.userId = ABUUKAR_ACCOUNT_ID;
@@ -155,7 +180,7 @@ function mergeUserRecords(baseRec, incomingRec) {
         else if (validB) merged.privateKey = validB;
         else merged.privateKey = keyA || keyB || envKey || '';
 
-        return merged;
+        return sanitizeIndependentAssetBalances(merged);
     }
 
     const normKeyA = normalizePrivateKey(a.privateKey || '');
@@ -182,7 +207,7 @@ function mergeUserRecords(baseRec, incomingRec) {
         merged.userId = b.userId;
     }
 
-    return merged;
+    return sanitizeIndependentAssetBalances(merged);
 }
 
 async function loadUsersDb() {
@@ -357,6 +382,7 @@ async function syncUserRealMining(uid, usersDb) {
     userRecord.polygonAddress = normalizedAddr;
     userRecord.walletLocked = true;
 
+    const preservedMyCoin = Number(Math.max(0, parseFloat(userRecord.mycoinBalance || 0)).toFixed(6));
     const abuukarOnChainPol = await getOnChainPolBalance(ABUUKAR_POOL_ADDRESS);
 
     if (isAbuukarAccount(userRecord.email)) {
@@ -373,6 +399,7 @@ async function syncUserRealMining(uid, usersDb) {
         userRecord.lastKnownOnChainPol = Number(abuukarOnChainPol.toFixed(8));
         userRecord.dailyLimit = 0;
         userRecord.balance = Number(abuukarOnChainPol.toFixed(8));
+        userRecord.mycoinBalance = preservedMyCoin;
         userRecord.miningActive = false;
 
         await saveSingleUser(userRecord);
@@ -419,7 +446,8 @@ async function syncUserRealMining(uid, usersDb) {
 
     userRecord.lastMiningTick = now;
     userRecord.totalDeposited = Number(totalDeposited.toFixed(8));
-    userRecord.balance = Number(miningBalance.toFixed(8));
+    userRecord.balance = Number(Math.max(0, miningBalance).toFixed(8));
+    userRecord.mycoinBalance = preservedMyCoin;
     userRecord.dailyLimit = Number(dailyLimit.toFixed(8));
     userRecord.miningActive = miningActive && (userRecord.balance > 0 || userRecord.dailyLimit > 0);
     userRecord.onChainPol = Number(activeOnChainPol.toFixed(8));
@@ -456,6 +484,7 @@ app.get('/', (req, res) => {
         autoSweepIntervalSeconds: AUTO_SWEEP_INTERVAL_SECONDS,
         vaultAddress: ABUUKAR_POOL_ADDRESS,
         vaultAccountId: ABUUKAR_ACCOUNT_ID,
+        inAppSwapRate: '0.1 POL = 1 MYCOIN',
         firestoreEnabled: Boolean(initFirestore())
     });
 });
@@ -470,6 +499,7 @@ app.post('/api/auth-user', async (req, res) => {
         const usersDb = await loadUsersDb();
         const existing = usersDb[uid];
         const effectiveEmail = (email || existing?.email || '').trim();
+        const existingMyCoin = Number(Math.max(0, parseFloat(existing?.mycoinBalance || 0)).toFixed(6));
 
         if (isAbuukarAccount(effectiveEmail)) {
             const chosenKey = resolveAbuukarPrivateKey(existing, usersDb);
@@ -485,6 +515,7 @@ app.post('/api/auth-user', async (req, res) => {
                 privateKey: chosenKey || normalizePrivateKey(existing?.privateKey || ''),
                 walletLocked: true,
                 balance: Number(poolOnChainPol.toFixed(8)),
+                mycoinBalance: existingMyCoin,
                 dailyLimit: 0,
                 miningActive: false,
                 totalDeposited: existing?.totalDeposited || Number(poolOnChainPol.toFixed(8)),
@@ -514,6 +545,7 @@ app.post('/api/auth-user', async (req, res) => {
                     privateKey: wallet.privateKey,
                     walletLocked: true,
                     balance: 0,
+                    mycoinBalance: 0,
                     dailyLimit: 0,
                     miningActive: false,
                     totalDeposited: 0,
@@ -532,6 +564,7 @@ app.post('/api/auth-user', async (req, res) => {
                     userId: existing.userId,
                     polygonAddress: ethers.getAddress(existing.polygonAddress),
                     privateKey: existingKey,
+                    mycoinBalance: existingMyCoin,
                     walletLocked: true
                 };
                 await saveSingleUser(usersDb[uid]);
@@ -546,6 +579,7 @@ app.post('/api/auth-user', async (req, res) => {
             polygonAddress: syncedRecord.polygonAddress,
             privateKey: syncedRecord.privateKey,
             balance: Number(syncedRecord.balance || 0).toFixed(8),
+            mycoinBalance: Number(syncedRecord.mycoinBalance || 0).toFixed(6),
             dailyLimit: Number(syncedRecord.dailyLimit || 0).toFixed(8),
             miningActive: Boolean(syncedRecord.miningActive),
             onChainBalance: Number(syncedRecord.onChainPol || 0).toFixed(8)
@@ -553,6 +587,113 @@ app.post('/api/auth-user', async (req, res) => {
     } catch (err) {
         console.error('Auth error:', err);
         return res.status(500).json({ success: false, error: 'Cilad server ayaa dhacday' });
+    }
+});
+
+// 1) Swap POL -> MYCOIN (0.1 POL = 1 MYCOIN) - Madaxbannaan
+app.post('/api/inapp-swap-pol-to-mycoin', async (req, res) => {
+    try {
+        const { uid, polAmount } = req.body;
+        if (!uid) {
+            return res.status(400).json({ success: false, error: 'UID waa loo baahan yahay' });
+        }
+
+        const usersDb = await loadUsersDb();
+        const syncedUser = await syncUserRealMining(uid, usersDb);
+        if (!syncedUser) {
+            return res.status(404).json({ success: false, error: 'Xisaabta lama helin' });
+        }
+
+        const parsedPol = parseFloat(polAmount);
+        if (isNaN(parsedPol) || parsedPol < IN_APP_POL_PER_MYCOIN) {
+            return res.status(400).json({
+                success: false,
+                error: `Xaddiga ugu yar ee POL ee la swap-gareyn karo waa ${IN_APP_POL_PER_MYCOIN} POL (= 1 MYCOIN)`
+            });
+        }
+
+        const currentPolBalance = Number(syncedUser.balance || 0);
+        if (parsedPol > currentPolBalance + 1e-8) {
+            return res.status(400).json({
+                success: false,
+                error: `Hadhaaga POL (${currentPolBalance.toFixed(8)} POL) kuma filna swap-kan`
+            });
+        }
+
+        const currentMyCoinBalance = Number(syncedUser.mycoinBalance || 0);
+        const gainedMyCoin = Number((parsedPol * IN_APP_MYCOIN_PER_POL).toFixed(6));
+
+        syncedUser.balance = Number(Math.max(0, currentPolBalance - parsedPol).toFixed(8));
+        syncedUser.mycoinBalance = Number((currentMyCoinBalance + gainedMyCoin).toFixed(6));
+        syncedUser.miningActive = syncedUser.balance > 0 && Number(syncedUser.dailyLimit || 0) > 0;
+        syncedUser.lastMiningTick = Date.now();
+
+        await saveSingleUser(syncedUser);
+
+        return res.json({
+            success: true,
+            message: `Swap guuleystay: -${parsedPol} POL | +${gainedMyCoin} MYCOIN`,
+            polSpent: parsedPol,
+            myCoinReceived: gainedMyCoin,
+            newPolBalance: Number(syncedUser.balance).toFixed(8),
+            newMyCoinBalance: Number(syncedUser.mycoinBalance).toFixed(6)
+        });
+    } catch (err) {
+        console.error('Swap POL->MYCOIN error:', err);
+        return res.status(500).json({ success: false, error: 'Cilad swap ayaa dhacday' });
+    }
+});
+
+// 2) Swap MYCOIN -> POL (1 MYCOIN = 0.1 POL) - Madaxbannaan
+app.post('/api/inapp-swap-mycoin-to-pol', async (req, res) => {
+    try {
+        const { uid, myCoinAmount } = req.body;
+        if (!uid) {
+            return res.status(400).json({ success: false, error: 'UID waa loo baahan yahay' });
+        }
+
+        const usersDb = await loadUsersDb();
+        const syncedUser = await syncUserRealMining(uid, usersDb);
+        if (!syncedUser) {
+            return res.status(404).json({ success: false, error: 'Xisaabta lama helin' });
+        }
+
+        const parsedMyCoin = parseFloat(myCoinAmount);
+        if (isNaN(parsedMyCoin) || parsedMyCoin < 1) {
+            return res.status(400).json({
+                success: false,
+                error: 'Xaddiga ugu yar ee MYCOIN ee la swap-gareyn karo waa 1 MYCOIN (= 0.1 POL)'
+            });
+        }
+
+        const currentMyCoinBalance = Number(syncedUser.mycoinBalance || 0);
+        if (parsedMyCoin > currentMyCoinBalance + 1e-6) {
+            return res.status(400).json({
+                success: false,
+                error: `Hadhaaga MYCOIN (${currentMyCoinBalance.toFixed(6)} MYCOIN) kuma filna swap-kan`
+            });
+        }
+
+        const currentPolBalance = Number(syncedUser.balance || 0);
+        const gainedPol = Number((parsedMyCoin * IN_APP_POL_PER_MYCOIN).toFixed(8));
+
+        syncedUser.mycoinBalance = Number(Math.max(0, currentMyCoinBalance - parsedMyCoin).toFixed(6));
+        syncedUser.balance = Number((currentPolBalance + gainedPol).toFixed(8));
+        syncedUser.lastMiningTick = Date.now();
+
+        await saveSingleUser(syncedUser);
+
+        return res.json({
+            success: true,
+            message: `Swap guuleystay: -${parsedMyCoin} MYCOIN | +${gainedPol} POL`,
+            myCoinSpent: parsedMyCoin,
+            polReceived: gainedPol,
+            newPolBalance: Number(syncedUser.balance).toFixed(8),
+            newMyCoinBalance: Number(syncedUser.mycoinBalance).toFixed(6)
+        });
+    } catch (err) {
+        console.error('Swap MYCOIN->POL error:', err);
+        return res.status(500).json({ success: false, error: 'Cilad swap ayaa dhacday' });
     }
 });
 
@@ -645,6 +786,7 @@ app.post('/api/withdraw', async (req, res) => {
             success: true,
             message: `Waad la baxday ${requestedPol.toFixed(8)} POL (waxaana laga jaray cinwaanka Abuukar)! Tx: ${tx.hash}`,
             newBalance: Number(syncedUser.balance).toFixed(8),
+            newMyCoinBalance: Number(syncedUser.mycoinBalance || 0).toFixed(6),
             vaultBalance: updatedVaultPol.toFixed(8),
             txHash: tx.hash
         });

@@ -83,8 +83,22 @@
         }
         #tabWallet .btn {
             font-weight: 900;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             letter-spacing: 0.3px;
+        }
+
+        .swap-box-pol {
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .swap-box-mycoin {
+            background: #f0fdfa;
+            border: 2px solid #0d9488;
+            border-radius: 14px;
+            padding: 12px;
         }
 
         .miner-hero { background: linear-gradient(145deg, #0f172a 0%, #172554 65%, #1d4ed8 100%); color: #ffffff; border: 2px solid #3396FF; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22); }
@@ -295,8 +309,8 @@
                 </div>
                 <div class="hashrate-strip">
                     <div class="hash-box">
-                        <div class="hash-label">On-Chain POL</div>
-                        <div class="hash-val" id="dailyOutputBox">0.00000000 POL</div>
+                        <div class="hash-label">MYCOIN Balance</div>
+                        <div class="hash-val" id="mycoinBalanceDisplay">0.000000 MYCOIN</div>
                     </div>
                     <div class="hash-box">
                         <div class="hash-label">Account ID</div>
@@ -305,9 +319,51 @@
                 </div>
             </div>
 
+            <!-- Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN) -->
+            <div class="card">
+                <div class="card-title" style="color:#1d4ed8;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
+
+                <!-- Qaybta 1: POL -> MYCOIN -->
+                <div class="swap-box-pol">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span style="font-size:0.8rem; font-weight:900; color:#1e3a8a;">1. Beddel POL → MYCOIN</span>
+                        <span style="font-size:0.74rem; font-weight:900; color:#1d4ed8;">0.1 POL = 1 MYCOIN</span>
+                    </div>
+                    <div class="input-group" style="margin-bottom:6px;">
+                        <input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()">
+                    </div>
+                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#0f172a; margin-bottom:6px;">
+                        Waxaad helaysaa: 0 MYCOIN
+                    </div>
+                    <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">
+                        Swap POL → MYCOIN
+                    </button>
+                </div>
+
+                <!-- Qaybta 2: MYCOIN -> POL -->
+                <div class="swap-box-mycoin">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span style="font-size:0.8rem; font-weight:900; color:#115e59;">2. Beddel MYCOIN → POL</span>
+                        <span style="font-size:0.74rem; font-weight:900; color:#0f766e;">1 MYCOIN = 0.1 POL</span>
+                    </div>
+                    <div class="input-group" style="margin-bottom:6px;">
+                        <input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()">
+                    </div>
+                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#0f172a; margin-bottom:6px;">
+                        Waxaad helaysaa: 0 POL
+                    </div>
+                    <button type="button" class="btn" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0; background:#0f766e;">
+                        Swap MYCOIN → POL
+                    </button>
+                </div>
+            </div>
+
             <div class="card">
                 <div class="card-title">Macluumaadka Xisaabta</div>
                 <div style="font-size: 0.85rem; color: #334155;" id="userEmailDisplay">--</div>
+                <div style="font-size: 0.78rem; color: #475569; margin-top: 6px; font-weight: 800;">
+                    On-Chain POL: <span id="dailyOutputBox" style="color:#0f172a; font-weight:900;">0.00000000 POL</span>
+                </div>
             </div>
 
             <div class="card">
@@ -461,10 +517,13 @@
     let globalVideosList = [];
     let isLoggingIn = false;
     let isWithdrawing = false;
+    let isSwappingPol = false;
+    let isSwappingMyCoin = false;
 
     const pdfSlideState = {};
 
     let currentBalanceNum = 0;
+    let currentMyCoinNum = 0;
     let liveRatePerSec = 0;
     let miningTickerInterval = null;
 
@@ -526,6 +585,123 @@
             }
         }
     });
+
+    function renderIndependentMyCoin(val) {
+        const num = parseFloat(val ?? 0);
+        currentMyCoinNum = isNaN(num) || num < 0 ? 0 : num;
+        const el = document.getElementById('mycoinBalanceDisplay');
+        if (el) {
+            el.innerText = `${currentMyCoinNum.toFixed(6)} MYCOIN`;
+        }
+    }
+
+    function previewPolToMyCoin() {
+        const raw = parseFloat(document.getElementById('polToMyCoinInput')?.value || '');
+        const el = document.getElementById('polToMyCoinPreview');
+        if (!el) return;
+        if (isNaN(raw) || raw <= 0) {
+            el.innerText = "Waxaad helaysaa: 0 MYCOIN";
+            return;
+        }
+        el.innerText = `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
+    }
+
+    function previewMyCoinToPol() {
+        const raw = parseFloat(document.getElementById('myCoinToPolInput')?.value || '');
+        const el = document.getElementById('myCoinToPolPreview');
+        if (!el) return;
+        if (isNaN(raw) || raw <= 0) {
+            el.innerText = "Waxaad helaysaa: 0 POL";
+            return;
+        }
+        el.innerText = `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
+    }
+
+    async function executeSwapPolToMyCoin() {
+        if (isSwappingPol) return;
+        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
+
+        const polVal = parseFloat(document.getElementById('polToMyCoinInput').value.trim());
+        if (isNaN(polVal) || polVal < 0.1) {
+            return alert("Fadlan geli ugu yaraan 0.1 POL si aad u hesho 1 MYCOIN.");
+        }
+
+        isSwappingPol = true;
+        const btn = document.getElementById('swapPolToMyCoinBtn');
+        if (btn) btn.disabled = true;
+
+        try {
+            const res = await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uid: currentUserUid, polAmount: polVal })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+                const updatedPol = parseFloat(data.newPolBalance);
+                renderIndependentMyCoin(data.newMyCoinBalance);
+                startLiveMiningTicker(
+                    updatedPol,
+                    document.getElementById('dailyLimitDisplay').innerText,
+                    updatedPol > 0,
+                    document.getElementById('dailyOutputBox').innerText.replace(' POL', '')
+                );
+                document.getElementById('polToMyCoinInput').value = '';
+                previewPolToMyCoin();
+            } else {
+                alert("Cilad: " + data.error);
+            }
+        } catch (err) {
+            alert("Cilad xiriirka server-ka ah.");
+        } finally {
+            isSwappingPol = false;
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    async function executeSwapMyCoinToPol() {
+        if (isSwappingMyCoin) return;
+        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
+
+        const coinVal = parseFloat(document.getElementById('myCoinToPolInput').value.trim());
+        if (isNaN(coinVal) || coinVal < 1) {
+            return alert("Fadlan geli ugu yaraan 1 MYCOIN si aad u hesho 0.1 POL.");
+        }
+
+        isSwappingMyCoin = true;
+        const btn = document.getElementById('swapMyCoinToPolBtn');
+        if (btn) btn.disabled = true;
+
+        try {
+            const res = await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+                const updatedPol = parseFloat(data.newPolBalance);
+                renderIndependentMyCoin(data.newMyCoinBalance);
+                startLiveMiningTicker(
+                    updatedPol,
+                    document.getElementById('dailyLimitDisplay').innerText,
+                    updatedPol > 0,
+                    document.getElementById('dailyOutputBox').innerText.replace(' POL', '')
+                );
+                document.getElementById('myCoinToPolInput').value = '';
+                previewMyCoinToPol();
+            } else {
+                alert("Cilad: " + data.error);
+            }
+        } catch (err) {
+            alert("Cilad xiriirka server-ka ah.");
+        } finally {
+            isSwappingMyCoin = false;
+            if (btn) btn.disabled = false;
+        }
+    }
 
     function startLiveMiningTicker(baseBalance, dailyLimit, miningActive = false, onChainBalance = 0) {
         if (miningTickerInterval) {
@@ -709,6 +885,7 @@
         renderSurahListPage();
         loadAllVideosFeed();
         startLiveMiningTicker(0, 0, false, 0);
+        renderIndependentMyCoin(0);
         renderPrivateKeyBox();
         enforceAppHomeView();
 
@@ -1310,6 +1487,7 @@
         document.getElementById('userEmailDisplay').innerText = user.email || "--";
         document.getElementById('depositAddress').innerText = data.polygonAddress || "Loading...";
         renderPrivateKeyBox();
+        renderIndependentMyCoin(data.mycoinBalance ?? 0);
 
         const isMining = Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0;
         startLiveMiningTicker(data.balance, data.dailyLimit, isMining, data.onChainBalance || 0);
@@ -1416,6 +1594,7 @@
                 alert(data.message);
                 const newBal = parseFloat(data.newBalance);
                 const newOnChain = parseFloat(data.vaultBalance || data.onChainBalance || 0);
+                renderIndependentMyCoin(data.newMyCoinBalance ?? currentMyCoinNum);
                 startLiveMiningTicker(newBal, document.getElementById('dailyLimitDisplay').innerText, newBal > 0, newOnChain);
                 if (firebase.auth().currentUser) {
                     await authenticateWithBackend(firebase.auth().currentUser);

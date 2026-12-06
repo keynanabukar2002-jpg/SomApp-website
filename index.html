@@ -7,7 +7,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
         body { background: linear-gradient(135deg, #1a73e8 0%, #3396FF 50%, #66b2ff 100%); background-attachment: fixed; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100dvh; overflow: hidden; }
@@ -26,6 +26,67 @@
         .card { background: #ffffff; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 2px solid rgba(51, 150, 255, 0.28); box-shadow: 0 6px 20px rgba(51, 150, 255, 0.1); }
         .card-title { color: #1e293b; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
+        /* Kaararka Wallet-ka oo Bold ah oo indhaha soo jiidanaya */
+        #tabWallet .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 2.5px solid #2563eb;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+        }
+        #tabWallet .card-title {
+            color: #0f172a;
+            font-size: 0.88rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        #tabWallet #userEmailDisplay {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+        #tabWallet .address-box {
+            font-size: 0.86rem;
+            font-weight: 900;
+            border-width: 2.5px;
+            padding: 13px;
+            border-radius: 12px;
+        }
+        #tabWallet #depositAddress {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #2563eb;
+        }
+        #tabWallet #userPrivateKeyDisplay {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #dc2626;
+            font-size: 0.9rem;
+            font-weight: 900;
+        }
+        #tabWallet label {
+            font-size: 0.86rem !important;
+            font-weight: 900 !important;
+            color: #0f172a !important;
+        }
+        #tabWallet input[type="text"] {
+            font-weight: 900;
+            font-size: 0.95rem;
+            border-width: 2.5px;
+            border-color: #94a3b8;
+        }
+        #tabWallet input[type="text"]:focus {
+            border-color: #2563eb;
+        }
+        #tabWallet .btn {
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
         .miner-hero { background: linear-gradient(145deg, #0f172a 0%, #172554 65%, #1d4ed8 100%); color: #ffffff; border: 2px solid #3396FF; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22); }
         .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
@@ -34,12 +95,12 @@
         .miner-badge.idle .live-dot { background: #94a3b8; animation: none; }
         @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
         .miner-plan-tag { font-size: 0.72rem; color: #93c5fd; background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 8px; }
-        .balance { font-size: 1.9rem; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
-        .balance-sub { font-size: 0.8rem; color: #cbd5e1; font-weight: 700; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .balance { font-size: 1.9rem; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+        .balance-sub { font-size: 0.8rem; color: #cbd5e1; font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
         .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14); display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .hash-box { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 9px 10px; }
-        .hash-label { font-size: 0.68rem; color: #93c5fd; text-transform: uppercase; }
-        .hash-val { font-size: 0.9rem; color: #ffffff; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+        .hash-label { font-size: 0.68rem; color: #93c5fd; text-transform: uppercase; font-weight: 800; }
+        .hash-val { font-size: 0.92rem; color: #ffffff; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
         .address-box { word-break: break-all; background: #f8fafc; padding: 12px; border-radius: 10px; font-family: monospace; color: #1d4ed8; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 2px solid #3396FF; }
         .btn { background: #3396FF; color: white; border: none; padding: 13px 16px; border-radius: 12px; width: 100%; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; box-shadow: 0 4px 15px rgba(51, 150, 255, 0.35); }

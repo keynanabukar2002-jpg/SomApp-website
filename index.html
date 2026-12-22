@@ -3,186 +3,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6efdf">
     <title>KNN MicroPay - Smart Mining & Wallet</title>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
-        body { background: linear-gradient(135deg, #1a73e8 0%, #3396FF 50%, #66b2ff 100%); background-attachment: fixed; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100dvh; overflow: hidden; }
-        .app-frame { width: 100%; max-width: 420px; height: 100dvh; background: #f4ecdf; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden; }
-        .content-body { flex: 1; margin-top: 0px; margin-bottom: 85px; overflow-y: auto; scrollbar-width: none; }
-        .content-body::-webkit-scrollbar { display: none; }
-        .bottom-nav { position: absolute; bottom: 0; left: 0; width: 100%; height: 85px; background: #ffffff; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1); border-top: 2px solid rgba(51, 150, 255, 0.2); display: flex; justify-content: space-around; align-items: center; z-index: 100; padding-bottom: 15px; }
-        .nav-item { background: none; border: none; color: #64748b; font-size: 0.7rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; }
-        .nav-item span { color: #334155; font-size: 0.65rem; font-weight: 800; }
-        .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
-        .nav-quran-icon { width: 26px !important; height: 26px !important; filter: drop-shadow(0 2px 4px rgba(184, 134, 11, 0.4)); }
-        .nav-item.active { color: #3396FF; }
-        .nav-item.active span { color: #b8860b; }
-        .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.7)); }
-        .nav-item.active svg:not(.nav-quran-icon) { fill: #3396FF; transform: scale(1.15); }
-        .card { background: #ffffff; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 2px solid rgba(51, 150, 255, 0.28); box-shadow: 0 6px 20px rgba(51, 150, 255, 0.1); }
-        .card-title { color: #1e293b; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        :root {
+            --cream: #f6efdf;
+            --cream2: #fff8e8;
+            --gold: #d7ad55;
+            --gold2: #f0d58d;
+            --gold-dark: #8e6726;
+            --ink: #171717;
+            --muted: #77736b;
+            --line: #eee5d4;
+            --white: #ffffff;
+        }
 
-        /* Kaararka Wallet-ka oo Bold ah oo indhaha soo jiidanaya */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+
+        body {
+            background: linear-gradient(145deg, #fbf7ee, #f2eadb);
+            background-attachment: fixed;
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            overflow: hidden;
+        }
+
+        .app-frame {
+            width: 100%;
+            max-width: 420px;
+            height: 100dvh;
+            background: linear-gradient(145deg, #fbf7ee, #f2eadb);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(142, 103, 38, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-body {
+            flex: 1;
+            margin-top: 0px;
+            margin-bottom: 85px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .content-body::-webkit-scrollbar { display: none; }
+
+        /* Bottom Nav — Cream & Gold */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #fffdf9ed;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 -4px 20px rgba(142, 103, 38, 0.10);
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            padding-bottom: 15px;
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: #817b70;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            flex: 1;
+        }
+        .nav-item span { color: #817b70; font-size: 0.65rem; font-weight: 800; }
+        .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
+        .nav-quran-icon { width: 26px !important; height: 26px !important; filter: drop-shadow(0 2px 4px rgba(184, 134, 11, 0.35)); }
+        .nav-item.active { color: var(--gold-dark); }
+        .nav-item.active span { color: var(--gold-dark); }
+        .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.65)); }
+        .nav-item.active svg:not(.nav-quran-icon) { fill: var(--gold-dark); transform: scale(1.15); }
+
+        /* Cards — Cream & Gold */
+        .card {
+            background: #fffdf9;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid #fff;
+            box-shadow: 0 5px 20px #9c7c3414;
+        }
+        .card-title {
+            color: #6d6250;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Wallet Cards — Cream & Gold Bold */
         #tabWallet .card {
-            background: #ffffff;
+            background: #fffdf9;
             border-radius: 18px;
             padding: 18px;
             margin-bottom: 16px;
-            border: 2.5px solid #2563eb;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+            border: 1.5px solid #e7dcc6;
+            box-shadow: 0 6px 22px rgba(142, 103, 38, 0.10);
         }
         #tabWallet .card-title {
-            color: #0f172a;
-            font-size: 0.88rem;
+            color: #33250c;
+            font-size: 0.86rem;
             font-weight: 900;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
             margin-bottom: 10px;
         }
         #tabWallet #userEmailDisplay {
             font-size: 1rem;
             font-weight: 900;
-            color: #0f172a;
+            color: var(--ink);
         }
         #tabWallet .address-box {
             font-size: 0.86rem;
             font-weight: 900;
-            border-width: 2.5px;
+            border-width: 1.5px;
             padding: 13px;
             border-radius: 12px;
         }
         #tabWallet #depositAddress {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border-color: #2563eb;
+            background: #fffaf0;
+            color: #6f4b12;
+            border-color: #e3c77e;
         }
         #tabWallet #userPrivateKeyDisplay {
             background: #fef2f2;
             color: #991b1b;
-            border-color: #dc2626;
+            border-color: #ef4444;
             font-size: 0.9rem;
             font-weight: 900;
         }
         #tabWallet label {
-            font-size: 0.86rem !important;
-            font-weight: 900 !important;
-            color: #0f172a !important;
+            font-size: 0.84rem !important;
+            font-weight: 800 !important;
+            color: #6d6250 !important;
         }
         #tabWallet input[type="text"] {
             font-weight: 900;
             font-size: 0.95rem;
-            border-width: 2.5px;
-            border-color: #94a3b8;
+            border-width: 1.5px;
+            border-color: #e7dcc8;
+            background: #fffaf1;
+            color: var(--ink);
         }
         #tabWallet input[type="text"]:focus {
-            border-color: #2563eb;
+            border-color: #c99e43;
         }
         #tabWallet .btn {
             font-weight: 900;
             font-size: 0.92rem;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .swap-box-pol {
-            background: #eff6ff;
-            border: 2px solid #2563eb;
+            background: #fffaf0;
+            border: 1.5px solid #e3c77e;
             border-radius: 14px;
             padding: 12px;
             margin-bottom: 12px;
         }
         .swap-box-mycoin {
-            background: #f0fdfa;
-            border: 2px solid #0d9488;
+            background: #faf6ed;
+            border: 1.5px solid #d9c396;
             border-radius: 14px;
             padding: 12px;
         }
 
-        .miner-hero { background: linear-gradient(145deg, #0f172a 0%, #172554 65%, #1d4ed8 100%); color: #ffffff; border: 2px solid #3396FF; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22); }
+        /* Miner Hero — Cream & Gold Card */
+        .miner-hero {
+            background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%);
+            color: var(--ink);
+            border: 1.5px solid #e3c77e;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 7px 22px rgba(139, 106, 43, 0.14);
+        }
         .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
-        .miner-badge.idle { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.4); }
-        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: pulseDot 1.4s infinite; }
-        .miner-badge.idle .live-dot { background: #94a3b8; animation: none; }
+        .miner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e9f8ee;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+        .miner-badge.idle {
+            background: #f4e5bd;
+            color: var(--gold-dark);
+            border-color: #e3c77e;
+        }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulseDot 1.4s infinite; }
+        .miner-badge.idle .live-dot { background: var(--gold-dark); animation: none; }
         @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
-        .miner-plan-tag { font-size: 0.72rem; color: #93c5fd; background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 8px; }
-        .balance { font-size: 1.9rem; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
-        .balance-sub { font-size: 0.8rem; color: #cbd5e1; font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
-        .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14); display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .hash-box { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 9px 10px; }
-        .hash-label { font-size: 0.68rem; color: #93c5fd; text-transform: uppercase; font-weight: 800; }
-        .hash-val { font-size: 0.92rem; color: #ffffff; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+        .miner-plan-tag {
+            font-size: 0.72rem;
+            color: var(--gold-dark);
+            background: #fff8e8;
+            border: 1px solid #e7dcc6;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+        .balance { font-size: 1.9rem; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+        .balance-sub { font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e7dcc6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .hash-box { background: #fffaf0; border: 1px solid #eee4d2; border-radius: 12px; padding: 9px 10px; }
+        .hash-label { font-size: 0.68rem; color: var(--gold-dark); text-transform: uppercase; font-weight: 800; }
+        .hash-val { font-size: 0.92rem; color: var(--ink); font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-        .address-box { word-break: break-all; background: #f8fafc; padding: 12px; border-radius: 10px; font-family: monospace; color: #1d4ed8; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 2px solid #3396FF; }
-        .btn { background: #3396FF; color: white; border: none; padding: 13px 16px; border-radius: 12px; width: 100%; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; box-shadow: 0 4px 15px rgba(51, 150, 255, 0.35); }
+        .address-box {
+            word-break: break-all;
+            background: #fffaf0;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: monospace;
+            color: #6f4b12;
+            font-weight: 800;
+            font-size: 0.78rem;
+            margin: 8px 0;
+            border: 1.5px solid #e3c77e;
+        }
+
+        /* Buttons — Gold Gradient */
+        .btn {
+            background: linear-gradient(100deg, #fff4d4, #dfbd70);
+            color: #33250c;
+            border: 1px solid #e3c77e;
+            padding: 13px 16px;
+            border-radius: 14px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            box-shadow: 0 3px 9px #a17c3224;
+        }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-google { background: #ffffff; color: #0f172a; border: 2px solid #cbd5e1; }
-        .btn-withdraw { background: #059669; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); }
-        .btn-upload { background: #7c3aed; }
-        input[type="text"] { width: 100%; padding: 13px; border-radius: 10px; border: 2px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.92rem; margin-top: 6px; outline: none; }
+        .btn-google { background: #fffdf9; color: var(--ink); border: 1.5px solid #e7dcc6; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.08); }
+        .btn-withdraw { background: linear-gradient(100deg, #dfbd70, #c99e43); color: #2b1d0c; border-color: #b88a2e; }
+        .btn-upload { background: linear-gradient(100deg, #f7e9c3, #d7ad55); color: #33250c; }
+        .btn-chat { background: linear-gradient(100deg, #fff4d4, #dfbd70); color: #33250c; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px;
+            border-radius: 11px;
+            border: 1.5px solid #e7dcc8;
+            background: #fffaf1;
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-top: 6px;
+            outline: none;
+        }
         .input-group { margin-bottom: 10px; }
         .hidden { display: none !important; }
 
+        /* Feed */
         .feed-container { display: flex; flex-direction: column; gap: 16px; padding: 10px 0; }
-        .yt-card { background: #ffffff; width: 100%; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-        .yt-media-container { width: 100%; background: #000; position: relative; max-height: 440px; }
-        .yt-media-container.pdf-mode { background-color: #F4ECE1; max-height: none; padding: 8px; }
+        .yt-card { background: #fffdf9; width: 100%; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(139, 106, 43, 0.08); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+        .yt-media-container { width: 100%; background: #171717; position: relative; max-height: 440px; }
+        .yt-media-container.pdf-mode { background-color: #f6efdf; max-height: none; padding: 8px; }
         .yt-media { width: 100%; max-height: 400px; object-fit: contain; display: block; }
 
-        .pdf-slide-wrapper { background-color: #F4ECE1; border: 2px solid #dccbb1; border-radius: 14px; padding: 10px; }
-        .pdf-slide-stage { background-color: #F4ECE1; border-radius: 10px; padding: 8px; display: flex; justify-content: center; align-items: center; min-height: 210px; overflow: hidden; }
-        .pdf-slide-canvas { max-width: 100%; height: auto; display: block; background-color: #F4ECE1; mix-blend-mode: multiply; }
+        .pdf-slide-wrapper { background-color: #f6efdf; border: 1.5px solid #dccbb1; border-radius: 14px; padding: 10px; }
+        .pdf-slide-stage { background-color: #f6efdf; border-radius: 10px; padding: 8px; display: flex; justify-content: center; align-items: center; min-height: 210px; overflow: hidden; }
+        .pdf-slide-canvas { max-width: 100%; height: auto; display: block; background-color: #f6efdf; mix-blend-mode: multiply; }
         .pdf-slide-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
-        .pdf-slide-btn { background-color: #F4ECE1; color: #2b1d0c; border: 1.5px solid #b8860b; border-radius: 8px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+        .pdf-slide-btn { background-color: #fffaf0; color: #33250c; border: 1.5px solid #d7ad55; border-radius: 8px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
         .pdf-slide-btn:disabled { opacity: 0.45; cursor: not-allowed; }
         .pdf-slide-counter { font-size: 0.78rem; color: #3d230b; font-weight: 800; }
 
         .yt-details { display: flex; padding: 12px 12px 6px 12px; gap: 12px; justify-content: space-between; align-items: center; }
         .yt-user-info { display: flex; gap: 10px; align-items: center; }
-        .yt-avatar { width: 38px; height: 38px; border-radius: 50%; background: #3396FF; color: #fff; display: flex; justify-content: center; align-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+        .yt-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #fff0bd, #c18a2c); color: #33250c; display: flex; justify-content: center; align-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
         .yt-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .yt-meta { flex: 1; }
-        .yt-title { font-size: 0.95rem; color: #0f172a; font-weight: 800; margin-bottom: 2px; }
-        .yt-subinfo { font-size: 0.7rem; color: #64748b; font-weight: 700; cursor: pointer; }
+        .yt-title { font-size: 0.95rem; color: var(--ink); font-weight: 800; margin-bottom: 2px; }
+        .yt-subinfo { font-size: 0.7rem; color: var(--muted); font-weight: 700; cursor: pointer; }
 
-        .subscribe-btn { background: #dc2626; color: #fff; border: none; padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
-        .subscribe-btn.subscribed { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+        .subscribe-btn { background: linear-gradient(100deg, #f7e9c3, #dfbd70); color: #33250c; border: 1px solid #c99e43; padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .subscribe-btn.subscribed { background: #f4ead8; color: var(--muted); border: 1px solid #e7dcc6; }
 
-        .yt-actions { display: flex; justify-content: space-around; padding: 8px 12px; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
-        .action-item { background: none; border: none; display: flex; align-items: center; gap: 5px; color: #475569; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+        .yt-actions { display: flex; justify-content: space-around; padding: 8px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .action-item { background: none; border: none; display: flex; align-items: center; gap: 5px; color: #6d6250; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
         .action-item svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
-        .action-item.liked svg { fill: #dc2626; stroke: #dc2626; }
-        .action-item.liked span { color: #dc2626; }
+        .action-item.liked svg { fill: #b45309; stroke: #b45309; }
+        .action-item.liked span { color: #b45309; }
 
-        .comments-section { padding: 8px 12px; background: #f8fafc; display: none; }
+        .comments-section { padding: 8px 12px; background: #fffaf0; display: none; }
         .comments-section.show { display: block; }
         .comment-input-box { display: flex; gap: 6px; margin-top: 6px; }
         .comment-input-box input { padding: 8px; font-size: 0.8rem; margin-top: 0; }
         .comment-input-box button { padding: 8px 12px; width: auto; font-size: 0.8rem; margin-top: 0; }
         .comment-list { max-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
-        .comment-bubble { background: #ffffff; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; border: 1px solid #e2e8f0; color: #1e293b; }
+        .comment-bubble { background: #fffdf9; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; border: 1px solid var(--line); color: var(--ink); }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; display: none; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: center; z-index: 1000; display: none; }
         .modal-overlay.show { display: flex; }
-        .modal-content { background: #ffffff; width: 85%; max-width: 320px; border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; }
-        .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
+        .modal-content { background: #fffdf9; border: 1.5px solid #e7dcc6; width: 85%; max-width: 320px; border-radius: 18px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); text-align: center; }
+        .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--ink); }
         .subscribers-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; text-align: left; }
-        .subscriber-row { padding: 8px 12px; background: #f8fafc; border-radius: 8px; font-size: 0.85rem; font-weight: 800; color: #334155; border: 1px solid #e2e8f0; }
+        .subscriber-row { padding: 8px 12px; background: #fffaf0; border-radius: 8px; font-size: 0.85rem; font-weight: 800; color: #33250c; border: 1px solid #eee4d2; }
 
         .profile-videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; width: 100%; }
-        .profile-video-item { aspect-ratio: 9/16; background: #000; overflow: hidden; border-radius: 4px; position: relative; }
-        .profile-video-item.pdf-item { background-color: #F4ECE1; border: 1px solid #dccbb1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6px; text-align: center; cursor: pointer; }
+        .profile-video-item { aspect-ratio: 9/16; background: #171717; overflow: hidden; border-radius: 6px; position: relative; }
+        .profile-video-item.pdf-item { background-color: #f6efdf; border: 1px solid #dccbb1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6px; text-align: center; cursor: pointer; }
         .profile-video-item video, .profile-video-item img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
         .video-menu-btn { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.9rem; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 10; }
-        .video-dropdown { position: absolute; top: 30px; right: 4px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; z-index: 20; min-width: 90px; }
+        .video-dropdown { position: absolute; top: 30px; right: 4px; background: #fffdf9; border: 1px solid #e7dcc6; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; z-index: 20; min-width: 90px; }
         .video-dropdown.show { display: block; }
         .delete-video-option { background: none; border: none; color: #dc2626; font-size: 0.75rem; font-weight: 800; width: 100%; padding: 8px; text-align: left; cursor: pointer; }
-        .chat-box { background: #f8fafc; border-radius: 12px; padding: 12px; height: 300px; overflow-y: auto; border: 2px solid #cbd5e1; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .chat-message { background: #e0f2fe; padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #0f172a; border: 1px solid #3396FF; }
-        .surah-list { display: flex; flex-direction: column; width: 100%; background: #f4ecdf; }
+
+        .chat-box { background: #fffaf0; border-radius: 14px; padding: 12px; height: 300px; overflow-y: auto; border: 1.5px solid #e7dcc6; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .chat-message { background: #f4e5bd; padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #33250c; border: 1px solid #e3c77e; }
+
+        /* Quran */
+        .surah-list { display: flex; flex-direction: column; width: 100%; background: var(--cream); }
         .surah-row { background: #efe5d4; padding: 14px 18px; border-bottom: 1px solid #dccbb1; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .surah-row:hover { background: #e6d7be; }
         .surah-info-left { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #5c3814; font-weight: 800; background: #e3d2b4; padding: 4px 12px; border-radius: 20px; border: 1px solid #c4a777; }
@@ -191,35 +358,37 @@
         .page-btn { background: #8c5822; color: #fef9c3; border: 1px solid #d4af37; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
         .page-btn:disabled { background: #cbbba0; color: #8c7a5b; border-color: #b5a384; cursor: not-allowed; }
         .page-indicator { font-size: 0.9rem; color: #3d230b; font-weight: 800; }
-        .mushaf-page { background: #f4ecdf; margin: 6px; padding: 10px; border: 3px solid #8c5822; outline: 2px solid #d4af37; outline-offset: -5px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; height: calc(100dvh - 85px); display: flex; flex-direction: column; justify-content: space-between; }
+        .mushaf-page { background: var(--cream); margin: 6px; padding: 10px; border: 3px solid #8c5822; outline: 2px solid #d4af37; outline-offset: -5px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; height: calc(100dvh - 85px); display: flex; flex-direction: column; justify-content: space-between; }
         .mushaf-header-banner { text-align: center; background: linear-gradient(to bottom, #f3e5ab, #d4af37, #b8860b); border: 2px solid #8c5822; padding: 5px 0; margin-bottom: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; flex-shrink: 0; }
         .mushaf-header-title { font-family: 'Amiri', serif; font-size: 1.2rem; color: #3d230b; font-weight: 700; }
         .back-back-btn { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: #5c3814; color: #fef08a; border: 1px solid #d4af37; padding: 2px 6px; font-size: 0.65rem; border-radius: 4px; cursor: pointer; font-weight: 800; }
-        .reader-content { background: transparent; padding: 6px 10px; direction: rtl; text-align: right; line-height: 2.8; font-size: 1.55rem; color: #2b1d0c; font-family: 'Amiri', serif; width: 100%; flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b8860b #f4ecdf; }
+        .reader-content { background: transparent; padding: 6px 10px; direction: rtl; text-align: right; line-height: 2.8; font-size: 1.55rem; color: #2b1d0c; font-family: 'Amiri', serif; width: 100%; flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b8860b var(--cream); }
         .bismillah-header { text-align: center; font-size: 1.4rem; color: #8c2e0b; margin-bottom: 12px; font-family: 'Amiri', serif; font-weight: bold; direction: rtl; }
         .ayah-svg-marker { display: inline-block; width: 38px; height: 38px; vertical-align: middle; margin: 0 4px; filter: drop-shadow(0px 2px 3px rgba(139, 101, 8, 0.4)); }
-        .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; background: #f4ecdf; flex-shrink: 0; }
-        .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; color: #0f172a; position: relative; background: #f4ecdf; min-height: 100dvh; }
-        .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #ffffff; color: #0369a1; border: 1px solid #3396FF; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; background: var(--cream); flex-shrink: 0; }
+
+        /* Profile — Cream & Gold */
+        .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; color: var(--ink); position: relative; background: var(--cream); min-height: 100dvh; }
+        .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #fffdf9; color: var(--gold-dark); border: 1px solid #e3c77e; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 800; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.08); }
         .profile-menu-wrapper { position: absolute; right: 15px; top: 20px; z-index: 50; }
-        .three-dots-btn { background: #ffffff; color: #0f172a; border: 1px solid #3396FF; width: 34px; height: 34px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-        .three-dots-dropdown { position: absolute; right: 0; top: 40px; background: #ffffff; border: 2px solid #3396FF; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); min-width: 130px; display: none; z-index: 60; }
+        .three-dots-btn { background: #fffdf9; color: var(--ink); border: 1px solid #e3c77e; width: 34px; height: 34px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.1); }
+        .three-dots-dropdown { position: absolute; right: 0; top: 40px; background: #fffdf9; border: 1.5px solid #e3c77e; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); min-width: 130px; display: none; z-index: 60; }
         .three-dots-dropdown:not(.hidden) { display: block; }
         .dropdown-logout-item { width: 100%; padding: 10px 14px; background: none; border: none; color: #dc2626; font-size: 0.85rem; font-weight: 800; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; }
         .dropdown-logout-item:hover { background: #fee2e2; }
         .profile-avatar-wrapper { position: relative; margin-top: 25px; margin-bottom: 12px; cursor: pointer; }
-        .profile-avatar { width: 85px; height: 85px; border-radius: 50%; background: linear-gradient(135deg, #3396FF, #2563eb); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: 800; color: #ffffff; box-shadow: 0 4px 15px rgba(51, 150, 255, 0.4); border: 3px solid #ffffff; overflow: hidden; }
+        .profile-avatar { width: 85px; height: 85px; border-radius: 50%; background: linear-gradient(145deg, #fff0bd, #c18a2c); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: 800; color: #33250c; box-shadow: 0 4px 15px rgba(142, 103, 38, 0.25); border: 3px solid #fffdf9; overflow: hidden; }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .profile-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
-        .profile-username { font-size: 0.85rem; color: #475569; font-weight: 700; margin-bottom: 16px; }
+        .profile-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+        .profile-username { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
         .profile-stats { display: flex; gap: 30px; margin-bottom: 15px; text-align: center; }
-        .stat-num { font-size: 1rem; font-weight: 800; }
-        .stat-label { font-size: 0.75rem; color: #475569; font-weight: 700; }
-        .profile-tabs { width: 100%; height: 50px; display: flex; align-items: center; justify-content: space-around; background: #f4ecdf; border-top: 3px solid #3396FF; border-bottom: 2px solid #cbd5e1; margin-top: 10px; }
-        .tab { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; color: #94a3b8; }
+        .stat-num { font-size: 1rem; font-weight: 800; color: var(--ink); }
+        .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+        .profile-tabs { width: 100%; height: 50px; display: flex; align-items: center; justify-content: space-around; background: var(--cream); border-top: 2px solid #e3c77e; border-bottom: 1px solid var(--line); margin-top: 10px; }
+        .tab { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; color: #9c9282; }
         .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-        .tab.active { color: #0f172a; }
-        .tab.active::before { content: ""; position: absolute; top: -3px; left: 10%; width: 80%; height: 3px; background: #3396FF; border-radius: 5px; }
+        .tab.active { color: var(--gold-dark); }
+        .tab.active::before { content: ""; position: absolute; top: -2px; left: 10%; width: 80%; height: 3px; background: var(--gold); border-radius: 5px; }
     </style>
 </head>
 <body>
@@ -227,8 +396,8 @@
 <div class="app-frame" onclick="closeProfileMenuOutside(event)">
     <div class="content-body" id="contentBody">
         <div id="loginView" class="card hidden" style="text-align: center; padding: 40px 20px; margin: 20px 15px;">
-            <h3 style="color: #0f172a; margin-bottom: 8px; font-size: 1.4rem;">Ku soo dhawoow</h3>
-            <p style="color: #334155; font-size: 0.9rem; margin-bottom: 24px;">Fadlan ku gal Google si aad u furto App-kaaga.</p>
+            <h3 style="color: #171717; margin-bottom: 8px; font-size: 1.4rem;">Ku soo dhawoow</h3>
+            <p style="color: #77736b; font-size: 0.9rem; margin-bottom: 24px;">Fadlan ku gal Google si aad u furto App-kaaga.</p>
             <button type="button" class="btn btn-google" onclick="loginWithGoogle()">
                 <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.18v3.15C3.15 21.32 7.23 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.18C.43 8.12 0 9.82 0 12s.43 3.88 1.18 5.4l4.09-3.16z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.23 0 3.15 2.68 1.18 6.6l4.09 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
                 <span>Google Login-ka ku gal</span>
@@ -237,13 +406,13 @@
 
         <div id="tabHome" class="tab-content hidden" style="padding: 0;">
             <div id="homeFeedContainer" class="feed-container">
-                <div style="text-align: center; color: #64748b; font-size: 0.85rem; padding: 30px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>
+                <div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 30px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>
             </div>
         </div>
 
         <div id="tabChat" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="card" style="margin-top: 15px;">
-                <div class="card-title" style="color:#16a34a;">💬 Bulshada / Chat-ka Guud</div>
+                <div class="card-title" style="color:#8e6726;">💬 Bulshada / Chat-ka Guud</div>
                 <div class="chat-box" id="chatContainer">
                     <div class="chat-message"><strong>Nidaamka:</strong> Ku soo dhowaada KNN Chat-ka. Halkaan waxaad fikradaha ugala wadaagi kartaan dadka kale.</div>
                 </div>
@@ -256,15 +425,15 @@
 
         <div id="tabUpload" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="card" style="text-align: center; margin-top: 15px;">
-                <div class="card-title" style="color:#7c3aed;">Soo geli Sawir, Video, ama PDF Slide</div>
+                <div class="card-title" style="color:#8e6726;">Soo geli Sawir, Video, ama PDF Slide</div>
                 <div class="input-group" style="text-align: left; margin-top: 10px;">
-                    <label style="font-size: 0.8rem; color: #334155;">Cinwaanka (Title):</label>
+                    <label style="font-size: 0.8rem; color: #6d6250;">Cinwaanka (Title):</label>
                     <input type="text" id="videoTitleInput" placeholder="Tusaale: Slide-ka Casharka ama Video...">
                 </div>
-                <p style="font-size: 0.85rem; color: #475569; margin: 12px 0;">Guji badhanka hoose si aad taleefankaaga uga doorato PDF slide, video, ama sawir.</p>
+                <p style="font-size: 0.85rem; color: #77736b; margin: 12px 0;">Guji badhanka hoose si aad taleefankaaga uga doorato PDF slide, video, ama sawir.</p>
                 <input type="file" id="mediaFileInput" accept="image/*,video/*,application/pdf,.pdf" class="hidden" onchange="handleMediaUpload(event)">
                 <button type="button" class="btn btn-upload" onclick="document.getElementById('mediaFileInput').click()">📁 Dooro Sawir, Video, ama PDF</button>
-                <div id="uploadStatus" style="margin-top: 12px; font-size: 0.85rem; color: #059669; font-weight: 800;"></div>
+                <div id="uploadStatus" style="margin-top: 12px; font-size: 0.85rem; color: #8e6726; font-weight: 800;"></div>
             </div>
         </div>
 
@@ -304,8 +473,8 @@
                 </div>
                 <div class="balance" id="balanceDisplay">0.00000000 POL</div>
                 <div class="balance-sub">
-                    <span>Saamiga maalinlaha ah: <strong id="dailyLimitDisplay" style="color:#60a5fa;">0</strong> POL</span>
-                    <span style="color:#34d399; font-size:0.74rem;" id="liveRateLabel">+0.00000000/s</span>
+                    <span>Saamiga maalinlaha ah: <strong id="dailyLimitDisplay" style="color:#8e6726;">0</strong> POL</span>
+                    <span style="color:#166534; font-size:0.74rem;" id="liveRateLabel">+0.00000000/s</span>
                 </div>
                 <div class="hashrate-strip">
                     <div class="hash-box">
@@ -321,18 +490,18 @@
 
             <!-- Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN) -->
             <div class="card">
-                <div class="card-title" style="color:#1d4ed8;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
+                <div class="card-title" style="color:#8e6726;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
 
                 <!-- Qaybta 1: POL -> MYCOIN -->
                 <div class="swap-box-pol">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#1e3a8a;">1. Beddel POL → MYCOIN</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#1d4ed8;">0.1 POL = 1 MYCOIN</span>
+                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">1. Beddel POL → MYCOIN</span>
+                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">0.1 POL = 1 MYCOIN</span>
                     </div>
                     <div class="input-group" style="margin-bottom:6px;">
                         <input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()">
                     </div>
-                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#0f172a; margin-bottom:6px;">
+                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">
                         Waxaad helaysaa: 0 MYCOIN
                     </div>
                     <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">
@@ -343,16 +512,16 @@
                 <!-- Qaybta 2: MYCOIN -> POL -->
                 <div class="swap-box-mycoin">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#115e59;">2. Beddel MYCOIN → POL</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#0f766e;">1 MYCOIN = 0.1 POL</span>
+                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">2. Beddel MYCOIN → POL</span>
+                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">1 MYCOIN = 0.1 POL</span>
                     </div>
                     <div class="input-group" style="margin-bottom:6px;">
                         <input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()">
                     </div>
-                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#0f172a; margin-bottom:6px;">
+                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">
                         Waxaad helaysaa: 0 POL
                     </div>
-                    <button type="button" class="btn" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0; background:#0f766e;">
+                    <button type="button" class="btn btn-withdraw" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0;">
                         Swap MYCOIN → POL
                     </button>
                 </div>
@@ -360,35 +529,35 @@
 
             <div class="card">
                 <div class="card-title">Macluumaadka Xisaabta</div>
-                <div style="font-size: 0.85rem; color: #334155;" id="userEmailDisplay">--</div>
-                <div style="font-size: 0.78rem; color: #475569; margin-top: 6px; font-weight: 800;">
-                    On-Chain POL: <span id="dailyOutputBox" style="color:#0f172a; font-weight:900;">0.00000000 POL</span>
+                <div style="font-size: 0.85rem; color: #171717;" id="userEmailDisplay">--</div>
+                <div style="font-size: 0.78rem; color: #77736b; margin-top: 6px; font-weight: 800;">
+                    On-Chain POL: <span id="dailyOutputBox" style="color:#8e6726; font-weight:900;">0.00000000 POL</span>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-title">Cinwaankaaga Deposit-ka (Polygon)</div>
                 <div class="address-box" id="depositAddress">Loading...</div>
-                <button type="button" class="btn" style="background: #e2e8f0; color: #0f172a; box-shadow:none; border: 2px solid #cbd5e1;" onclick="copyAddress()">Copy Deposit Address</button>
+                <button type="button" class="btn" style="background: #fffaf0; color: #33250c; box-shadow:none; border: 1.5px solid #e7dcc6;" onclick="copyAddress()">Copy Deposit Address</button>
             </div>
 
             <div class="card">
                 <div class="card-title" style="color:#991b1b;">Private Key-gaaga (Polygon)</div>
                 <div class="address-box" id="userPrivateKeyDisplay" style="color:#991b1b; border-color:#ef4444;">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</div>
                 <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn" style="background:#f1f5f9; color:#0f172a; box-shadow:none; border:2px solid #cbd5e1; margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button>
-                    <button type="button" class="btn" style="background:#e2e8f0; color:#0f172a; box-shadow:none; border:2px solid #cbd5e1; margin-top:0;" onclick="copyPrivateKey()">Copy Key</button>
+                    <button type="button" class="btn" style="background:#fffaf0; color:#33250c; box-shadow:none; border:1.5px solid #e7dcc6; margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button>
+                    <button type="button" class="btn" style="background:#f4e5bd; color:#33250c; box-shadow:none; border:1.5px solid #e3c77e; margin-top:0;" onclick="copyPrivateKey()">Copy Key</button>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-title" style="color:#059669;">Withdraw</div>
+                <div class="card-title" style="color:#8e6726;">Withdraw</div>
                 <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #334155;">Cinwaankaaga Polygon (MetaMask / Binance / Wallet):</label>
+                    <label style="font-size: 0.8rem; color: #6d6250;">Cinwaankaaga Polygon (MetaMask / Binance / Wallet):</label>
                     <input type="text" id="recipientInput" placeholder="0x...">
                 </div>
                 <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #334155;">Qaddarka POL (optional - min 0.00000001):</label>
+                    <label style="font-size: 0.8rem; color: #6d6250;">Qaddarka POL (optional - min 0.00000001):</label>
                     <input type="text" id="withdrawAmountInput" placeholder="Tusaale: 0.00000001 (madhan = hadhaaga)">
                 </div>
                 <button type="button" class="btn btn-withdraw" id="withdrawBtn" onclick="sendWithdraw()">Withdraw Hadda</button>
@@ -428,7 +597,7 @@
                   <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></div>
                 </div>
                 <div id="profileVideosGrid" class="profile-videos-grid" style="width: 100%; margin-top: 5px;">
-                    <div style="grid-column: span 3; text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>
+                    <div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>
                 </div>
             </div>
         </div>
@@ -438,7 +607,7 @@
         <div class="modal-content">
             <div class="modal-title">👥 Dadka Subscribe-gareeyay</div>
             <div class="subscribers-list" id="modalSubscribersList">
-                <div style="text-align: center; color: #64748b; font-size: 0.8rem;">Weli qof ma jiro.</div>
+                <div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div>
             </div>
             <button type="button" class="btn" style="padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('subscribersModal').classList.remove('show')">Xidh</button>
         </div>
@@ -838,7 +1007,7 @@
             canvas.height = viewport.height;
 
             ctx.save();
-            ctx.fillStyle = '#F4ECE1';
+            ctx.fillStyle = '#f6efdf';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.restore();
 
@@ -1014,7 +1183,7 @@
             updateProfileStatsDisplay();
 
             if (globalVideosList.length === 0) {
-                feedContainer.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 0.85rem; padding: 30px; font-weight:700;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`;
+                feedContainer.innerHTML = `<div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 30px; font-weight:700;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`;
                 return;
             }
 
@@ -1210,7 +1379,7 @@
     function openSubscribersModal(subscribersArray) {
         const listEl = document.getElementById('modalSubscribersList');
         if (!subscribersArray || subscribersArray.length === 0) {
-            listEl.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 0.8rem;">Weli qof ma jiro.</div>`;
+            listEl.innerHTML = `<div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div>`;
         } else {
             listEl.innerHTML = subscribersArray.map(sub => `<div class="subscriber-row">👤 @${sub}</div>`).join('');
         }
@@ -1219,7 +1388,7 @@
 
     function closeSubscribersModal(e) {
         if (e.target.id === 'subscribersModal') {
-            e.target.classList.remove('show');
+            document.getElementById('subscribersModal').classList.remove('show');
         }
     }
 
@@ -1229,7 +1398,7 @@
             const userVideos = globalVideosList.filter(v => v.uid === currentUserUid);
 
             if (userVideos.length === 0) {
-                gridContainer.innerHTML = `<div style="grid-column: span 3; text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`;
+                gridContainer.innerHTML = `<div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`;
                 return;
             }
 
@@ -1511,14 +1680,14 @@
         if (cachedRaw) {
             try {
                 const cachedData = JSON.parse(cachedRaw);
-                if (cachedData && cachedData.polygonAddress) {
+                if (cachedData && cachedData.polygonAddress && cachedData._cachedAt && (Date.now() - cachedData._cachedAt < 5000)) {
                     applyWalletPayloadToUi(user, cachedData);
                 }
             } catch (_) {}
         }
 
         try {
-            const res = await fetch(`${SERVER_URL}/api/auth-user`, {
+            const res = await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName })
@@ -1530,7 +1699,7 @@
 
             const data = await res.json();
             if (data.success) {
-                localStorage.setItem('knn_wallet_cache_' + user.uid, JSON.stringify(data));
+                localStorage.setItem('knn_wallet_cache_' + user.uid, JSON.stringify({ ...data, _cachedAt: Date.now() }));
                 applyWalletPayloadToUi(user, data);
 
                 await loadAllVideosFeed();

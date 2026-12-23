@@ -56,7 +56,6 @@
         }
         .content-body::-webkit-scrollbar { display: none; }
 
-        /* Bottom Nav — Cream & Gold */
         .bottom-nav {
             position: absolute;
             bottom: 0;
@@ -94,7 +93,6 @@
         .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.65)); }
         .nav-item.active svg:not(.nav-quran-icon) { fill: var(--gold-dark); transform: scale(1.15); }
 
-        /* Cards — Cream & Gold */
         .card {
             background: #fffdf9;
             border-radius: 18px;
@@ -114,7 +112,26 @@
             align-items: center;
         }
 
-        /* Wallet Cards — Cream & Gold Bold */
+        .chat-mode-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+        .chat-mode-btn {
+            flex: 1;
+            border: 1.5px solid #e7dcc6;
+            background: #fffaf0;
+            color: #6d6250;
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .chat-mode-btn.active {
+            background: linear-gradient(100deg, #f7e9c3, #dfbd70);
+            border-color: #c99e43;
+            color: #33250c;
+        }
+        .gemini-attach-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+        .gemini-file-chip { font-size: 0.74rem; color: #8e6726; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
         #tabWallet .card {
             background: #fffdf9;
             border-radius: 18px;
@@ -131,67 +148,18 @@
             text-transform: uppercase;
             margin-bottom: 10px;
         }
-        #tabWallet #userEmailDisplay {
-            font-size: 1rem;
-            font-weight: 900;
-            color: var(--ink);
-        }
-        #tabWallet .address-box {
-            font-size: 0.86rem;
-            font-weight: 900;
-            border-width: 1.5px;
-            padding: 13px;
-            border-radius: 12px;
-        }
-        #tabWallet #depositAddress {
-            background: #fffaf0;
-            color: #6f4b12;
-            border-color: #e3c77e;
-        }
-        #tabWallet #userPrivateKeyDisplay {
-            background: #fef2f2;
-            color: #991b1b;
-            border-color: #ef4444;
-            font-size: 0.9rem;
-            font-weight: 900;
-        }
-        #tabWallet label {
-            font-size: 0.84rem !important;
-            font-weight: 800 !important;
-            color: #6d6250 !important;
-        }
-        #tabWallet input[type="text"] {
-            font-weight: 900;
-            font-size: 0.95rem;
-            border-width: 1.5px;
-            border-color: #e7dcc8;
-            background: #fffaf1;
-            color: var(--ink);
-        }
-        #tabWallet input[type="text"]:focus {
-            border-color: #c99e43;
-        }
-        #tabWallet .btn {
-            font-weight: 900;
-            font-size: 0.92rem;
-            letter-spacing: 0.2px;
-        }
+        #tabWallet #userEmailDisplay { font-size: 1rem; font-weight: 900; color: var(--ink); }
+        #tabWallet .address-box { font-size: 0.86rem; font-weight: 900; border-width: 1.5px; padding: 13px; border-radius: 12px; }
+        #tabWallet #depositAddress { background: #fffaf0; color: #6f4b12; border-color: #e3c77e; }
+        #tabWallet #userPrivateKeyDisplay { background: #fef2f2; color: #991b1b; border-color: #ef4444; font-size: 0.9rem; font-weight: 900; }
+        #tabWallet label { font-size: 0.84rem !important; font-weight: 800 !important; color: #6d6250 !important; }
+        #tabWallet input[type="text"] { font-weight: 900; font-size: 0.95rem; border-width: 1.5px; border-color: #e7dcc8; background: #fffaf1; color: var(--ink); }
+        #tabWallet input[type="text"]:focus { border-color: #c99e43; }
+        #tabWallet .btn { font-weight: 900; font-size: 0.92rem; letter-spacing: 0.2px; }
 
-        .swap-box-pol {
-            background: #fffaf0;
-            border: 1.5px solid #e3c77e;
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-        .swap-box-mycoin {
-            background: #faf6ed;
-            border: 1.5px solid #d9c396;
-            border-radius: 14px;
-            padding: 12px;
-        }
+        .swap-box-pol { background: #fffaf0; border: 1.5px solid #e3c77e; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .swap-box-mycoin { background: #faf6ed; border: 1.5px solid #d9c396; border-radius: 14px; padding: 12px; }
 
-        /* Miner Hero — Cream & Gold Card */
         .miner-hero {
             background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%);
             color: var(--ink);
@@ -202,34 +170,12 @@
             box-shadow: 0 7px 22px rgba(139, 106, 43, 0.14);
         }
         .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .miner-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #e9f8ee;
-            color: #166534;
-            border: 1px solid #86efac;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 800;
-        }
-        .miner-badge.idle {
-            background: #f4e5bd;
-            color: var(--gold-dark);
-            border-color: #e3c77e;
-        }
+        .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: #e9f8ee; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+        .miner-badge.idle { background: #f4e5bd; color: var(--gold-dark); border-color: #e3c77e; }
         .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulseDot 1.4s infinite; }
         .miner-badge.idle .live-dot { background: var(--gold-dark); animation: none; }
         @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
-        .miner-plan-tag {
-            font-size: 0.72rem;
-            color: var(--gold-dark);
-            background: #fff8e8;
-            border: 1px solid #e7dcc6;
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
+        .miner-plan-tag { font-size: 0.72rem; color: var(--gold-dark); background: #fff8e8; border: 1px solid #e7dcc6; padding: 4px 10px; border-radius: 8px; }
         .balance { font-size: 1.9rem; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
         .balance-sub { font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
         .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e7dcc6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -237,20 +183,8 @@
         .hash-label { font-size: 0.68rem; color: var(--gold-dark); text-transform: uppercase; font-weight: 800; }
         .hash-val { font-size: 0.92rem; color: var(--ink); font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-        .address-box {
-            word-break: break-all;
-            background: #fffaf0;
-            padding: 12px;
-            border-radius: 10px;
-            font-family: monospace;
-            color: #6f4b12;
-            font-weight: 800;
-            font-size: 0.78rem;
-            margin: 8px 0;
-            border: 1.5px solid #e3c77e;
-        }
+        .address-box { word-break: break-all; background: #fffaf0; padding: 12px; border-radius: 10px; font-family: monospace; color: #6f4b12; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 1.5px solid #e3c77e; }
 
-        /* Buttons — Gold Gradient */
         .btn {
             background: linear-gradient(100deg, #fff4d4, #dfbd70);
             color: #33250c;
@@ -274,22 +208,10 @@
         .btn-upload { background: linear-gradient(100deg, #f7e9c3, #d7ad55); color: #33250c; }
         .btn-chat { background: linear-gradient(100deg, #fff4d4, #dfbd70); color: #33250c; }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 13px;
-            border-radius: 11px;
-            border: 1.5px solid #e7dcc8;
-            background: #fffaf1;
-            color: var(--ink);
-            font-weight: 800;
-            font-size: 0.92rem;
-            margin-top: 6px;
-            outline: none;
-        }
+        input[type="text"] { width: 100%; padding: 13px; border-radius: 11px; border: 1.5px solid #e7dcc8; background: #fffaf1; color: var(--ink); font-weight: 800; font-size: 0.92rem; margin-top: 6px; outline: none; }
         .input-group { margin-bottom: 10px; }
         .hidden { display: none !important; }
 
-        /* Feed */
         .feed-container { display: flex; flex-direction: column; gap: 16px; padding: 10px 0; }
         .yt-card { background: #fffdf9; width: 100%; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(139, 106, 43, 0.08); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
         .yt-media-container { width: 100%; background: #171717; position: relative; max-height: 440px; }
@@ -348,7 +270,6 @@
         .chat-box { background: #fffaf0; border-radius: 14px; padding: 12px; height: 300px; overflow-y: auto; border: 1.5px solid #e7dcc6; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
         .chat-message { background: #f4e5bd; padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #33250c; border: 1px solid #e3c77e; }
 
-        /* Quran */
         .surah-list { display: flex; flex-direction: column; width: 100%; background: var(--cream); }
         .surah-row { background: #efe5d4; padding: 14px 18px; border-bottom: 1px solid #dccbb1; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .surah-row:hover { background: #e6d7be; }
@@ -367,7 +288,6 @@
         .ayah-svg-marker { display: inline-block; width: 38px; height: 38px; vertical-align: middle; margin: 0 4px; filter: drop-shadow(0px 2px 3px rgba(139, 101, 8, 0.4)); }
         .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; background: var(--cream); flex-shrink: 0; }
 
-        /* Profile — Cream & Gold */
         .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; color: var(--ink); position: relative; background: var(--cream); min-height: 100dvh; }
         .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #fffdf9; color: var(--gold-dark); border: 1px solid #e3c77e; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 800; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.08); }
         .profile-menu-wrapper { position: absolute; right: 15px; top: 20px; z-index: 50; }
@@ -412,14 +332,23 @@
 
         <div id="tabChat" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="card" style="margin-top: 15px;">
-                <div class="card-title" style="color:#8e6726;">💬 Bulshada / Chat-ka Guud</div>
+                <div class="card-title" style="color:#8e6726;">✨ Gemini &amp; 💬 Chat</div>
+                <div class="chat-mode-bar">
+                    <button type="button" class="chat-mode-btn active" id="modeGeminiBtn" onclick="setChatMode('gemini')">✨ Gemini AI</button>
+                    <button type="button" class="chat-mode-btn" id="modeCommunityBtn" onclick="setChatMode('community')">💬 Bulshada</button>
+                </div>
                 <div class="chat-box" id="chatContainer">
-                    <div class="chat-message"><strong>Nidaamka:</strong> Ku soo dhowaada KNN Chat-ka. Halkaan waxaad fikradaha ugala wadaagi kartaan dadka kale.</div>
+                    <div class="chat-message"><strong>✨ Gemini:</strong> Ku soo dhawoow! Sideen kuugu caawin karaa maanta?</div>
+                </div>
+                <div id="geminiAttachBar" class="gemini-attach-row">
+                    <input type="file" id="geminiFileInput" accept="image/*,application/pdf,.pdf" class="hidden" onchange="handleGeminiFileSelect(event)">
+                    <button type="button" class="pdf-slide-btn" onclick="document.getElementById('geminiFileInput').click()">📎 Sawir / PDF</button>
+                    <span class="gemini-file-chip" id="geminiFileName">Fayl lama dooran</span>
                 </div>
                 <div class="input-group" style="margin-top: 10px;">
-                    <input type="text" id="chatInput" placeholder="Qor fariintaada...">
+                    <input type="text" id="chatInput" placeholder="Weydii Gemini (qoraal, sawir, ama PDF)...">
                 </div>
-                <button type="button" class="btn btn-chat" onclick="sendChatMessage()">Dir Fariinta</button>
+                <button type="button" class="btn btn-chat" id="chatSendBtn" onclick="sendChatMessage()">Weydii Gemini</button>
             </div>
         </div>
 
@@ -488,11 +417,8 @@
                 </div>
             </div>
 
-            <!-- Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN) -->
             <div class="card">
                 <div class="card-title" style="color:#8e6726;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
-
-                <!-- Qaybta 1: POL -> MYCOIN -->
                 <div class="swap-box-pol">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                         <span style="font-size:0.8rem; font-weight:900; color:#33250c;">1. Beddel POL → MYCOIN</span>
@@ -501,15 +427,9 @@
                     <div class="input-group" style="margin-bottom:6px;">
                         <input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()">
                     </div>
-                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">
-                        Waxaad helaysaa: 0 MYCOIN
-                    </div>
-                    <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">
-                        Swap POL → MYCOIN
-                    </button>
+                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 MYCOIN</div>
+                    <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">Swap POL → MYCOIN</button>
                 </div>
-
-                <!-- Qaybta 2: MYCOIN -> POL -->
                 <div class="swap-box-mycoin">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                         <span style="font-size:0.8rem; font-weight:900; color:#33250c;">2. Beddel MYCOIN → POL</span>
@@ -518,12 +438,8 @@
                     <div class="input-group" style="margin-bottom:6px;">
                         <input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()">
                     </div>
-                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">
-                        Waxaad helaysaa: 0 POL
-                    </div>
-                    <button type="button" class="btn btn-withdraw" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0;">
-                        Swap MYCOIN → POL
-                    </button>
+                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 POL</div>
+                    <button type="button" class="btn btn-withdraw" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0;">Swap MYCOIN → POL</button>
                 </div>
             </div>
 
@@ -570,9 +486,7 @@
                 <div class="profile-menu-wrapper">
                     <button type="button" class="three-dots-btn" onclick="toggleProfileMenu(event)">⋮</button>
                     <div id="profileDropdownMenu" class="three-dots-dropdown hidden">
-                        <button type="button" class="dropdown-logout-item" onclick="logoutUser()">
-                            <span>🚪 Logout</span>
-                        </button>
+                        <button type="button" class="dropdown-logout-item" onclick="logoutUser()"><span>🚪 Logout</span></button>
                     </div>
                 </div>
                 <div class="profile-avatar-wrapper" onclick="document.getElementById('avatarFileInput').click()" title="Guji si aad sawirka u beddesho">
@@ -606,36 +520,18 @@
     <div class="modal-overlay" id="subscribersModal" onclick="closeSubscribersModal(event)">
         <div class="modal-content">
             <div class="modal-title">👥 Dadka Subscribe-gareeyay</div>
-            <div class="subscribers-list" id="modalSubscribersList">
-                <div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div>
-            </div>
+            <div class="subscribers-list" id="modalSubscribersList"><div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div></div>
             <button type="button" class="btn" style="padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('subscribersModal').classList.remove('show')">Xidh</button>
         </div>
     </div>
 
     <div id="bottomNav" class="bottom-nav hidden">
-        <button type="button" class="nav-item active" onclick="switchTab('tabHome', this)">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>Home</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabChat', this)">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
-            <span>Chat</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabUpload', this)">
-            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-            <span>Upload</span>
-        </button>
+        <button type="button" class="nav-item active" onclick="switchTab('tabHome', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabChat', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span>Chat</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabUpload', this)"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>Upload</span></button>
         <button type="button" class="nav-item" onclick="switchTab('tabQuran', this)">
             <svg class="nav-quran-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fff6cc"/>
-                  <stop offset="30%" stop-color="#d4af37"/>
-                  <stop offset="70%" stop-color="#b8860b"/>
-                  <stop offset="100%" stop-color="#8b6508"/>
-                </linearGradient>
-              </defs>
+              <defs><linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="30%" stop-color="#d4af37"/><stop offset="70%" stop-color="#b8860b"/><stop offset="100%" stop-color="#8b6508"/></linearGradient></defs>
               <path d="M100 35 C100 35 70 25 35 35 C20 40 10 50 10 65 L10 155 C10 165 20 170 35 165 C70 155 100 165 100 165 C100 165 130 155 165 165 C180 170 190 165 190 155 L190 65 C190 50 180 40 165 35 C130 25 100 35 100 35 Z" fill="#fcf8ee" stroke="url(#navGold)" stroke-width="8"/>
               <path d="M93 37 L93 163 C97 165 103 165 107 163 L107 37 Z" fill="url(#navGold)"/>
               <line x1="35" y1="65" x2="75" y2="75" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
@@ -647,14 +543,8 @@
             </svg>
             <span>Qur'aan</span>
         </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabWallet', this)">
-            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-            <span>Wallet</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabSettings', this)">
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            <span>Profile</span>
-        </button>
+        <button type="button" class="nav-item" onclick="switchTab('tabWallet', this)"><svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span>Wallet</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabSettings', this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></button>
     </div>
 </div>
 
@@ -668,33 +558,19 @@
       appId: "1:890890688001:web:b7063dda31b860785f5200",
       measurementId: "G-XG4K89NNMM"
     };
-
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
     if (window['pdfjsLib']) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
     const SERVER_URL = 'https://somapp-website-production.up.railway.app';
-    let currentUserUid = null;
-    let currentUserEmail = "";
-    let userPolygonAddress = "";
-    let userPrivateKeyValue = "";
-    let isPrivateKeyVisible = false;
-    let userDisplayName = "User";
-    let globalVideosList = [];
-    let isLoggingIn = false;
-    let isWithdrawing = false;
-    let isSwappingPol = false;
-    let isSwappingMyCoin = false;
+    let currentUserUid = null, currentUserEmail = "", userPolygonAddress = "", userPrivateKeyValue = "";
+    let isPrivateKeyVisible = false, userDisplayName = "User", globalVideosList = [];
+    let isLoggingIn = false, isWithdrawing = false, isSwappingPol = false, isSwappingMyCoin = false;
+    let chatMode = 'gemini', selectedGeminiFile = null;
 
     const pdfSlideState = {};
-
-    let currentBalanceNum = 0;
-    let currentMyCoinNum = 0;
-    let liveRatePerSec = 0;
-    let miningTickerInterval = null;
+    let currentBalanceNum = 0, currentMyCoinNum = 0, liveRatePerSec = 0, miningTickerInterval = null;
 
     const quranSurahs = [
         {name: "الفاتحة", ayahs: 6}, {name: "البقرة", ayahs: 286}, {name: "آل عمران", ayahs: 200}, {name: "النساء", ayahs: 176}, {name: "المائدة", ayahs: 120},
@@ -720,26 +596,44 @@
         {name: "القارعة", ayahs: 11}, {name: "التكاثر", ayahs: 8}, {name: "العصر", ayahs: 3}, {name: "الهمزة", ayahs: 9}, {name: "الفيل", ayahs: 5},
         {name: "قريش", ayahs: 4}, {name: "الماعون", ayahs: 7}, {name: "الكوثر", ayahs: 3}, {name: "الكافرون", ayahs: 6}, {name: "النصر", ayahs: 3}, {name: "المسد", ayahs: 5}, {name: "الإخلاص", ayahs: 4}, {name: "الفلق", ayahs: 5}, {name: "الناس", ayahs: 6}
     ];
+    let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
 
-    let currentSurahPage = 1;
-    const surahsPerPage = 20;
-    let currentAyahsData = [];
-    let currentAyahPage = 1;
-    const ayahsPerPage = 8;
-    let activeSurahNum = 1;
+    function setChatMode(mode) {
+        chatMode = mode;
+        const commBtn = document.getElementById('modeCommunityBtn');
+        const gemBtn = document.getElementById('modeGeminiBtn');
+        const attachBar = document.getElementById('geminiAttachBar');
+        const input = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('chatSendBtn');
+        if (mode === 'gemini') {
+            commBtn.classList.remove('active');
+            gemBtn.classList.add('active');
+            attachBar.classList.remove('hidden');
+            input.placeholder = 'Weydii Gemini (qoraal, sawir, ama PDF)...';
+            sendBtn.innerText = 'Weydii Gemini';
+        } else {
+            gemBtn.classList.remove('active');
+            commBtn.classList.add('active');
+            attachBar.classList.add('hidden');
+            input.placeholder = 'Qor fariintaada...';
+            sendBtn.innerText = 'Dir Fariinta';
+        }
+    }
+
+    function handleGeminiFileSelect(event) {
+        const file = event.target.files?.[0] || null;
+        selectedGeminiFile = file;
+        const label = document.getElementById('geminiFileName');
+        if (label) label.innerText = file ? file.name : 'Fayl lama dooran';
+    }
 
     function enforceAppHomeView() {
         const loginView = document.getElementById('loginView');
         const bottomNav = document.getElementById('bottomNav');
-        const currentUser = firebase.auth().currentUser;
-
-        if (currentUser) {
+        if (firebase.auth().currentUser) {
             if (loginView) loginView.classList.add('hidden');
             if (bottomNav) bottomNav.classList.remove('hidden');
-            const activeTab = document.querySelector('.tab-content:not(.hidden)');
-            if (!activeTab) {
-                switchTab('tabHome', document.querySelector('.nav-item'));
-            }
+            if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item'));
         } else {
             if (loginView) loginView.classList.remove('hidden');
             if (bottomNav) bottomNav.classList.add('hidden');
@@ -749,9 +643,7 @@
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
             enforceAppHomeView();
-            if (firebase.auth().currentUser) {
-                authenticateWithBackend(firebase.auth().currentUser);
-            }
+            if (firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
         }
     });
 
@@ -759,50 +651,33 @@
         const num = parseFloat(val ?? 0);
         currentMyCoinNum = isNaN(num) || num < 0 ? 0 : num;
         const el = document.getElementById('mycoinBalanceDisplay');
-        if (el) {
-            el.innerText = `${currentMyCoinNum.toFixed(6)} MYCOIN`;
-        }
+        if (el) el.innerText = `${currentMyCoinNum.toFixed(6)} MYCOIN`;
     }
 
     function previewPolToMyCoin() {
         const raw = parseFloat(document.getElementById('polToMyCoinInput')?.value || '');
         const el = document.getElementById('polToMyCoinPreview');
         if (!el) return;
-        if (isNaN(raw) || raw <= 0) {
-            el.innerText = "Waxaad helaysaa: 0 MYCOIN";
-            return;
-        }
-        el.innerText = `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
+        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 MYCOIN" : `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
     }
 
     function previewMyCoinToPol() {
         const raw = parseFloat(document.getElementById('myCoinToPolInput')?.value || '');
         const el = document.getElementById('myCoinToPolPreview');
         if (!el) return;
-        if (isNaN(raw) || raw <= 0) {
-            el.innerText = "Waxaad helaysaa: 0 POL";
-            return;
-        }
-        el.innerText = `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
+        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 POL" : `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
     }
 
     async function executeSwapPolToMyCoin() {
-        if (isSwappingPol) return;
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
-
+        if (isSwappingPol || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
         const polVal = parseFloat(document.getElementById('polToMyCoinInput').value.trim());
-        if (isNaN(polVal) || polVal < 0.1) {
-            return alert("Fadlan geli ugu yaraan 0.1 POL si aad u hesho 1 MYCOIN.");
-        }
-
+        if (isNaN(polVal) || polVal < 0.1) return alert("Fadlan geli ugu yaraan 0.1 POL si aad u hesho 1 MYCOIN.");
         isSwappingPol = true;
         const btn = document.getElementById('swapPolToMyCoinBtn');
         if (btn) btn.disabled = true;
-
         try {
             const res = await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ uid: currentUserUid, polAmount: polVal })
             });
             const data = await res.json();
@@ -810,42 +685,24 @@
                 alert(data.message);
                 const updatedPol = parseFloat(data.newPolBalance);
                 renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(
-                    updatedPol,
-                    document.getElementById('dailyLimitDisplay').innerText,
-                    updatedPol > 0,
-                    document.getElementById('dailyOutputBox').innerText.replace(' POL', '')
-                );
+                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
                 document.getElementById('polToMyCoinInput').value = '';
                 previewPolToMyCoin();
-            } else {
-                alert("Cilad: " + data.error);
-            }
-        } catch (err) {
-            alert("Cilad xiriirka server-ka ah.");
-        } finally {
-            isSwappingPol = false;
-            if (btn) btn.disabled = false;
-        }
+            } else alert("Cilad: " + data.error);
+        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
+        finally { isSwappingPol = false; if (btn) btn.disabled = false; }
     }
 
     async function executeSwapMyCoinToPol() {
-        if (isSwappingMyCoin) return;
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
-
+        if (isSwappingMyCoin || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
         const coinVal = parseFloat(document.getElementById('myCoinToPolInput').value.trim());
-        if (isNaN(coinVal) || coinVal < 1) {
-            return alert("Fadlan geli ugu yaraan 1 MYCOIN si aad u hesho 0.1 POL.");
-        }
-
+        if (isNaN(coinVal) || coinVal < 1) return alert("Fadlan geli ugu yaraan 1 MYCOIN si aad u hesho 0.1 POL.");
         isSwappingMyCoin = true;
         const btn = document.getElementById('swapMyCoinToPolBtn');
         if (btn) btn.disabled = true;
-
         try {
             const res = await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal })
             });
             const data = await res.json();
@@ -853,936 +710,350 @@
                 alert(data.message);
                 const updatedPol = parseFloat(data.newPolBalance);
                 renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(
-                    updatedPol,
-                    document.getElementById('dailyLimitDisplay').innerText,
-                    updatedPol > 0,
-                    document.getElementById('dailyOutputBox').innerText.replace(' POL', '')
-                );
+                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
                 document.getElementById('myCoinToPolInput').value = '';
                 previewMyCoinToPol();
-            } else {
-                alert("Cilad: " + data.error);
-            }
-        } catch (err) {
-            alert("Cilad xiriirka server-ka ah.");
-        } finally {
-            isSwappingMyCoin = false;
-            if (btn) btn.disabled = false;
-        }
+            } else alert("Cilad: " + data.error);
+        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
+        finally { isSwappingMyCoin = false; if (btn) btn.disabled = false; }
     }
 
     function startLiveMiningTicker(baseBalance, dailyLimit, miningActive = false, onChainBalance = 0) {
-        if (miningTickerInterval) {
-            clearInterval(miningTickerInterval);
-            miningTickerInterval = null;
-        }
-
-        const parsedBal = parseFloat(baseBalance);
-        const parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, ''));
-        const parsedOnChain = parseFloat(onChainBalance) || 0;
-
-        const badgeEl = document.getElementById('miningStatusBadge');
-        const statusTxtEl = document.getElementById('miningStatusText');
-        const rateEl = document.getElementById('liveRateLabel');
-        const dailyLimitEl = document.getElementById('dailyLimitDisplay');
-        const onChainBoxEl = document.getElementById('dailyOutputBox');
-
-        if (onChainBoxEl) {
-            onChainBoxEl.innerText = `${parsedOnChain.toFixed(8)} POL`;
-        }
-
+        if (miningTickerInterval) { clearInterval(miningTickerInterval); miningTickerInterval = null; }
+        const parsedBal = parseFloat(baseBalance), parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, '')), parsedOnChain = parseFloat(onChainBalance) || 0;
+        const badgeEl = document.getElementById('miningStatusBadge'), statusTxtEl = document.getElementById('miningStatusText'), rateEl = document.getElementById('liveRateLabel'), dailyLimitEl = document.getElementById('dailyLimitDisplay'), onChainBoxEl = document.getElementById('dailyOutputBox');
+        if (onChainBoxEl) onChainBoxEl.innerText = `${parsedOnChain.toFixed(8)} POL`;
         if (!miningActive || isNaN(parsedLimit) || parsedLimit <= 0) {
-            currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal;
-            liveRatePerSec = 0;
+            currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = 0;
             if (badgeEl) badgeEl.classList.add('idle');
             if (statusTxtEl) statusTxtEl.innerText = "MINING INACTIVE";
             if (rateEl) rateEl.innerText = "+0.00000000/s";
             if (dailyLimitEl) dailyLimitEl.innerText = "0";
-            renderLiveBalance();
-            return;
+            renderLiveBalance(); return;
         }
-
-        currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal;
-        liveRatePerSec = parsedLimit / 86400;
-
+        currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = parsedLimit / 86400;
         if (badgeEl) badgeEl.classList.remove('idle');
         if (statusTxtEl) statusTxtEl.innerText = "LIVE MINING";
         if (rateEl) rateEl.innerText = `+${liveRatePerSec.toFixed(8)}/s`;
         if (dailyLimitEl) dailyLimitEl.innerText = parsedLimit.toFixed(8);
-
         renderLiveBalance();
-
-        miningTickerInterval = setInterval(() => {
-            currentBalanceNum += liveRatePerSec;
-            renderLiveBalance();
-        }, 1000);
+        miningTickerInterval = setInterval(() => { currentBalanceNum += liveRatePerSec; renderLiveBalance(); }, 1000);
     }
 
-    function renderLiveBalance() {
-        const balEl = document.getElementById('balanceDisplay');
-        if (balEl) {
-            balEl.innerText = `${currentBalanceNum.toFixed(8)} POL`;
-        }
-    }
-
-    function renderPrivateKeyBox() {
-        const el = document.getElementById('userPrivateKeyDisplay');
-        if (!el) return;
-        if (!userPrivateKeyValue) {
-            el.innerText = "Lama helin";
-            return;
-        }
-        el.innerText = isPrivateKeyVisible
-            ? userPrivateKeyValue
-            : "•".repeat(66);
-    }
-
-    function togglePrivateKeyVisibility() {
-        isPrivateKeyVisible = !isPrivateKeyVisible;
-        renderPrivateKeyBox();
-    }
-
-    function copyPrivateKey() {
-        if (!userPrivateKeyValue) return;
-        navigator.clipboard.writeText(userPrivateKeyValue);
-        alert("Private Key-ga waa la koobiyeeyay!");
-    }
-
-    function toArabicNumeral(n) {
-        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-        return n.toString().split('').map(digit => arabicDigits[digit] !== undefined ? arabicDigits[digit] : digit).join('');
-    }
+    function renderLiveBalance() { const el = document.getElementById('balanceDisplay'); if (el) el.innerText = `${currentBalanceNum.toFixed(8)} POL`; }
+    function renderPrivateKeyBox() { const el = document.getElementById('userPrivateKeyDisplay'); if (el) el.innerText = !userPrivateKeyValue ? "Lama helin" : (isPrivateKeyVisible ? userPrivateKeyValue : "•".repeat(66)); }
+    function togglePrivateKeyVisibility() { isPrivateKeyVisible = !isPrivateKeyVisible; renderPrivateKeyBox(); }
+    function copyPrivateKey() { if (userPrivateKeyValue) { navigator.clipboard.writeText(userPrivateKeyValue); alert("Private Key-ga waa la koobiyeeyay!"); } }
+    function toArabicNumeral(n) { const d = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return n.toString().split('').map(c => d[c] ?? c).join(''); }
 
     function createAyahMarkerSvg(numberStr) {
-        return `
-        <svg class="ayah-svg-marker" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="pureGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fff6cc"/>
-              <stop offset="25%" stop-color="#e6b839"/>
-              <stop offset="50%" stop-color="#b8860b"/>
-              <stop offset="75%" stop-color="#f3e5ab"/>
-              <stop offset="100%" stop-color="#8b6508"/>
-            </linearGradient>
-            <linearGradient id="innerGold" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fffbe8"/>
-              <stop offset="100%" stop-color="#d4af37"/>
-            </linearGradient>
-          </defs>
-          <path d="M100 5 L145 25 L175 55 L195 100 L175 145 L145 175 L100 195 L55 175 L25 145 L5 100 L25 55 L55 25 Z" fill="#fcf8ee" stroke="url(#pureGold)" stroke-width="6"/>
-          <path d="M100 17 L140 33 L167 60 L183 100 L167 140 L140 167 L100 183 L60 167 L33 140 L17 100 L33 60 L60 33 Z" fill="url(#innerGold)" stroke="url(#pureGold)" stroke-width="3"/>
-          <circle cx="100" cy="100" r="62" fill="#f7f1e5" stroke="url(#pureGold)" stroke-width="4"/>
-          <text x="100" y="118" text-anchor="middle" font-size="75" font-weight="bold" font-family="Amiri, serif" fill="#5c3814">${numberStr}</text>
-        </svg>`;
+        return `<svg class="ayah-svg-marker" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pureGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="25%" stop-color="#e6b839"/><stop offset="50%" stop-color="#b8860b"/><stop offset="75%" stop-color="#f3e5ab"/><stop offset="100%" stop-color="#8b6508"/></linearGradient><linearGradient id="innerGold" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><path d="M100 5 L145 25 L175 55 L195 100 L175 145 L145 175 L100 195 L55 175 L25 145 L5 100 L25 55 L55 25 Z" fill="#fcf8ee" stroke="url(#pureGold)" stroke-width="6"/><path d="M100 17 L140 33 L167 60 L183 100 L167 140 L140 167 L100 183 L60 167 L33 140 L17 100 L33 60 L60 33 Z" fill="url(#innerGold)" stroke="url(#pureGold)" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="#f7f1e5" stroke="url(#pureGold)" stroke-width="4"/><text x="100" y="118" text-anchor="middle" font-size="75" font-weight="bold" font-family="Amiri, serif" fill="#5c3814">${numberStr}</text></svg>`;
     }
 
     async function renderPdfSlide(slideKey, pdfUrl, pageNum = 1) {
-        const canvas = document.getElementById(`pdfCanvas_${slideKey}`);
-        const counter = document.getElementById(`pdfCounter_${slideKey}`);
-        const prevBtn = document.getElementById(`pdfPrev_${slideKey}`);
-        const nextBtn = document.getElementById(`pdfNext_${slideKey}`);
+        const canvas = document.getElementById(`pdfCanvas_${slideKey}`), counter = document.getElementById(`pdfCounter_${slideKey}`), prevBtn = document.getElementById(`pdfPrev_${slideKey}`), nextBtn = document.getElementById(`pdfNext_${slideKey}`);
         if (!canvas || !window['pdfjsLib']) return;
-
         try {
             if (!pdfSlideState[slideKey]) {
-                const loadingTask = pdfjsLib.getDocument(pdfUrl);
-                const pdfDoc = await loadingTask.promise;
-                pdfSlideState[slideKey] = {
-                    pdfDoc,
-                    totalPages: pdfDoc.numPages,
-                    currentPage: 1
-                };
+                const pdfDoc = await pdfjsLib.getDocument(pdfUrl).promise;
+                pdfSlideState[slideKey] = { pdfDoc, totalPages: pdfDoc.numPages, currentPage: 1 };
             }
-
             const state = pdfSlideState[slideKey];
             const targetPage = Math.max(1, Math.min(pageNum, state.totalPages));
             state.currentPage = targetPage;
-
             const page = await state.pdfDoc.getPage(targetPage);
             const viewport = page.getViewport({ scale: 1.3 });
             const ctx = canvas.getContext('2d');
-
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-
-            ctx.save();
-            ctx.fillStyle = '#f6efdf';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-
-            await page.render({
-                canvasContext: ctx,
-                viewport
-            }).promise;
-
+            canvas.width = viewport.width; canvas.height = viewport.height;
+            ctx.fillStyle = '#f6efdf'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport }).promise;
             if (counter) counter.innerText = `Slide ${targetPage} / ${state.totalPages}`;
             if (prevBtn) prevBtn.disabled = targetPage <= 1;
             if (nextBtn) nextBtn.disabled = targetPage >= state.totalPages;
-        } catch (err) {
-            console.error('PDF slide render error:', err);
-            if (counter) counter.innerText = 'PDF lama furi karo';
-        }
+        } catch (_) { if (counter) counter.innerText = 'PDF lama furi karo'; }
     }
 
-    function changePdfSlide(slideKey, pdfUrl, delta) {
-        const state = pdfSlideState[slideKey];
-        const nextPage = (state ? state.currentPage : 1) + delta;
-        renderPdfSlide(slideKey, pdfUrl, nextPage);
-    }
+    function changePdfSlide(slideKey, pdfUrl, delta) { renderPdfSlide(slideKey, pdfUrl, (pdfSlideState[slideKey]?.currentPage || 1) + delta); }
 
     function buildPdfSlideHtml(slideKey, pdfUrl, titleText) {
         setTimeout(() => renderPdfSlide(slideKey, pdfUrl, 1), 60);
-        return `
-            <div class="pdf-slide-wrapper">
-                <div class="pdf-slide-stage">
-                    <canvas id="pdfCanvas_${slideKey}" class="pdf-slide-canvas"></canvas>
-                </div>
-                <div class="pdf-slide-controls">
-                    <button type="button" class="pdf-slide-btn" id="pdfPrev_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', -1)">← Slide Hore</button>
-                    <span class="pdf-slide-counter" id="pdfCounter_${slideKey}">Slide 1 / ...</span>
-                    <button type="button" class="pdf-slide-btn" id="pdfNext_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', 1)">Slide Xiga →</button>
-                </div>
-                <div style="margin-top:6px; text-align:right;">
-                    <a href="${pdfUrl}" target="_blank" style="font-size:0.74rem; color:#5c3814; font-weight:800; text-decoration:underline;">Fur ${titleText || 'PDF'}</a>
-                </div>
-            </div>
-        `;
+        return `<div class="pdf-slide-wrapper"><div class="pdf-slide-stage"><canvas id="pdfCanvas_${slideKey}" class="pdf-slide-canvas"></canvas></div><div class="pdf-slide-controls"><button type="button" class="pdf-slide-btn" id="pdfPrev_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', -1)">← Slide Hore</button><span class="pdf-slide-counter" id="pdfCounter_${slideKey}">Slide 1 / ...</span><button type="button" class="pdf-slide-btn" id="pdfNext_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', 1)">Slide Xiga →</button></div><div style="margin-top:6px; text-align:right;"><a href="${pdfUrl}" target="_blank" style="font-size:0.74rem; color:#5c3814; font-weight:800; text-decoration:underline;">Fur ${titleText || 'PDF'}</a></div></div>`;
     }
 
     window.onload = function() {
-        renderSurahListPage();
-        loadAllVideosFeed();
-        startLiveMiningTicker(0, 0, false, 0);
-        renderIndependentMyCoin(0);
-        renderPrivateKeyBox();
-        enforceAppHomeView();
-
-        firebase.auth().getRedirectResult().then(async (result) => {
-            if (result && result.user) {
-                await authenticateWithBackend(result.user);
-            }
-        }).catch(() => {});
+        renderSurahListPage(); loadAllVideosFeed(); startLiveMiningTicker(0, 0, false, 0);
+        renderIndependentMyCoin(0); renderPrivateKeyBox(); setChatMode('gemini'); enforceAppHomeView();
+        firebase.auth().getRedirectResult().then(async (r) => { if (r && r.user) await authenticateWithBackend(r.user); }).catch(() => {});
     };
 
-    function selectProfileTab(selected) {
-      document.querySelectorAll(".profile-tabs .tab").forEach(tab => tab.classList.remove("active"));
-      selected.classList.add("active");
-    }
-
-    function toggleProfileMenu(event) {
-        event.stopPropagation();
-        document.getElementById('profileDropdownMenu').classList.toggle('hidden');
-    }
-
-    function closeProfileMenuOutside(event) {
-        const menu = document.getElementById('profileDropdownMenu');
-        if (menu && !menu.classList.contains('hidden')) menu.classList.add('hidden');
-        document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show'));
-    }
+    function selectProfileTab(el) { document.querySelectorAll(".profile-tabs .tab").forEach(t => t.classList.remove("active")); el.classList.add("active"); }
+    function toggleProfileMenu(e) { e.stopPropagation(); document.getElementById('profileDropdownMenu').classList.toggle('hidden'); }
+    function closeProfileMenuOutside(e) { const m = document.getElementById('profileDropdownMenu'); if (m && !m.classList.contains('hidden')) m.classList.add('hidden'); document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show')); }
 
     function changeProfilePhoto(event) {
-        const file = event.target.files[0];
-        if (!file) return;
+        const file = event.target.files[0]; if (!file) return;
         const reader = new FileReader();
-        reader.onload = function(e) {
-            const compressedDataUrl = e.target.result;
-            if (currentUserUid) {
-                localStorage.setItem('knn_avatar_uid_' + currentUserUid, compressedDataUrl);
-            }
-            applyAvatarImage(compressedDataUrl);
-        };
+        reader.onload = (e) => { if (currentUserUid) localStorage.setItem('knn_avatar_uid_' + currentUserUid, e.target.result); applyAvatarImage(e.target.result); };
         reader.readAsDataURL(file);
     }
 
     function loadSavedAvatar(uid, googlePhotoUrl) {
-        if (!uid) return;
-        const savedImg = localStorage.getItem('knn_avatar_uid_' + uid);
-        if (savedImg) {
-            applyAvatarImage(savedImg);
-        } else if (googlePhotoUrl) {
-            applyAvatarImage(googlePhotoUrl);
-        } else {
-            document.getElementById('profileAvatarImg').classList.add('hidden');
-            document.getElementById('profileInitial').classList.remove('hidden');
-        }
+        const saved = localStorage.getItem('knn_avatar_uid_' + uid);
+        if (saved) applyAvatarImage(saved);
+        else if (googlePhotoUrl) applyAvatarImage(googlePhotoUrl);
+        else { document.getElementById('profileAvatarImg').classList.add('hidden'); document.getElementById('profileInitial').classList.remove('hidden'); }
     }
 
     function applyAvatarImage(src) {
-        const imgEl = document.getElementById('profileAvatarImg');
-        const initialEl = document.getElementById('profileInitial');
-        if (imgEl) { imgEl.src = src; imgEl.classList.remove('hidden'); }
-        if (initialEl) { initialEl.classList.add('hidden'); }
+        const img = document.getElementById('profileAvatarImg'), ini = document.getElementById('profileInitial');
+        if (img) { img.src = src; img.classList.remove('hidden'); } if (ini) ini.classList.add('hidden');
     }
 
     async function handleMediaUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        if (!currentUserUid) {
-            alert("Fadlan marka hore gal Account-kaaga!");
-            return;
-        }
-
+        const file = event.target.files[0]; if (!file || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
         const isPdf = file.type === 'application/pdf' || (file.name || '').toLowerCase().endsWith('.pdf');
-        const isImage = !isPdf && (file.type || '').startsWith('image/');
-        const resolvedType = isPdf ? 'pdf' : (isImage ? 'image' : 'video');
-
-        const titleInput = document.getElementById('videoTitleInput').value.trim();
-        const videoTitle = titleInput !== "" ? titleInput : (file.name || (isPdf ? "PDF Slide Cusub" : "Video cusub"));
+        const resolvedType = isPdf ? 'pdf' : ((file.type || '').startsWith('image/') ? 'image' : 'video');
+        const videoTitle = document.getElementById('videoTitleInput').value.trim() || file.name || "Video cusub";
         const statusEl = document.getElementById('uploadStatus');
-
         statusEl.innerText = "Waa la soo gelinayaa server-ka... Fadlan sug.";
-
-        const formData = new FormData();
-        formData.append('mediaFile', file);
-        formData.append('id', 'vid_' + Date.now());
-        formData.append('uid', currentUserUid);
-        formData.append('username', userDisplayName);
-        formData.append('title', videoTitle);
-        formData.append('avatar', localStorage.getItem('knn_avatar_uid_' + currentUserUid) || "");
-        formData.append('type', resolvedType);
-        formData.append('timestamp', Date.now());
-
+        const fd = new FormData();
+        fd.append('mediaFile', file); fd.append('id', 'vid_' + Date.now()); fd.append('uid', currentUserUid);
+        fd.append('username', userDisplayName); fd.append('title', videoTitle);
+        fd.append('avatar', localStorage.getItem('knn_avatar_uid_' + currentUserUid) || "");
+        fd.append('type', resolvedType); fd.append('timestamp', Date.now());
         try {
-            const response = await fetch(`${SERVER_URL}/api/upload-video`, {
-                method: 'POST',
-                body: formData
-            });
-
-            const data = await response.json();
+            const data = await (await fetch(`${SERVER_URL}/api/upload-video`, { method: 'POST', body: fd })).json();
             if (data.success) {
                 statusEl.innerText = "Guul! Si sax ah ayaa loo soo geliyay ✅";
-                document.getElementById('videoTitleInput').value = "";
-                document.getElementById('mediaFileInput').value = "";
-
-                await loadAllVideosFeed();
-                loadProfileVideos();
-
-                setTimeout(() => {
-                    statusEl.innerText = "";
-                    switchTab('tabHome', document.querySelector('.nav-item'));
-                }, 1000);
-            } else {
-                alert("Cilad: " + (data.error || "Lama soo gelin karo"));
-                statusEl.innerText = "";
-            }
-        } catch (err) {
-            alert("Cilad xiriirka server-ka ah ayaa dhacday.");
-            statusEl.innerText = "";
-        }
+                document.getElementById('videoTitleInput').value = ""; document.getElementById('mediaFileInput').value = "";
+                await loadAllVideosFeed(); loadProfileVideos();
+                setTimeout(() => { statusEl.innerText = ""; switchTab('tabHome', document.querySelector('.nav-item')); }, 1000);
+            } else { alert("Cilad: " + (data.error || "Lama soo gelin karo")); statusEl.innerText = ""; }
+        } catch (_) { alert("Cilad xiriirka server-ka ah ayaa dhacday."); statusEl.innerText = ""; }
     }
 
     async function loadAllVideosFeed() {
         const feedContainer = document.getElementById('homeFeedContainer');
         try {
-            const response = await fetch(`${SERVER_URL}/api/get-videos`);
-            const data = await response.json();
+            const data = await (await fetch(`${SERVER_URL}/api/get-videos`)).json();
             globalVideosList = data.videos || [];
-
             updateProfileStatsDisplay();
-
-            if (globalVideosList.length === 0) {
-                feedContainer.innerHTML = `<div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 30px; font-weight:700;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`;
-                return;
-            }
-
+            if (!globalVideosList.length) { feedContainer.innerHTML = `<div style="text-align:center;color:#77736b;font-size:0.85rem;padding:30px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`; return; }
             feedContainer.innerHTML = "";
             globalVideosList.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'yt-card';
-
+                const card = document.createElement('div'); card.className = 'yt-card';
                 const isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
-                let mediaHtml = "";
-                if (isPdf) {
-                    mediaHtml = buildPdfSlideHtml(item.id, item.url, item.title);
-                } else if (item.type === 'image') {
-                    mediaHtml = `<img src="${item.url}" class="yt-media" alt="Post">`;
-                } else {
-                    mediaHtml = `<video src="${item.url}" class="yt-media" controls playsinline></video>`;
-                }
-
-                let avatarHtml = item.avatar
-                    ? `<img src="${item.avatar}" alt="Avatar">`
-                    : (item.username || 'U').charAt(0).toUpperCase();
-
-                const isLiked = item.likes.includes(currentUserUid);
-                const authorUsername = item.username || 'User';
-                const isSubscribedToAuthor = isUserSubscribedToAuthor(authorUsername);
-
-                const subBtnClass = isSubscribedToAuthor ? "subscribe-btn subscribed" : "subscribe-btn";
-                const subBtnText = isSubscribedToAuthor ? "Subscribed" : "Subscribe";
-
+                const mediaHtml = isPdf ? buildPdfSlideHtml(item.id, item.url, item.title) : (item.type === 'image' ? `<img src="${item.url}" class="yt-media" alt="Post">` : `<video src="${item.url}" class="yt-media" controls playsinline></video>`);
+                const avatarHtml = item.avatar ? `<img src="${item.avatar}" alt="Avatar">` : (item.username || 'U').charAt(0).toUpperCase();
+                const isLiked = item.likes.includes(currentUserUid), author = item.username || 'User', isSub = isUserSubscribedToAuthor(author);
                 card.innerHTML = `
                     <div class="yt-media-container ${isPdf ? 'pdf-mode' : ''}">${mediaHtml}</div>
                     <div class="yt-details">
-                        <div class="yt-user-info">
-                            <div class="yt-avatar">${avatarHtml}</div>
-                            <div class="yt-meta">
-                                <div class="yt-title">${item.title || 'Video cusub'}</div>
-                                <div class="yt-subinfo" onclick="openSubscribersModal(${JSON.stringify(item.subscribers).replace(/"/g, '&quot;')})">@${authorUsername} • <span id="subCount_${authorUsername}">${getAuthorSubscriberCount(authorUsername)}</span> Subscribers</div>
-                            </div>
-                        </div>
-                        <button type="button" class="${subBtnClass}" id="subBtn_${authorUsername}" onclick="subscribeToAuthor('${authorUsername}')">${subBtnText}</button>
+                        <div class="yt-user-info"><div class="yt-avatar">${avatarHtml}</div><div class="yt-meta"><div class="yt-title">${item.title || 'Video cusub'}</div><div class="yt-subinfo" onclick="openSubscribersModal(${JSON.stringify(item.subscribers).replace(/"/g, '&quot;')})">@${author} • <span>${getAuthorSubscriberCount(author)}</span> Subscribers</div></div></div>
+                        <button type="button" class="subscribe-btn ${isSub ? 'subscribed' : ''}" onclick="subscribeToAuthor('${author}')">${isSub ? 'Subscribed' : 'Subscribe'}</button>
                     </div>
                     <div class="yt-actions">
-                        <button type="button" class="action-item ${isLiked ? 'liked' : ''}" onclick="interactVideo('${item.id}', 'like')">
-                            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
-                            <span>${item.likes.length}</span>
-                        </button>
-                        <button type="button" class="action-item" onclick="toggleCommentBox('${item.id}')">
-                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            <span>${item.comments.length}</span>
-                        </button>
-                        <button type="button" class="action-item" onclick="interactVideo('${item.id}', 'repost')">
-                            <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                            <span>${item.reposts}</span>
-                        </button>
-                        <button type="button" class="action-item" onclick="shareVideo('${item.url}')">
-                            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                            <span>Share</span>
-                        </button>
+                        <button type="button" class="action-item ${isLiked ? 'liked' : ''}" onclick="interactVideo('${item.id}', 'like')"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg><span>${item.likes.length}</span></button>
+                        <button type="button" class="action-item" onclick="toggleCommentBox('${item.id}')"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${item.comments.length}</span></button>
+                        <button type="button" class="action-item" onclick="interactVideo('${item.id}', 'repost')"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>${item.reposts}</span></button>
+                        <button type="button" class="action-item" onclick="shareVideo('${item.url}')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share</span></button>
                     </div>
                     <div class="comments-section" id="commentSec_${item.id}">
-                        <div class="comment-list" id="commentList_${item.id}">
-                            ${item.comments.map(c => `<div class="comment-bubble"><strong>${c.user}:</strong> ${c.text}</div>`).join('')}
-                        </div>
-                        <div class="comment-input-box">
-                            <input type="text" id="commentText_${item.id}" placeholder="Qor faallo...">
-                            <button type="button" class="btn" onclick="sendComment('${item.id}')">Dir</button>
-                        </div>
-                    </div>
-                `;
+                        <div class="comment-list">${item.comments.map(c => `<div class="comment-bubble"><strong>${c.user}:</strong> ${c.text}</div>`).join('')}</div>
+                        <div class="comment-input-box"><input type="text" id="commentText_${item.id}" placeholder="Qor faallo..."><button type="button" class="btn" onclick="sendComment('${item.id}')">Dir</button></div>
+                    </div>`;
                 feedContainer.appendChild(card);
             });
-        } catch (err) {
-            console.error("Error loading feed:", err);
-        }
+        } catch (err) { console.error(err); }
     }
 
-    function isUserSubscribedToAuthor(authorUsername) {
-        const authorVideos = globalVideosList.filter(v => (v.username || 'User') === authorUsername);
-        return authorVideos.some(v => v.subscribers && v.subscribers.includes(userDisplayName));
-    }
-
-    function getAuthorSubscriberCount(authorUsername) {
-        const authorVideos = globalVideosList.filter(v => (v.username || 'User') === authorUsername);
-        let maxSubs = 0;
-        authorVideos.forEach(v => {
-            if (v.subscribers && v.subscribers.length > maxSubs) {
-                maxSubs = v.subscribers.length;
-            }
-        });
-        return maxSubs;
-    }
-
-    async function subscribeToAuthor(authorUsername) {
-        if (!currentUserUid) {
-            alert("Fadlan marka hore gal Account-kaaga!");
-            return;
-        }
-
-        const authorVideos = globalVideosList.filter(v => (v.username || 'User') === authorUsername);
-        if (authorVideos.length === 0) return;
-
-        for (let v of authorVideos) {
-            await interactVideo(v.id, 'subscribe', {}, false);
-        }
-
-        loadAllVideosFeed();
-    }
+    function isUserSubscribedToAuthor(author) { return globalVideosList.some(v => (v.username || 'User') === author && v.subscribers?.includes(userDisplayName)); }
+    function getAuthorSubscriberCount(author) { return Math.max(0, ...globalVideosList.filter(v => (v.username || 'User') === author).map(v => v.subscribers?.length || 0)); }
+    async function subscribeToAuthor(author) { if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!"); for (const v of globalVideosList.filter(v => (v.username || 'User') === author)) await interactVideo(v.id, 'subscribe', {}, false); loadAllVideosFeed(); }
 
     function updateProfileStatsDisplay() {
-        const userVideos = globalVideosList.filter(v => v.uid === currentUserUid);
-        let totalSubs = 0;
-        let totalLikes = 0;
-
-        userVideos.forEach(v => {
-            if (v.subscribers && v.subscribers.length > totalSubs) {
-                totalSubs = v.subscribers.length;
-            }
-            if (v.likes) {
-                totalLikes += v.likes.length;
-            }
-        });
-
-        const subEl = document.getElementById('profileSubscribersCount');
-        const likesEl = document.getElementById('profileLikesCount');
-        if (subEl) subEl.innerText = totalSubs;
-        if (likesEl) likesEl.innerText = totalLikes;
+        const uv = globalVideosList.filter(v => v.uid === currentUserUid);
+        document.getElementById('profileSubscribersCount').innerText = Math.max(0, ...uv.map(v => v.subscribers?.length || 0));
+        document.getElementById('profileLikesCount').innerText = uv.reduce((s, v) => s + (v.likes?.length || 0), 0);
     }
 
     async function interactVideo(videoId, action, extraData = {}, shouldReload = true) {
-        if (!currentUserUid) {
-            if (shouldReload) alert("Fadlan marka hore gal Account-kaaga!");
-            return;
-        }
-
-        try {
-            const res = await fetch(`${SERVER_URL}/api/interact-video`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    videoId,
-                    action,
-                    userId: currentUserUid,
-                    userName: userDisplayName,
-                    ...extraData
-                })
-            });
-            const data = await res.json();
-            if (data.success) {
-                const vid = globalVideosList.find(v => v.id === videoId);
-                if (vid) {
-                    if (action === 'like') {
-                        vid.likes = data.likes;
-                    } else if (action === 'subscribe') {
-                        vid.subscribers = data.subscribers;
-                    } else if (action === 'comment') {
-                        vid.comments = data.comments;
-                    } else if (action === 'repost') {
-                        vid.reposts = data.reposts;
-                    }
-                }
-                if (shouldReload) {
-                    loadAllVideosFeed();
-                    loadProfileVideos();
-                }
-            }
-        } catch (err) {
-            console.error("Interaction error:", err);
+        if (!currentUserUid) { if (shouldReload) alert("Fadlan marka hore gal Account-kaaga!"); return; }
+        const data = await (await fetch(`${SERVER_URL}/api/interact-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId, action, userId: currentUserUid, userName: userDisplayName, ...extraData }) })).json();
+        if (data.success) {
+            const vid = globalVideosList.find(v => v.id === videoId);
+            if (vid) { vid.likes = data.likes; vid.subscribers = data.subscribers; vid.comments = data.comments; vid.reposts = data.reposts; }
+            if (shouldReload) { loadAllVideosFeed(); loadProfileVideos(); }
         }
     }
 
-    function toggleCommentBox(videoId) {
-        const sec = document.getElementById(`commentSec_${videoId}`);
-        sec.classList.toggle('show');
-    }
-
-    function sendComment(videoId) {
-        const input = document.getElementById(`commentText_${videoId}`);
-        const text = input.value.trim();
-        if (!text) return;
-        interactVideo(videoId, 'comment', { commentText: text });
-        input.value = '';
-    }
-
-    function shareVideo(url) {
-        if (navigator.share) {
-            navigator.share({ title: 'KNN MicroPay', url: url }).catch(() => {});
-        } else {
-            navigator.clipboard.writeText(url);
-            alert("Linkiga waa la koobiyeeyay!");
-        }
-    }
-
-    function openSubscribersModal(subscribersArray) {
-        const listEl = document.getElementById('modalSubscribersList');
-        if (!subscribersArray || subscribersArray.length === 0) {
-            listEl.innerHTML = `<div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div>`;
-        } else {
-            listEl.innerHTML = subscribersArray.map(sub => `<div class="subscriber-row">👤 @${sub}</div>`).join('');
-        }
-        document.getElementById('subscribersModal').classList.add('show');
-    }
-
-    function closeSubscribersModal(e) {
-        if (e.target.id === 'subscribersModal') {
-            document.getElementById('subscribersModal').classList.remove('show');
-        }
-    }
+    function toggleCommentBox(id) { document.getElementById(`commentSec_${id}`).classList.toggle('show'); }
+    function sendComment(id) { const inp = document.getElementById(`commentText_${id}`); if (inp.value.trim()) { interactVideo(id, 'comment', { commentText: inp.value.trim() }); inp.value = ''; } }
+    function shareVideo(url) { navigator.share ? navigator.share({ title: 'KNN MicroPay', url }).catch(() => {}) : (navigator.clipboard.writeText(url), alert("Linkiga waa la koobiyeeyay!")); }
+    function openSubscribersModal(subs) { document.getElementById('modalSubscribersList').innerHTML = subs?.length ? subs.map(s => `<div class="subscriber-row">👤 @${s}</div>`).join('') : `<div style="text-align:center;color:#77736b;font-size:0.8rem;">Weli qof ma jiro.</div>`; document.getElementById('subscribersModal').classList.add('show'); }
+    function closeSubscribersModal(e) { if (e.target.id === 'subscribersModal') document.getElementById('subscribersModal').classList.remove('show'); }
 
     async function loadProfileVideos() {
-        const gridContainer = document.getElementById('profileVideosGrid');
-        try {
-            const userVideos = globalVideosList.filter(v => v.uid === currentUserUid);
-
-            if (userVideos.length === 0) {
-                gridContainer.innerHTML = `<div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`;
-                return;
-            }
-
-            gridContainer.innerHTML = "";
-            userVideos.forEach(item => {
-                const div = document.createElement('div');
-                const isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
-                div.className = isPdf ? 'profile-video-item pdf-item' : 'profile-video-item';
-
-                let mediaElHtml = "";
-                if (isPdf) {
-                    mediaElHtml = `
-                        <div onclick="window.open('${item.url}', '_blank')" style="color:#2b1d0c; font-size:0.72rem; font-weight:800;">
-                            📄 PDF<br><span style="font-size:0.65rem; color:#5c3814;">${item.title || 'Slide'}</span>
-                        </div>
-                    `;
-                } else if (item.type === 'image') {
-                    mediaElHtml = `<img src="${item.url}" alt="Profile Post">`;
-                } else {
-                    mediaElHtml = `<video src="${item.url}" playsinline onclick="togglePlay(this)"></video>`;
-                }
-
-                div.innerHTML = `
-                    ${mediaElHtml}
-                    <button type="button" class="video-menu-btn" onclick="toggleVideoMenu(event, '${item.id}')">⋮</button>
-                    <div class="video-dropdown" id="dropdown_${item.id}">
-                        <button type="button" class="delete-video-option" onclick="deleteVideo('${item.id}')">🗑️ Delete</button>
-                    </div>
-                `;
-                gridContainer.appendChild(div);
-            });
-        } catch (err) {
-            console.error(err);
-        }
-    }
-
-    function togglePlay(videoEl) {
-        if (videoEl.paused) { videoEl.play(); videoEl.setAttribute('controls', 'controls'); }
-        else { videoEl.pause(); }
-    }
-
-    function toggleVideoMenu(event, videoId) {
-        event.stopPropagation();
-        document.querySelectorAll('.video-dropdown').forEach(d => {
-            if (d.id !== 'dropdown_' + videoId) d.classList.remove('show');
+        const grid = document.getElementById('profileVideosGrid'), uv = globalVideosList.filter(v => v.uid === currentUserUid);
+        if (!uv.length) { grid.innerHTML = `<div style="grid-column:span 3;text-align:center;color:#77736b;font-size:0.85rem;margin-top:20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`; return; }
+        grid.innerHTML = "";
+        uv.forEach(item => {
+            const div = document.createElement('div'), isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
+            div.className = isPdf ? 'profile-video-item pdf-item' : 'profile-video-item';
+            const mediaHtml = isPdf ? `<div onclick="window.open('${item.url}','_blank')" style="color:#2b1d0c;font-size:0.72rem;font-weight:800;">📄 PDF<br><span style="font-size:0.65rem;color:#5c3814;">${item.title || 'Slide'}</span></div>` : (item.type === 'image' ? `<img src="${item.url}" alt="Post">` : `<video src="${item.url}" playsinline onclick="togglePlay(this)"></video>`);
+            div.innerHTML = `${mediaHtml}<button type="button" class="video-menu-btn" onclick="toggleVideoMenu(event,'${item.id}')">⋮</button><div class="video-dropdown" id="dropdown_${item.id}"><button type="button" class="delete-video-option" onclick="deleteVideo('${item.id}')">🗑️ Delete</button></div>`;
+            grid.appendChild(div);
         });
-        document.getElementById('dropdown_' + videoId).classList.toggle('show');
     }
 
-    async function deleteVideo(videoId) {
-        if (!confirm("Ma hubtaa inaad tirtirto faylkan?")) return;
-
-        try {
-            await fetch(`${SERVER_URL}/api/delete-video`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ videoId })
-            });
-            globalVideosList = globalVideosList.filter(v => v.id !== videoId);
-            loadProfileVideos();
-            loadAllVideosFeed();
-        } catch (err) {
-            console.error(err);
-        }
-    }
+    function togglePlay(el) { el.paused ? (el.play(), el.setAttribute('controls', 'controls')) : el.pause(); }
+    function toggleVideoMenu(e, id) { e.stopPropagation(); document.querySelectorAll('.video-dropdown').forEach(d => { if (d.id !== 'dropdown_' + id) d.classList.remove('show'); }); document.getElementById('dropdown_' + id).classList.toggle('show'); }
+    async function deleteVideo(id) { if (!confirm("Ma hubtaa inaad tirtirto faylkan?")) return; await fetch(`${SERVER_URL}/api/delete-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId: id }) }); globalVideosList = globalVideosList.filter(v => v.id !== id); loadProfileVideos(); loadAllVideosFeed(); }
 
     function renderSurahListPage() {
-        const listEl = document.getElementById('surahList');
-        if (!listEl) return;
-        listEl.innerHTML = "";
+        const listEl = document.getElementById('surahList'); listEl.innerHTML = "";
         const start = (currentSurahPage - 1) * surahsPerPage;
-        const end = start + surahsPerPage;
-        quranSurahs.slice(start, end).forEach((surah, index) => {
-            const globalIndex = start + index + 1;
-            const item = document.createElement('div');
-            item.className = 'surah-row';
-            item.innerHTML = `
-                <div class="surah-info-left">
-                    <span>${globalIndex}</span>
-                    <span>آياتها ${surah.ayahs}</span>
-                </div>
-                <div class="surah-name-arabic">سُورَةُ ${surah.name}</div>
-            `;
-            item.onclick = () => loadSurah(globalIndex, surah.name);
-            listEl.appendChild(item);
+        quranSurahs.slice(start, start + surahsPerPage).forEach((s, i) => {
+            const idx = start + i + 1, row = document.createElement('div'); row.className = 'surah-row';
+            row.innerHTML = `<div class="surah-info-left"><span>${idx}</span><span>آياتها ${s.ayahs}</span></div><div class="surah-name-arabic">سُورَةُ ${s.name}</div>`;
+            row.onclick = () => loadSurah(idx, s.name); listEl.appendChild(row);
         });
-        const totalPages = Math.ceil(quranSurahs.length / surahsPerPage);
-        document.getElementById('surahPageIndicator').innerText = `Bogga ${currentSurahPage} / ${totalPages}`;
-        document.getElementById('prevSurahPageBtn').disabled = currentSurahPage === 1;
-        document.getElementById('nextSurahPageBtn').disabled = currentSurahPage === totalPages;
+        const total = Math.ceil(quranSurahs.length / surahsPerPage);
+        document.getElementById('surahPageIndicator').innerText = `Bogga ${currentSurahPage} / ${total}`;
+        document.getElementById('prevSurahPageBtn').disabled = currentSurahPage === 1; document.getElementById('nextSurahPageBtn').disabled = currentSurahPage === total;
     }
 
-    function changeSurahPage(direction) {
-        const totalPages = Math.ceil(quranSurahs.length / surahsPerPage);
-        currentSurahPage += direction;
-        if (currentSurahPage < 1) currentSurahPage = 1;
-        if (currentSurahPage > totalPages) currentSurahPage = totalPages;
-        renderSurahListPage();
-    }
+    function changeSurahPage(d) { currentSurahPage = Math.max(1, Math.min(Math.ceil(quranSurahs.length / surahsPerPage), currentSurahPage + d)); renderSurahListPage(); }
 
-    async function loadSurah(surahNum, surahName) {
-        activeSurahNum = surahNum;
-        currentAyahPage = 1;
-
-        document.getElementById('quranListContainer').classList.add('hidden');
-        document.getElementById('quranReaderContainer').classList.remove('hidden');
-        document.getElementById('readerTitle').innerText = `سُورَةُ ${surahName}`;
-
-        const readerContent = document.getElementById('readerContent');
-        readerContent.innerHTML = "<div style='text-align:center; padding: 40px; color:#854d0e;'>Aayadaha waa la soo dejinayaa...</div>";
-        document.getElementById('surahPaginationBar').style.display = 'none';
-
-        try {
-            const response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-simple`);
-            const data = await response.json();
-
-            if (data.code === 200) {
-                currentAyahsData = data.data.ayahs;
-                renderAyahPage();
-            } else {
-                readerContent.innerHTML = "Cilad ayaa dhacday dib-u-soo-dejinta aayadaha.";
-            }
-        } catch (err) {
-            readerContent.innerHTML = "Fadlan hubi internet-kaaga, xiriirkii waa lumay.";
-        }
+    async function loadSurah(num, name) {
+        activeSurahNum = num; currentAyahPage = 1;
+        document.getElementById('quranListContainer').classList.add('hidden'); document.getElementById('quranReaderContainer').classList.remove('hidden');
+        document.getElementById('readerTitle').innerText = `سُورَةُ ${name}`;
+        document.getElementById('readerContent').innerHTML = "<div style='text-align:center;padding:40px;color:#854d0e;'>Aayadaha waa la soo dejinayaa...</div>";
+        const data = await (await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-simple`)).json();
+        if (data.code === 200) { currentAyahsData = data.data.ayahs; renderAyahPage(); }
     }
 
     function renderAyahPage() {
-        const readerContent = document.getElementById('readerContent');
-        let html = "";
-
-        let activeAyahs = currentAyahsData;
-        if (activeSurahNum === 1) {
-            activeAyahs = currentAyahsData.filter(ayah => {
-                let t = ayah.text.trim();
-                return !t.includes("بِسْمِ اللَّهِ") && !t.includes("بِسۡمِ ٱللَّهِ");
-            });
-        }
-
-        const totalAyahPages = Math.ceil(activeAyahs.length / ayahsPerPage);
-        const start = (currentAyahPage - 1) * ayahsPerPage;
-        const end = start + ayahsPerPage;
-        const paginatedAyahs = activeAyahs.slice(start, end);
-
-        if (currentAyahPage === 1 && activeSurahNum !== 9) {
-            html += `<div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
-        }
-
-        paginatedAyahs.forEach((ayah, idx) => {
-            let text = ayah.text.trim();
-            if (activeSurahNum !== 9) {
-                text = text.replace(/بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/g, "")
-                           .replace(/بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِۡیمِ/g, "")
-                           .trim();
-            }
-            let displayNum = activeSurahNum === 1 ? (start + idx + 1) : ayah.numberInSurah;
-            const arabicNum = toArabicNumeral(displayNum);
-            const svgMarker = createAyahMarkerSvg(arabicNum);
-            html += `${text} ${svgMarker} `;
+        const reader = document.getElementById('readerContent');
+        let active = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
+        const total = Math.ceil(active.length / ayahsPerPage), start = (currentAyahPage - 1) * ayahsPerPage;
+        let html = (currentAyahPage === 1 && activeSurahNum !== 9) ? `<div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : "";
+        active.slice(start, start + ayahsPerPage).forEach((a, i) => {
+            let t = a.text.trim();
+            if (activeSurahNum !== 9) t = t.replace(/بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/g, "").replace(/بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِۡیمِ/g, "").trim();
+            html += `${t} ${createAyahMarkerSvg(toArabicNumeral(activeSurahNum === 1 ? start + i + 1 : a.numberInSurah))} `;
         });
-
-        readerContent.innerHTML = html;
-        const paginationBar = document.getElementById('surahPaginationBar');
-        if (totalAyahPages > 1) {
-            paginationBar.style.display = 'flex';
-            document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${totalAyahPages}`;
-            document.getElementById('prevAyahPageBtn').disabled = currentAyahPage === 1;
-            document.getElementById('nextAyahPageBtn').disabled = currentAyahPage === totalAyahPages;
-        } else {
-            paginationBar.style.display = 'none';
-        }
-        readerContent.scrollTop = 0;
+        reader.innerHTML = html;
+        const bar = document.getElementById('surahPaginationBar');
+        if (total > 1) { bar.style.display = 'flex'; document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${total}`; document.getElementById('prevAyahPageBtn').disabled = currentAyahPage === 1; document.getElementById('nextAyahPageBtn').disabled = currentAyahPage === total; }
+        else bar.style.display = 'none';
+        reader.scrollTop = 0;
     }
 
-    function changeAyahPage(direction) {
-        let activeAyahs = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
-        const totalAyahPages = Math.ceil(activeAyahs.length / ayahsPerPage);
-        currentAyahPage += direction;
-        if (currentAyahPage < 1) currentAyahPage = 1;
-        if (currentAyahPage > totalAyahPages) currentAyahPage = totalAyahPages;
+    function changeAyahPage(d) {
+        const active = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
+        currentAyahPage = Math.max(1, Math.min(Math.ceil(active.length / ayahsPerPage), currentAyahPage + d));
         renderAyahPage();
     }
 
-    function backToSurahList() {
-        document.getElementById('quranReaderContainer').classList.add('hidden');
-        document.getElementById('quranListContainer').classList.remove('hidden');
-    }
+    function backToSurahList() { document.getElementById('quranReaderContainer').classList.add('hidden'); document.getElementById('quranListContainer').classList.remove('hidden'); }
 
-    function switchTab(tabId, element) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    function switchTab(tabId, el) {
+        document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
         document.getElementById(tabId).classList.remove('hidden');
-        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-        if (element) element.classList.add('active');
-
-        if (tabId === 'tabSettings') {
-            loadProfileVideos();
-        } else if (tabId === 'tabHome') {
-            loadAllVideosFeed();
-        } else if (tabId === 'tabWallet' && firebase.auth().currentUser) {
-            authenticateWithBackend(firebase.auth().currentUser);
-        }
+        document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
+        if (el) el.classList.add('active');
+        if (tabId === 'tabSettings') loadProfileVideos();
+        else if (tabId === 'tabHome') loadAllVideosFeed();
+        else if (tabId === 'tabChat') setChatMode('gemini');
+        else if (tabId === 'tabWallet' && firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
     }
 
     async function loginWithGoogle() {
-        if (isLoggingIn) return;
-        isLoggingIn = true;
-
-        const btn = document.querySelector('.btn-google');
-        if (btn) btn.disabled = true;
-
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-
-        try {
-            const result = await firebase.auth().signInWithPopup(provider);
-            if (result && result.user) {
-                await authenticateWithBackend(result.user);
-            }
-        } catch (err) {
-            if (
-                err.code === 'auth/popup-blocked' ||
-                err.code === 'auth/cancelled-popup-request' ||
-                err.code === 'auth/operation-not-supported-in-this-environment'
-            ) {
-                try {
-                    await firebase.auth().signInWithRedirect(provider);
-                    return;
-                } catch (redirErr) {
-                    alert("Cilad Login: " + redirErr.message);
-                }
-            } else if (err.code !== 'auth/popup-closed-by-user') {
-                alert("Cilad Login: " + err.message);
-            }
-        } finally {
-            isLoggingIn = false;
-            if (btn) btn.disabled = false;
-        }
+        if (isLoggingIn) return; isLoggingIn = true;
+        const provider = new firebase.auth.GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
+        try { const r = await firebase.auth().signInWithPopup(provider); if (r?.user) await authenticateWithBackend(r.user); }
+        catch (err) { if (err.code !== 'auth/popup-closed-by-user') await firebase.auth().signInWithRedirect(provider); }
+        finally { isLoggingIn = false; }
     }
 
     function applyWalletPayloadToUi(user, data) {
-        userPolygonAddress = data.polygonAddress || "";
-        userPrivateKeyValue = data.privateKey || "";
-        isPrivateKeyVisible = false;
-        userDisplayName = user.displayName || "User";
-
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('bottomNav').classList.remove('hidden');
-
-        const activeTab = document.querySelector('.tab-content:not(.hidden)');
-        if (!activeTab) {
-            switchTab('tabHome', document.querySelector('.nav-item'));
-        }
-
+        userPolygonAddress = data.polygonAddress || ""; userPrivateKeyValue = data.privateKey || ""; isPrivateKeyVisible = false; userDisplayName = user.displayName || "User";
+        document.getElementById('loginView').classList.add('hidden'); document.getElementById('bottomNav').classList.remove('hidden');
+        if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item'));
         document.getElementById('userIdDisplay').innerText = data.userId || "--";
         document.getElementById('userEmailDisplay').innerText = user.email || "--";
         document.getElementById('depositAddress').innerText = data.polygonAddress || "Loading...";
-        renderPrivateKeyBox();
-        renderIndependentMyCoin(data.mycoinBalance ?? 0);
-
-        const isMining = Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0;
-        startLiveMiningTicker(data.balance, data.dailyLimit, isMining, data.onChainBalance || 0);
+        renderPrivateKeyBox(); renderIndependentMyCoin(data.mycoinBalance ?? 0);
+        startLiveMiningTicker(data.balance, data.dailyLimit, Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0, data.onChainBalance || 0);
     }
 
-    async function authenticateWithBackend(user, retryCount = 0) {
-        if (!user || !user.uid) return;
-        currentUserUid = user.uid;
-        currentUserEmail = user.email || "";
-
+    async function authenticateWithBackend(user, retry = 0) {
+        if (!user?.uid) return; currentUserUid = user.uid; currentUserEmail = user.email || "";
         document.getElementById('userEmailDisplay').innerText = user.email || "--";
         document.getElementById('profileDisplayName').innerText = user.displayName || "User";
         document.getElementById('profileInitial').innerText = (user.displayName || "U").charAt(0).toUpperCase();
-        if (user.email) {
-            let uname = user.email.split('@')[0];
-            document.getElementById('profileUsernameDisplay').innerText = "@" + uname;
-        }
+        if (user.email) document.getElementById('profileUsernameDisplay').innerText = "@" + user.email.split('@')[0];
         loadSavedAvatar(user.uid, user.photoURL);
-
-        const cachedRaw = localStorage.getItem('knn_wallet_cache_' + user.uid);
-        if (cachedRaw) {
-            try {
-                const cachedData = JSON.parse(cachedRaw);
-                if (cachedData && cachedData.polygonAddress && cachedData._cachedAt && (Date.now() - cachedData._cachedAt < 5000)) {
-                    applyWalletPayloadToUi(user, cachedData);
-                }
-            } catch (_) {}
-        }
-
         try {
-            const res = await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName })
-            });
-
-            if (!res.ok) {
-                throw new Error(`HTTP ${res.status}`);
-            }
-
-            const data = await res.json();
-            if (data.success) {
-                localStorage.setItem('knn_wallet_cache_' + user.uid, JSON.stringify({ ...data, _cachedAt: Date.now() }));
-                applyWalletPayloadToUi(user, data);
-
-                await loadAllVideosFeed();
-                loadProfileVideos();
-            } else if (retryCount < 2) {
-                setTimeout(() => authenticateWithBackend(user, retryCount + 1), 1500);
-            }
-        } catch (err) {
-            console.error("Auth backend error:", err);
-            if (retryCount < 2) {
-                setTimeout(() => authenticateWithBackend(user, retryCount + 1), 1500);
-            }
-        }
+            const data = await (await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName }) })).json();
+            if (data.success) { applyWalletPayloadToUi(user, data); await loadAllVideosFeed(); loadProfileVideos(); }
+            else if (retry < 2) setTimeout(() => authenticateWithBackend(user, retry + 1), 1500);
+        } catch (_) { if (retry < 2) setTimeout(() => authenticateWithBackend(user, retry + 1), 1500); }
     }
 
-    firebase.auth().onAuthStateChanged(user => {
-        if (user) authenticateWithBackend(user);
-        else {
-            document.getElementById('loginView').classList.remove('hidden');
-            document.getElementById('bottomNav').classList.add('hidden');
+    firebase.auth().onAuthStateChanged(u => u ? authenticateWithBackend(u) : (document.getElementById('loginView').classList.remove('hidden'), document.getElementById('bottomNav').classList.add('hidden')));
+    function copyAddress() { navigator.clipboard.writeText(userPolygonAddress); alert("Cinwaanka waa la koobiyeeyay!"); }
+
+    async function sendChatMessage() {
+        const input = document.getElementById('chatInput'), text = input.value.trim(), chatContainer = document.getElementById('chatContainer');
+        if (chatMode === 'community') {
+            if (!text) return;
+            chatContainer.innerHTML += `<div class="chat-message"><strong>${userDisplayName}:</strong> ${text}</div>`;
+            chatContainer.scrollTop = chatContainer.scrollHeight; input.value = ''; return;
         }
-    });
-
-    function copyAddress() {
-        navigator.clipboard.writeText(userPolygonAddress);
-        alert("Cinwaanka waa la koobiyeeyay!");
-    }
-
-    function sendChatMessage() {
-        const input = document.getElementById('chatInput');
-        if (!input.value.trim()) return;
-        const chatContainer = document.getElementById('chatContainer');
-        chatContainer.innerHTML += `<div class="chat-message"><strong>${userDisplayName}:</strong> ${input.value}</div>`;
+        if (!text && !selectedGeminiFile) return;
+        const label = selectedGeminiFile ? `${text || 'Falanqee faylkan'} [📎 ${selectedGeminiFile.name}]` : text;
+        chatContainer.innerHTML += `<div class="chat-message"><strong>${userDisplayName}:</strong> ${label}</div>`;
+        const thinkId = 'gem_' + Date.now();
+        chatContainer.innerHTML += `<div class="chat-message" id="${thinkId}"><strong>✨ Gemini:</strong> Waa la fikirayaa...</div>`;
         chatContainer.scrollTop = chatContainer.scrollHeight;
-        input.value = '';
+        try {
+            let reply = '';
+            if (selectedGeminiFile) {
+                const fd = new FormData(); fd.append('prompt', text || 'Falanqee faylkan oo sharraxaad kooban bixi.'); fd.append('file', selectedGeminiFile);
+                const data = await (await fetch(`${SERVER_URL}/api/ask-gemini-file`, { method: 'POST', body: fd })).json();
+                reply = data.success ? data.answer : (data.error || 'Cilad ayaa dhacday.');
+            } else {
+                const data = await (await fetch(`${SERVER_URL}/api/ask-gemini`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: text }) })).json();
+                reply = data.success ? data.reply : (data.error || 'Cilad ayaa dhacday.');
+            }
+            document.getElementById(thinkId).innerHTML = `<strong>✨ Gemini:</strong> ${String(reply).replace(/\n/g, '<br>')}`;
+        } catch (_) { document.getElementById(thinkId).innerHTML = `<strong>✨ Gemini:</strong> Cilad xiriirka server-ka ah.`; }
+        finally {
+            input.value = ''; selectedGeminiFile = null;
+            const fi = document.getElementById('geminiFileInput'); if (fi) fi.value = '';
+            const fn = document.getElementById('geminiFileName'); if (fn) fn.innerText = 'Fayl lama dooran';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
     }
 
     async function sendWithdraw() {
         if (isWithdrawing) return;
-        const recipient = document.getElementById('recipientInput').value.trim();
-        const amountVal = document.getElementById('withdrawAmountInput').value.trim();
+        const recipient = document.getElementById('recipientInput').value.trim(), amountVal = document.getElementById('withdrawAmountInput').value.trim();
         if (!recipient) return alert("Fadlan geli cinwaankaaga!");
         if (!confirm("Ma hubtaa inaad la baxayso lacagtan?")) return;
-
-        isWithdrawing = true;
-        const btn = document.getElementById('withdrawBtn');
-        if (btn) btn.disabled = true;
-
+        isWithdrawing = true; const btn = document.getElementById('withdrawBtn'); if (btn) btn.disabled = true;
         try {
-            const res = await fetch(`${SERVER_URL}/api/withdraw`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    uid: currentUserUid,
-                    recipientAddress: recipient,
-                    amount: amountVal || undefined
-                })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert(data.message);
-                const newBal = parseFloat(data.newBalance);
-                const newOnChain = parseFloat(data.vaultBalance || data.onChainBalance || 0);
-                renderIndependentMyCoin(data.newMyCoinBalance ?? currentMyCoinNum);
-                startLiveMiningTicker(newBal, document.getElementById('dailyLimitDisplay').innerText, newBal > 0, newOnChain);
-                if (firebase.auth().currentUser) {
-                    await authenticateWithBackend(firebase.auth().currentUser);
-                }
-            } else {
-                alert("Cilad: " + data.error);
-            }
-        } catch (err) {
-            alert("Cilad Server-ka ah.");
-        } finally {
-            isWithdrawing = false;
-            if (btn) btn.disabled = false;
-        }
+            const data = await (await fetch(`${SERVER_URL}/api/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, recipientAddress: recipient, amount: amountVal || undefined }) })).json();
+            if (data.success) { alert(data.message); if (firebase.auth().currentUser) await authenticateWithBackend(firebase.auth().currentUser); }
+            else alert("Cilad: " + data.error);
+        } catch (_) { alert("Cilad Server-ka ah."); }
+        finally { isWithdrawing = false; if (btn) btn.disabled = false; }
     }
 
-    function logoutUser() {
-        firebase.auth().signOut().then(() => location.reload());
-    }
+    function logoutUser() { firebase.auth().signOut().then(() => location.reload()); }
 </script>
-
 </body>
 </html>

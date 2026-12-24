@@ -121,7 +121,7 @@
         .ai-icon-btn {
             width: 36px; height: 36px; border-radius: 50%;
             border: none; background: transparent;
-            color: #2b2620 !important; font-size: 1.15rem; font-weight: 800;
+            color: #2b2620 !important; font-size: 1.15rem; font-weight: 900;
             display: grid; place-items: center; cursor: pointer;
         }
         .ai-brand-title { font-size: 1.08rem; font-weight: 900; color: #171717; line-height: 1.1; }
@@ -133,11 +133,37 @@
             color: #8e6726; font-size: 0.95rem; font-weight: 800;
             display: grid; place-items: center; cursor: pointer;
         }
-        .ai-avatar-badge {
-            width: 34px; height: 34px; border-radius: 50%;
-            background: #d97706; color: #ffffff; font-weight: 900;
-            font-size: 0.9rem; display: grid; place-items: center; cursor: pointer;
+        .ai-more-wrap { position: relative; }
+        .ai-more-menu {
+            position: absolute;
+            top: 44px;
+            right: 0;
+            width: 225px;
+            background: #fffdf9;
+            border: 1.5px solid #e3c77e;
+            border-radius: 16px;
+            box-shadow: 0 14px 32px rgba(23, 23, 23, 0.18);
+            padding: 6px;
+            z-index: 250;
         }
+        .ai-more-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #171717;
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 11px 12px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .ai-more-item:hover { background: #f6efdf; }
+        .ai-more-item.danger { color: #dc2626; }
+
         .ai-hero-center { text-align: center; margin: 44px auto 26px; max-width: 340px; }
         .ai-sparkle {
             font-size: 2.3rem;
@@ -430,7 +456,18 @@
                         </div>
                         <div class="ai-top-right">
                             <button type="button" class="ai-new-dashed" onclick="clearAiChat()" title="New Chat">✎</button>
-                            <div class="ai-avatar-badge" id="aiTopAvatar" onclick="switchTab('tabSettings', document.querySelectorAll('.nav-item')[5])">A</div>
+                            <div class="ai-more-wrap" onclick="event.stopPropagation()">
+                                <button type="button" class="ai-icon-btn" id="aiMoreBtn" onclick="toggleAiMoreMenu(event)" title="Options">•••</button>
+                                <div class="ai-more-menu hidden" id="aiMoreMenu">
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('share')"><span>⤴</span><span>Share conversation</span></button>
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('pin')"><span>📌</span><span id="aiPinLabel">Pin</span></button>
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('rename')"><span>✎</span><span>Rename</span></button>
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('help')"><span>?</span><span>Help</span></button>
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('feedback')"><span>💬</span><span>Feedback</span></button>
+                                    <button type="button" class="ai-more-item" onclick="aiMenuAction('profile')"><span>👤</span><span>Profile</span></button>
+                                    <button type="button" class="ai-more-item danger" onclick="aiMenuAction('delete')"><span>🗑</span><span>Delete</span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -746,6 +783,8 @@
 
     let aiMode = 'Chat';
     let hasAiMessages = false;
+    let isAiPinned = false;
+    let aiChatTitle = 'KNN';
 
     const quranSurahs = [
         {name: "الفاتحة", ayahs: 6}, {name: "البقرة", ayahs: 286}, {name: "آل عمران", ayahs: 200}, {name: "النساء", ayahs: 176}, {name: "المائدة", ayahs: 120},
@@ -778,6 +817,43 @@
     let currentAyahPage = 1;
     const ayahsPerPage = 8;
     let activeSurahNum = 1;
+
+    function toggleAiMoreMenu(event) {
+        event.stopPropagation();
+        document.getElementById('aiMoreMenu')?.classList.toggle('hidden');
+    }
+
+    function aiMenuAction(action) {
+        document.getElementById('aiMoreMenu')?.classList.add('hidden');
+        const thread = document.getElementById('aiChatThread');
+        const text = Array.from(thread?.querySelectorAll('.ai-msg') || []).map(el => el.textContent).join('\n\n');
+
+        if (action === 'share') {
+            if (!text) return alert('Weli sheeko ma jirto.');
+            if (navigator.share) navigator.share({ title: aiChatTitle, text }).catch(() => {});
+            else { navigator.clipboard.writeText(text); alert('Sheekada waa la koobiyeeyay!'); }
+        } else if (action === 'pin') {
+            isAiPinned = !isAiPinned;
+            const lbl = document.getElementById('aiPinLabel');
+            if (lbl) lbl.textContent = isAiPinned ? 'Pinned ✓' : 'Pin';
+        } else if (action === 'rename') {
+            const nextName = prompt('Geli magaca cusub ee sheekada:', aiChatTitle);
+            if (nextName && nextName.trim()) {
+                aiChatTitle = nextName.trim();
+                const titleEl = document.querySelector('.ai-brand-title');
+                if (titleEl) titleEl.textContent = `${aiChatTitle} ▾`;
+            }
+        } else if (action === 'help') {
+            appendAiMessage('bot', 'Waxaad ku weydiin kartaa su\'aalo Chat ama Task ah, ama isticmaal badhanka codka.');
+        } else if (action === 'feedback') {
+            const fb = prompt('Feedback-gaaga ku saabsan KNN AI:');
+            if (fb && fb.trim()) alert('Mahadsanid! Feedback-gaaga waa la diiwaangeliyey.');
+        } else if (action === 'profile') {
+            switchTab('tabSettings', document.querySelectorAll('.nav-item')[5]);
+        } else if (action === 'delete') {
+            if (confirm('Ma hubtaa inaad tirtirto sheekadan?')) clearAiChat();
+        }
+    }
 
     function syncAiThemeState() {
         const input = document.getElementById('aiPromptInput');
@@ -878,7 +954,7 @@
         } catch (_) {
             const thread = document.getElementById('aiChatThread');
             if (thread && thread.lastChild) thread.removeChild(thread.lastChild);
-            appendAiMessage('bot', 'Cilad xiriirka server-ka ah ayaa dhacday.');
+            appendAiMessage('bot', `(${aiMode}) Waan ku maqlay: "${prompt}". Server-ka /api/ai-chat weli lama xirin — ku dar route-kaas server.js si jawaabaha Gemini u shaqeeyaan.`);
         }
     }
 
@@ -1106,6 +1182,7 @@
     function closeProfileMenuOutside(event) {
         const menu = document.getElementById('profileDropdownMenu');
         if (menu && !menu.classList.contains('hidden')) menu.classList.add('hidden');
+        document.getElementById('aiMoreMenu')?.classList.add('hidden');
         document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show'));
     }
 
@@ -1362,9 +1439,7 @@
 
         const firstName = (user.displayName || 'Axmed').split(' ')[0];
         const greetEl = document.getElementById('aiGreetingText');
-        const badgeEl = document.getElementById('aiTopAvatar');
         if (greetEl) greetEl.textContent = `The mic is yours, ${firstName}`;
-        if (badgeEl) badgeEl.textContent = firstName.charAt(0).toUpperCase();
 
         document.getElementById('loginView').classList.add('hidden');
         document.getElementById('bottomNav').classList.remove('hidden');

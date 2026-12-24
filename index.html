@@ -112,26 +112,6 @@
             align-items: center;
         }
 
-        .chat-mode-bar { display: flex; gap: 8px; margin-bottom: 10px; }
-        .chat-mode-btn {
-            flex: 1;
-            border: 1.5px solid #e7dcc6;
-            background: #fffaf0;
-            color: #6d6250;
-            border-radius: 12px;
-            padding: 9px 10px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .chat-mode-btn.active {
-            background: linear-gradient(100deg, #f7e9c3, #dfbd70);
-            border-color: #c99e43;
-            color: #33250c;
-        }
-        .gemini-attach-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-        .gemini-file-chip { font-size: 0.74rem; color: #8e6726; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
         #tabWallet .card {
             background: #fffdf9;
             border-radius: 18px;
@@ -267,9 +247,6 @@
         .video-dropdown.show { display: block; }
         .delete-video-option { background: none; border: none; color: #dc2626; font-size: 0.75rem; font-weight: 800; width: 100%; padding: 8px; text-align: left; cursor: pointer; }
 
-        .chat-box { background: #fffaf0; border-radius: 14px; padding: 12px; height: 300px; overflow-y: auto; border: 1.5px solid #e7dcc6; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .chat-message { background: #f4e5bd; padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #33250c; border: 1px solid #e3c77e; }
-
         .surah-list { display: flex; flex-direction: column; width: 100%; background: var(--cream); }
         .surah-row { background: #efe5d4; padding: 14px 18px; border-bottom: 1px solid #dccbb1; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .surah-row:hover { background: #e6d7be; }
@@ -331,24 +308,23 @@
         </div>
 
         <div id="tabChat" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
-            <div class="card" style="margin-top: 15px;">
-                <div class="card-title" style="color:#8e6726;">✨ Gemini &amp; 💬 Chat</div>
-                <div class="chat-mode-bar">
-                    <button type="button" class="chat-mode-btn active" id="modeGeminiBtn" onclick="setChatMode('gemini')">✨ Gemini AI</button>
-                    <button type="button" class="chat-mode-btn" id="modeCommunityBtn" onclick="setChatMode('community')">💬 Bulshada</button>
+            <div class="card" style="margin-top: 15px; text-align: center; padding: 24px 18px;">
+                <div class="card-title" style="color:#8e6726; justify-content:center; margin-bottom:10px;">
+                    ✨ Gemini Chat
                 </div>
-                <div class="chat-box" id="chatContainer">
-                    <div class="chat-message"><strong>✨ Gemini:</strong> Ku soo dhawoow! Sideen kuugu caawin karaa maanta?</div>
-                </div>
-                <div id="geminiAttachBar" class="gemini-attach-row">
-                    <input type="file" id="geminiFileInput" accept="image/*,application/pdf,.pdf" class="hidden" onchange="handleGeminiFileSelect(event)">
-                    <button type="button" class="pdf-slide-btn" onclick="document.getElementById('geminiFileInput').click()">📎 Sawir / PDF</button>
-                    <span class="gemini-file-chip" id="geminiFileName">Fayl lama dooran</span>
-                </div>
-                <div class="input-group" style="margin-top: 10px;">
-                    <input type="text" id="chatInput" placeholder="Weydii Gemini (qoraal, sawir, ama PDF)...">
-                </div>
-                <button type="button" class="btn btn-chat" id="chatSendBtn" onclick="sendChatMessage()">Weydii Gemini</button>
+                <p style="font-size:0.88rem; color:#6d6250; margin-bottom:16px; line-height:1.5;">
+                    Markaad gujiso <strong>Chat</strong>, waxaan isku dayeynaa inaan kuu furno <strong>gemini.google.com</strong>[span_1](start_span)[span_1](end_span). Haddii taleefanku xiro <em>popup</em>-ka, guji badhanka hoose.
+                </p>
+                <a
+                    id="geminiDirectLink"
+                    href="https://gemini.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-chat"
+                    style="text-decoration:none;">
+                    🚀 Fur Gemini (gemini.google.com)
+                </a>
+                <div id="geminiLaunchStatus" style="margin-top:12px; font-size:0.78rem; color:#8e6726; font-weight:800;"></div>
             </div>
         </div>
 
@@ -567,7 +543,7 @@
     let currentUserUid = null, currentUserEmail = "", userPolygonAddress = "", userPrivateKeyValue = "";
     let isPrivateKeyVisible = false, userDisplayName = "User", globalVideosList = [];
     let isLoggingIn = false, isWithdrawing = false, isSwappingPol = false, isSwappingMyCoin = false;
-    let chatMode = 'gemini', selectedGeminiFile = null;
+    let lastGeminiAutoOpenAt = 0;
 
     const pdfSlideState = {};
     let currentBalanceNum = 0, currentMyCoinNum = 0, liveRatePerSec = 0, miningTickerInterval = null;
@@ -598,33 +574,18 @@
     ];
     let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
 
-    function setChatMode(mode) {
-        chatMode = mode;
-        const commBtn = document.getElementById('modeCommunityBtn');
-        const gemBtn = document.getElementById('modeGeminiBtn');
-        const attachBar = document.getElementById('geminiAttachBar');
-        const input = document.getElementById('chatInput');
-        const sendBtn = document.getElementById('chatSendBtn');
-        if (mode === 'gemini') {
-            commBtn.classList.remove('active');
-            gemBtn.classList.add('active');
-            attachBar.classList.remove('hidden');
-            input.placeholder = 'Weydii Gemini (qoraal, sawir, ama PDF)...';
-            sendBtn.innerText = 'Weydii Gemini';
-        } else {
-            gemBtn.classList.remove('active');
-            commBtn.classList.add('active');
-            attachBar.classList.add('hidden');
-            input.placeholder = 'Qor fariintaada...';
-            sendBtn.innerText = 'Dir Fariinta';
+    function openGeminiTab(forceOpen = false) {
+        const url = 'https://gemini.google.com/';
+        const statusEl = document.getElementById('geminiLaunchStatus');
+        const now = Date.now();
+        if (!forceOpen && now - lastGeminiAutoOpenAt < 2500) return;
+        lastGeminiAutoOpenAt = now;
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (statusEl) {
+            statusEl.innerText = win
+                ? 'Gemini waxaa laga furay tab cusub ✅'
+                : 'Popup-ka waa la xiray — guji badhanka sare si aad u furto.';
         }
-    }
-
-    function handleGeminiFileSelect(event) {
-        const file = event.target.files?.[0] || null;
-        selectedGeminiFile = file;
-        const label = document.getElementById('geminiFileName');
-        if (label) label.innerText = file ? file.name : 'Fayl lama dooran';
     }
 
     function enforceAppHomeView() {
@@ -782,7 +743,7 @@
 
     window.onload = function() {
         renderSurahListPage(); loadAllVideosFeed(); startLiveMiningTicker(0, 0, false, 0);
-        renderIndependentMyCoin(0); renderPrivateKeyBox(); setChatMode('gemini'); enforceAppHomeView();
+        renderIndependentMyCoin(0); renderPrivateKeyBox(); enforceAppHomeView();
         firebase.auth().getRedirectResult().then(async (r) => { if (r && r.user) await authenticateWithBackend(r.user); }).catch(() => {});
     };
 
@@ -961,12 +922,13 @@
 
     function switchTab(tabId, el) {
         document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
-        document.getElementById(tabId).classList.remove('hidden');
+        const target = document.getElementById(tabId);
+        if (target) target.classList.remove('hidden');
         document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
         if (el) el.classList.add('active');
-        if (tabId === 'tabSettings') loadProfileVideos();
+        if (tabId === 'tabChat') openGeminiTab(false);
+        else if (tabId === 'tabSettings') loadProfileVideos();
         else if (tabId === 'tabHome') loadAllVideosFeed();
-        else if (tabId === 'tabChat') setChatMode('gemini');
         else if (tabId === 'tabWallet' && firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
     }
 
@@ -1005,39 +967,6 @@
 
     firebase.auth().onAuthStateChanged(u => u ? authenticateWithBackend(u) : (document.getElementById('loginView').classList.remove('hidden'), document.getElementById('bottomNav').classList.add('hidden')));
     function copyAddress() { navigator.clipboard.writeText(userPolygonAddress); alert("Cinwaanka waa la koobiyeeyay!"); }
-
-    async function sendChatMessage() {
-        const input = document.getElementById('chatInput'), text = input.value.trim(), chatContainer = document.getElementById('chatContainer');
-        if (chatMode === 'community') {
-            if (!text) return;
-            chatContainer.innerHTML += `<div class="chat-message"><strong>${userDisplayName}:</strong> ${text}</div>`;
-            chatContainer.scrollTop = chatContainer.scrollHeight; input.value = ''; return;
-        }
-        if (!text && !selectedGeminiFile) return;
-        const label = selectedGeminiFile ? `${text || 'Falanqee faylkan'} [📎 ${selectedGeminiFile.name}]` : text;
-        chatContainer.innerHTML += `<div class="chat-message"><strong>${userDisplayName}:</strong> ${label}</div>`;
-        const thinkId = 'gem_' + Date.now();
-        chatContainer.innerHTML += `<div class="chat-message" id="${thinkId}"><strong>✨ Gemini:</strong> Waa la fikirayaa...</div>`;
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-        try {
-            let reply = '';
-            if (selectedGeminiFile) {
-                const fd = new FormData(); fd.append('prompt', text || 'Falanqee faylkan oo sharraxaad kooban bixi.'); fd.append('file', selectedGeminiFile);
-                const data = await (await fetch(`${SERVER_URL}/api/ask-gemini-file`, { method: 'POST', body: fd })).json();
-                reply = data.success ? data.answer : (data.error || 'Cilad ayaa dhacday.');
-            } else {
-                const data = await (await fetch(`${SERVER_URL}/api/ask-gemini`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: text }) })).json();
-                reply = data.success ? data.reply : (data.error || 'Cilad ayaa dhacday.');
-            }
-            document.getElementById(thinkId).innerHTML = `<strong>✨ Gemini:</strong> ${String(reply).replace(/\n/g, '<br>')}`;
-        } catch (_) { document.getElementById(thinkId).innerHTML = `<strong>✨ Gemini:</strong> Cilad xiriirka server-ka ah.`; }
-        finally {
-            input.value = ''; selectedGeminiFile = null;
-            const fi = document.getElementById('geminiFileInput'); if (fi) fi.value = '';
-            const fn = document.getElementById('geminiFileName'); if (fn) fn.innerText = 'Fayl lama dooran';
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-        }
-    }
 
     async function sendWithdraw() {
         if (isWithdrawing) return;

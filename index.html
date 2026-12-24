@@ -72,7 +72,9 @@
             z-index: 200;
             padding-bottom: 15px;
         }
-        .bottom-nav.hidden { display: none !important; }
+        .bottom-nav.hidden {
+            display: none !important;
+        }
         .nav-item {
             background: none;
             border: none;
@@ -94,172 +96,6 @@
         .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.65)); }
         .nav-item.active svg:not(.nav-quran-icon) { fill: var(--gold-dark); transform: scale(1.15); }
 
-        /* KNN AI HOME HUB (Cream & Gold) */
-        .knn-home-hub {
-            min-height: 100%;
-            padding: 14px 16px 18px 16px;
-            background:
-                radial-gradient(circle at 50% 6%, rgba(255, 224, 125, 0.55) 0%, rgba(246, 239, 223, 0.1) 52%),
-                linear-gradient(180deg, #fffdf4 0%, #f9f0d7 48%, #f3e7c6 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-            position: relative;
-        }
-        .knn-topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 5;
-        }
-        .knn-brand-btn {
-            background: none;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--ink);
-            font-size: 1.05rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
-        .knn-feed-toggle {
-            background: #fffaf0;
-            border: 1.5px solid #e3c77e;
-            color: #6f4b12;
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .knn-crescent-wrap {
-            position: relative;
-            height: 98px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: -4px;
-            margin-bottom: -4px;
-        }
-        .knn-crescent-wave {
-            position: absolute;
-            width: 125%;
-            height: 96px;
-            pointer-events: none;
-        }
-        .knn-welcome-pill {
-            width: 100%;
-            background: linear-gradient(180deg, #fffdf6 0%, #f8e8ba 100%);
-            border: 2.5px solid #eab308;
-            border-radius: 999px;
-            padding: 11px 16px;
-            text-align: center;
-            font-size: 1.22rem;
-            font-weight: 900;
-            color: #171717;
-            box-shadow: 0 6px 18px rgba(184, 134, 11, 0.16);
-        }
-        .knn-links-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-        .knn-link-pill {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(180deg, #fffef8 0%, #f7e6b7 100%);
-            border: 2.5px solid #eab308;
-            border-radius: 999px;
-            padding: 8px 18px;
-            text-decoration: none;
-            color: #171717;
-            box-shadow: 0 5px 14px rgba(184, 134, 11, 0.14);
-            transition: transform 0.15s ease;
-        }
-        .knn-link-pill:active { transform: scale(0.985); }
-        .knn-link-icon {
-            width: 44px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .knn-link-divider {
-            width: 2.5px;
-            height: 28px;
-            background: #eab308;
-            border-radius: 2px;
-            margin: 0 16px;
-            flex-shrink: 0;
-        }
-        .knn-link-label {
-            font-size: 1.22rem;
-            font-weight: 900;
-            color: #111111;
-            letter-spacing: -0.2px;
-        }
-        .knn-ask-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #fffdf9;
-            border: 2px solid #f0d58d;
-            border-radius: 999px;
-            padding: 6px 8px 6px 14px;
-            box-shadow: 0 8px 22px rgba(142, 103, 38, 0.18);
-        }
-        .knn-ask-plus {
-            background: none;
-            border: none;
-            color: #eab308;
-            font-size: 1.55rem;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0 2px;
-        }
-        .knn-ask-input {
-            flex: 1;
-            border: none !important;
-            background: transparent !important;
-            margin-top: 0 !important;
-            padding: 8px 4px !important;
-            font-size: 0.95rem !important;
-            color: #171717 !important;
-            outline: none;
-        }
-        .knn-ask-divider {
-            width: 1.5px;
-            height: 24px;
-            background: #e5decb;
-        }
-        .knn-ask-mic {
-            background: none;
-            border: none;
-            color: #eab308;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-        }
-        .knn-ask-voice {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1.5px solid #d4af37;
-            background: radial-gradient(circle at 35% 30%, #fff6c9, #dfb13b);
-            color: #4d3507;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
         .card {
             background: #fffdf9;
             border-radius: 18px;
@@ -279,6 +115,43 @@
             align-items: center;
         }
 
+        .home-banner-wrap {
+            width: 100%;
+            background: #fffdf9;
+            border-bottom: 1.5px solid #e7dcc6;
+            box-shadow: 0 6px 20px rgba(142, 103, 38, 0.10);
+            position: relative;
+        }
+        .home-banner-img {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            display: block;
+        }
+        .home-banner-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: linear-gradient(100deg, #fffaf0, #f6efdf);
+            border-top: 1px solid #eee4d2;
+        }
+        .home-banner-label {
+            font-size: 0.78rem;
+            color: #8e6726;
+            font-weight: 900;
+        }
+        .home-refresh-btn {
+            background: linear-gradient(100deg, #f7e9c3, #dfbd70);
+            color: #33250c;
+            border: 1px solid #c99e43;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         #tabWallet .card {
             background: #fffdf9;
             border-radius: 18px;
@@ -287,7 +160,14 @@
             border: 1.5px solid #e7dcc6;
             box-shadow: 0 6px 22px rgba(142, 103, 38, 0.10);
         }
-        #tabWallet .card-title { color: #33250c; font-size: 0.86rem; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 10px; }
+        #tabWallet .card-title {
+            color: #33250c;
+            font-size: 0.86rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
         #tabWallet #userEmailDisplay { font-size: 1rem; font-weight: 900; color: var(--ink); }
         #tabWallet .address-box { font-size: 0.86rem; font-weight: 900; border-width: 1.5px; padding: 13px; border-radius: 12px; }
         #tabWallet #depositAddress { background: #fffaf0; color: #6f4b12; border-color: #e3c77e; }
@@ -462,97 +342,18 @@
         </div>
 
         <div id="tabHome" class="tab-content hidden" style="padding: 0;">
-            <div class="knn-home-hub" id="knnAiHubView">
-                <div class="knn-topbar">
-                    <button type="button" class="knn-brand-btn" onclick="toggleHomeFeedDrawer()">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                        <span>KNN AI</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    <button type="button" class="knn-feed-toggle" id="homeFeedToggleBtn" onclick="toggleHomeFeedDrawer()">Feed</button>
+            <div class="home-banner-wrap">
+                <img
+                    src="https://i.ibb.co/BVtwKkNF/file-0000000092b09211963f96ce2ca7153b-1.png"
+                    alt="Home Showcase"
+                    class="home-banner-img">
+                <div class="home-banner-bar">
+                    <span class="home-banner-label">✨ KNN MicroPay Home</span>
+                    <button type="button" class="home-refresh-btn" onclick="loadAllVideosFeed()">↻ Feed</button>
                 </div>
-
-                <div class="knn-crescent-wrap">
-                    <svg class="knn-crescent-wave" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="waveGold" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#f5d97e" stop-opacity="0.1"/>
-                                <stop offset="45%" stop-color="#eab308" stop-opacity="0.9"/>
-                                <stop offset="100%" stop-color="#fef08a" stop-opacity="0.2"/>
-                            </linearGradient>
-                            <linearGradient id="moonGold" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#fff4b8"/>
-                                <stop offset="60%" stop-color="#eab308"/>
-                                <stop offset="100%" stop-color="#b45309"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M-10 105 C85 38, 175 18, 250 56 C320 92, 375 35, 430 10" stroke="url(#waveGold)" stroke-width="14" stroke-linecap="round"/>
-                        <path d="M-10 116 C95 65, 195 58, 290 88 C355 108, 395 65, 430 40" stroke="#eab308" stroke-width="4" stroke-opacity="0.65" stroke-linecap="round"/>
-                        <path d="M226 16 A34 34 0 1 0 258 68 A27 27 0 1 1 226 16 Z" fill="url(#moonGold)" stroke="#b45309" stroke-width="1.5"/>
-                    </svg>
-                </div>
-
-                <div class="knn-welcome-pill">Welcome KNN AI</div>
-
-                <div class="knn-links-stack">
-                    <a class="knn-link-pill" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
-                        <span class="knn-link-icon">
-                            <svg width="42" height="30" viewBox="0 0 42 30"><rect x="1" y="1" width="40" height="28" rx="8" fill="#ef1313"/><polygon points="17,8 29,15 17,22" fill="#ffffff"/></svg>
-                        </span>
-                        <span class="knn-link-divider"></span>
-                        <span class="knn-link-label">YouTube</span>
-                    </a>
-
-                    <a class="knn-link-pill" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
-                        <span class="knn-link-icon">
-                            <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#0d0d0d"/><path d="M20.5 8.5c.8 1.5 2 2.4 3.5 2.6v3.1c-1.3 0-2.5-.4-3.5-1.1v6.2c0 3.4-2.7 6.1-6.1 6.1-3.4 0-6.1-2.7-6.1-6.1 0-3.3 2.6-6 5.9-6.1v3.2c-1.5.1-2.7 1.3-2.7 2.9 0 1.6 1.3 2.9 2.9 2.9 1.7 0 3-1.3 3-3V7.5h3.1v1z" fill="#fff"/><path d="M19.8 10.6c.7.9 1.6 1.5 2.7 1.7" stroke="#25f4ee" stroke-width="1.4" fill="none"/><path d="M12.2 21.8c-.7-.8-.8-2-.2-2.9" stroke="#fe2c55" stroke-width="1.4" fill="none"/></svg>
-                        </span>
-                        <span class="knn-link-divider"></span>
-                        <span class="knn-link-label">TikTok</span>
-                    </a>
-
-                    <a class="knn-link-pill" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
-                        <span class="knn-link-icon">
-                            <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#25d366"/><path d="M25.5 22.8c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-4.7-1.1-4-1.6-6.5-5.7-6.7-6-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.3-.4.8-.5 1-.5h.8c.2 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.1.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.6.3.7.4.1.2.1 1-.2 1.9z" fill="#fff"/></svg>
-                        </span>
-                        <span class="knn-link-divider"></span>
-                        <span class="knn-link-label">WhatsApp</span>
-                    </a>
-
-                    <a class="knn-link-pill" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
-                        <span class="knn-link-icon">
-                            <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#1877f2"/><path d="M22.2 19.6l.6-3.9h-3.7v-2.5c0-1.1.5-2.1 2.2-2.1h1.7V7.8s-1.6-.3-3.1-.3c-3.2 0-5.2 1.9-5.2 5.4v2.8H11v3.9h3.7V29h4.4v-9.4h3.1z" fill="#fff"/></svg>
-                        </span>
-                        <span class="knn-link-divider"></span>
-                        <span class="knn-link-label">Facebook</span>
-                    </a>
-
-                    <a class="knn-link-pill" href="https://premierbank.so/" target="_blank" rel="noopener noreferrer">
-                        <span class="knn-link-icon">
-                            <svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 31 C9 26, 4 18, 6 10 C8 4, 15 3, 19 8 C23 3, 30 4, 32 10 C34 18, 29 26, 19 31 Z" fill="#22c55e"/><text x="19" y="21" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900">WF</text></svg>
-                        </span>
-                        <span class="knn-link-divider"></span>
-                        <span class="knn-link-label">Waafi</span>
-                    </a>
-                </div>
-
-                <form class="knn-ask-bar" onsubmit="submitKnnAskBar(event)">
-                    <button type="button" class="knn-ask-plus" onclick="document.getElementById('mediaFileInput').click()" title="Soo geli fayl">+</button>
-                    <input type="text" id="knnAskInput" class="knn-ask-input" placeholder="Ask KNN AI...">
-                    <span class="knn-ask-divider"></span>
-                    <button type="button" class="knn-ask-mic" onclick="openGeminiFromHub()" title="Voice">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
-                    </button>
-                    <button type="submit" class="knn-ask-voice" title="Fur KNN AI">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9v6"/><path d="M10 6v12"/><path d="M14 4v16"/><path d="M18 7v10"/><path d="M22 10v4"/></svg>
-                    </button>
-                </form>
-
-                <div id="homeFeedDrawer" class="hidden" style="margin-top:6px;">
-                    <div id="homeFeedContainer" class="feed-container">
-                        <div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 20px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>
-                    </div>
-                </div>
+            </div>
+            <div id="homeFeedContainer" class="feed-container">
+                <div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 20px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>
             </div>
         </div>
 
@@ -822,25 +623,6 @@
         {name: "قريش", ayahs: 4}, {name: "الماعون", ayahs: 7}, {name: "الكوثر", ayahs: 3}, {name: "الكافرون", ayahs: 6}, {name: "النصر", ayahs: 3}, {name: "المسد", ayahs: 5}, {name: "الإخلاص", ayahs: 4}, {name: "الفلق", ayahs: 5}, {name: "الناس", ayahs: 6}
     ];
     let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
-
-    function toggleHomeFeedDrawer() {
-        const drawer = document.getElementById('homeFeedDrawer');
-        if (!drawer) return;
-        drawer.classList.toggle('hidden');
-        if (!drawer.classList.contains('hidden')) loadAllVideosFeed();
-    }
-
-    function openGeminiFromHub() {
-        window.open('https://gemini.google.com/', '_blank', 'noopener,noreferrer');
-    }
-
-    function submitKnnAskBar(event) {
-        event.preventDefault();
-        const input = document.getElementById('knnAskInput');
-        const q = (input?.value || '').trim();
-        if (q) navigator.clipboard?.writeText(q).catch(() => {});
-        openGeminiFromHub();
-    }
 
     function ensureBottomNavVisible() {
         const bottomNav = document.getElementById('bottomNav');

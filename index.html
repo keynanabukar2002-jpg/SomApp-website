@@ -72,9 +72,7 @@
             z-index: 200;
             padding-bottom: 15px;
         }
-        .bottom-nav.hidden {
-            display: none !important;
-        }
+        .bottom-nav.hidden { display: none !important; }
         .nav-item {
             background: none;
             border: none;
@@ -96,20 +94,234 @@
         .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.65)); }
         .nav-item.active svg:not(.nav-quran-icon) { fill: var(--gold-dark); transform: scale(1.15); }
 
-        .home-only-image-wrap {
+        /* KNN AI HOME SCREEN */
+        .knn-home {
+            min-height: 100%;
+            padding: 14px 16px 18px 16px;
+            background:
+                radial-gradient(circle at 50% 6%, rgba(240, 213, 141, 0.45), transparent 55%),
+                linear-gradient(180deg, #fffaf0 0%, #f6efdf 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+        }
+        .knn-topbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 20;
+        }
+        .knn-icon-btn {
+            background: none;
+            border: none;
+            color: #171717;
+            font-size: 1.35rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 10px;
+        }
+        .knn-brand-btn {
+            background: none;
+            border: none;
+            color: #171717;
+            font-size: 1.05rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .knn-dropdown {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background: #fffdf9;
+            border: 1.5px solid #d7ad55;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(142, 103, 38, 0.18);
+            padding: 6px;
+            min-width: 190px;
+            z-index: 50;
+            display: none;
+        }
+        .knn-dropdown.show { display: block; }
+        .knn-dropdown button {
             width: 100%;
-            height: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #33250c;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .knn-dropdown button:hover { background: #fff4d4; }
+
+        .knn-crescent-wrap {
             display: flex;
             justify-content: center;
-            align-items: center;
-            background: #f6efdf;
-            overflow: hidden;
+            margin-top: -2px;
+            margin-bottom: -2px;
         }
-        .home-only-image {
+        .knn-crescent {
+            width: 82px;
+            height: 82px;
+            filter: drop-shadow(0 6px 12px rgba(215, 173, 85, 0.45));
+        }
+
+        .knn-pill {
             width: 100%;
+            background: linear-gradient(180deg, #fffdf8, #fff5dc);
+            border: 2.5px solid #e5be5c;
+            border-radius: 999px;
+            padding: 12px 18px;
+            box-shadow: 0 5px 14px rgba(184, 134, 11, 0.14);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        .knn-pill:active { transform: scale(0.985); }
+        .knn-welcome-pill {
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #171717;
+        }
+        .knn-social-btn {
+            display: grid;
+            grid-template-columns: 78px 3px 1fr;
+            align-items: center;
+            padding: 9px 16px;
+        }
+        .knn-social-divider {
+            height: 30px;
+            background: #e5be5c;
+            border-radius: 999px;
+        }
+        .knn-social-label {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #171717;
+        }
+        .knn-badge {
+            width: 54px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-weight: 900;
+        }
+        .badge-yt { background: #ff0000; color: #fff; font-size: 1.15rem; }
+        .badge-tt { background: #0b0b0b; color: #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.3rem; }
+        .badge-wa { background: #25d366; color: #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.3rem; }
+        .badge-fb { background: #1877f2; color: #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.45rem; }
+        .badge-wf { background: linear-gradient(135deg, #22c55e, #84cc16); color: #fff; border-radius: 14px; width: 48px; height: 40px; font-size: 1.05rem; }
+
+        .knn-prompt-box {
+            margin-top: auto;
+            background: #fffdf9;
+            border: 2px solid #ecd596;
+            border-radius: 999px;
+            padding: 8px 10px 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(142, 103, 38, 0.12);
+        }
+        .knn-plus-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: #d7ad55;
+            font-size: 1.55rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .knn-prompt-input {
+            flex: 1;
+            border: none !important;
+            background: transparent !important;
+            margin-top: 0 !important;
+            padding: 6px 4px !important;
+            font-size: 0.95rem !important;
+            font-weight: 800 !important;
+            color: #5c574f !important;
+            outline: none;
+        }
+        .knn-prompt-divider {
+            width: 2px;
+            height: 28px;
+            background: #e5be5c;
+            border-radius: 999px;
+        }
+        .knn-mic-btn {
+            background: none;
+            border: none;
+            color: #d7ad55;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+        .knn-voice-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #e5be5c;
+            background: radial-gradient(circle at 35% 30%, #fff6cc, #d7ad55);
+            color: #33250c;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(184, 134, 11, 0.25);
+        }
+
+        /* Drawer */
+        .knn-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 500;
+            display: none;
+        }
+        .knn-drawer-backdrop.show { display: block; }
+        .knn-drawer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 250px;
             height: 100%;
-            object-fit: contain;
-            display: block;
+            background: #fffdf9;
+            border-right: 2px solid #e5be5c;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 8px 0 24px rgba(0, 0, 0, 0.16);
+        }
+        .knn-drawer button {
+            background: #fffaf0;
+            border: 1.5px solid #e7dcc6;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+            color: #33250c;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .card {
@@ -130,60 +342,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        #tabWallet .card {
-            background: #fffdf9;
-            border-radius: 18px;
-            padding: 18px;
-            margin-bottom: 16px;
-            border: 1.5px solid #e7dcc6;
-            box-shadow: 0 6px 22px rgba(142, 103, 38, 0.10);
-        }
-        #tabWallet .card-title {
-            color: #33250c;
-            font-size: 0.86rem;
-            font-weight: 900;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-        #tabWallet #userEmailDisplay { font-size: 1rem; font-weight: 900; color: var(--ink); }
-        #tabWallet .address-box { font-size: 0.86rem; font-weight: 900; border-width: 1.5px; padding: 13px; border-radius: 12px; }
-        #tabWallet #depositAddress { background: #fffaf0; color: #6f4b12; border-color: #e3c77e; }
-        #tabWallet #userPrivateKeyDisplay { background: #fef2f2; color: #991b1b; border-color: #ef4444; font-size: 0.9rem; font-weight: 900; }
-        #tabWallet label { font-size: 0.84rem !important; font-weight: 800 !important; color: #6d6250 !important; }
-        #tabWallet input[type="text"] { font-weight: 900; font-size: 0.95rem; border-width: 1.5px; border-color: #e7dcc8; background: #fffaf1; color: var(--ink); }
-        #tabWallet input[type="text"]:focus { border-color: #c99e43; }
-        #tabWallet .btn { font-weight: 900; font-size: 0.92rem; letter-spacing: 0.2px; }
-
-        .swap-box-pol { background: #fffaf0; border: 1.5px solid #e3c77e; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-        .swap-box-mycoin { background: #faf6ed; border: 1.5px solid #d9c396; border-radius: 14px; padding: 12px; }
-
-        .miner-hero {
-            background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%);
-            color: var(--ink);
-            border: 1.5px solid #e3c77e;
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: 0 7px 22px rgba(139, 106, 43, 0.14);
-        }
-        .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: #e9f8ee; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
-        .miner-badge.idle { background: #f4e5bd; color: var(--gold-dark); border-color: #e3c77e; }
-        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulseDot 1.4s infinite; }
-        .miner-badge.idle .live-dot { background: var(--gold-dark); animation: none; }
-        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
-        .miner-plan-tag { font-size: 0.72rem; color: var(--gold-dark); background: #fff8e8; border: 1px solid #e7dcc6; padding: 4px 10px; border-radius: 8px; }
-        .balance { font-size: 1.9rem; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
-        .balance-sub { font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
-        .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e7dcc6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .hash-box { background: #fffaf0; border: 1px solid #eee4d2; border-radius: 12px; padding: 9px 10px; }
-        .hash-label { font-size: 0.68rem; color: var(--gold-dark); text-transform: uppercase; font-weight: 800; }
-        .hash-val { font-size: 0.92rem; color: var(--ink); font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-        .address-box { word-break: break-all; background: #fffaf0; padding: 12px; border-radius: 10px; font-family: monospace; color: #6f4b12; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 1.5px solid #e3c77e; }
-
         .btn {
             background: linear-gradient(100deg, #fff4d4, #dfbd70);
             color: #33250c;
@@ -201,112 +359,180 @@
             margin-top: 8px;
             box-shadow: 0 3px 9px #a17c3224;
         }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-google { background: #fffdf9; color: var(--ink); border: 1.5px solid #e7dcc6; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.08); }
-        .btn-withdraw { background: linear-gradient(100deg, #dfbd70, #c99e43); color: #2b1d0c; border-color: #b88a2e; }
+        .btn-google { background: #fffdf9; color: var(--ink); border: 1.5px solid #e7dcc6; }
         .btn-upload { background: linear-gradient(100deg, #f7e9c3, #d7ad55); color: #33250c; }
         .btn-chat { background: linear-gradient(100deg, #fff4d4, #dfbd70); color: #33250c; }
-
+        .btn-withdraw { background: linear-gradient(100deg, #dfbd70, #c99e43); color: #2b1d0c; border-color: #b88a2e; }
         input[type="text"] { width: 100%; padding: 13px; border-radius: 11px; border: 1.5px solid #e7dcc8; background: #fffaf1; color: var(--ink); font-weight: 800; font-size: 0.92rem; margin-top: 6px; outline: none; }
         .input-group { margin-bottom: 10px; }
         .hidden { display: none !important; }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: center; z-index: 1000; display: none; }
-        .modal-overlay.show { display: flex; }
-        .modal-content { background: #fffdf9; border: 1.5px solid #e7dcc6; width: 85%; max-width: 320px; border-radius: 18px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); text-align: center; }
-        .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--ink); }
-        .subscribers-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; text-align: left; }
-        .subscriber-row { padding: 8px 12px; background: #fffaf0; border-radius: 8px; font-size: 0.85rem; font-weight: 800; color: #33250c; border: 1px solid #eee4d2; }
-
-        .profile-videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; width: 100%; }
-        .profile-video-item { aspect-ratio: 9/16; background: #171717; overflow: hidden; border-radius: 6px; position: relative; }
-        .profile-video-item.pdf-item { background-color: #f6efdf; border: 1px solid #dccbb1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6px; text-align: center; cursor: pointer; }
-        .profile-video-item video, .profile-video-item img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-        .video-menu-btn { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.9rem; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 10; }
-        .video-dropdown { position: absolute; top: 30px; right: 4px; background: #fffdf9; border: 1px solid #e7dcc6; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; z-index: 20; min-width: 90px; }
-        .video-dropdown.show { display: block; }
-        .delete-video-option { background: none; border: none; color: #dc2626; font-size: 0.75rem; font-weight: 800; width: 100%; padding: 8px; text-align: left; cursor: pointer; }
+        .miner-hero {
+            background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%);
+            color: var(--ink);
+            border: 1.5px solid #e3c77e;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: #e9f8ee; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+        .miner-badge.idle { background: #f4e5bd; color: var(--gold-dark); border-color: #e3c77e; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+        .miner-badge.idle .live-dot { background: var(--gold-dark); }
+        .miner-plan-tag { font-size: 0.72rem; color: var(--gold-dark); background: #fff8e8; border: 1px solid #e7dcc6; padding: 4px 10px; border-radius: 8px; }
+        .balance { font-size: 1.9rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .balance-sub { font-size: 0.8rem; color: var(--muted); font-weight: 800; margin-top: 4px; display: flex; justify-content: space-between; }
+        .hashrate-strip { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e7dcc6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .hash-box { background: #fffaf0; border: 1px solid #eee4d2; border-radius: 12px; padding: 9px 10px; }
+        .hash-label { font-size: 0.68rem; color: var(--gold-dark); text-transform: uppercase; font-weight: 800; }
+        .hash-val { font-size: 0.92rem; color: var(--ink); font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+        .address-box { word-break: break-all; background: #fffaf0; padding: 12px; border-radius: 10px; font-family: monospace; color: #6f4b12; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 1.5px solid #e3c77e; }
+        .swap-box-pol { background: #fffaf0; border: 1.5px solid #e3c77e; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .swap-box-mycoin { background: #faf6ed; border: 1.5px solid #d9c396; border-radius: 14px; padding: 12px; }
 
         .surah-list { display: flex; flex-direction: column; width: 100%; background: var(--cream); }
         .surah-row { background: #efe5d4; padding: 14px 18px; border-bottom: 1px solid #dccbb1; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .surah-row:hover { background: #e6d7be; }
         .surah-info-left { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #5c3814; font-weight: 800; background: #e3d2b4; padding: 4px 12px; border-radius: 20px; border: 1px solid #c4a777; }
         .surah-name-arabic { font-family: 'Amiri', serif; font-size: 1.4rem; color: #2b1d0c; font-weight: 700; }
         .pagination-bar { display: flex; justify-content: space-between; align-items: center; background: #e6d7be; padding: 12px 16px; border-bottom: 2px solid #c4a777; }
         .page-btn { background: #8c5822; color: #fef9c3; border: 1px solid #d4af37; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-        .page-btn:disabled { background: #cbbba0; color: #8c7a5b; border-color: #b5a384; cursor: not-allowed; }
         .page-indicator { font-size: 0.9rem; color: #3d230b; font-weight: 800; }
-        .mushaf-page { background: var(--cream); margin: 6px; padding: 10px; border: 3px solid #8c5822; outline: 2px solid #d4af37; outline-offset: -5px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; height: calc(100dvh - 85px); display: flex; flex-direction: column; justify-content: space-between; }
-        .mushaf-header-banner { text-align: center; background: linear-gradient(to bottom, #f3e5ab, #d4af37, #b8860b); border: 2px solid #8c5822; padding: 5px 0; margin-bottom: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; flex-shrink: 0; }
+        .mushaf-page { background: var(--cream); margin: 6px; padding: 10px; border: 3px solid #8c5822; outline: 2px solid #d4af37; outline-offset: -5px; height: calc(100dvh - 100px); display: flex; flex-direction: column; justify-content: space-between; }
+        .mushaf-header-banner { text-align: center; background: linear-gradient(to bottom, #f3e5ab, #d4af37, #b8860b); border: 2px solid #8c5822; padding: 5px 0; margin-bottom: 6px; position: relative; }
         .mushaf-header-title { font-family: 'Amiri', serif; font-size: 1.2rem; color: #3d230b; font-weight: 700; }
-        .back-back-btn { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: #5c3814; color: #fef08a; border: 1px solid #d4af37; padding: 2px 6px; font-size: 0.65rem; border-radius: 4px; cursor: pointer; font-weight: 800; }
-        .reader-content { background: transparent; padding: 6px 10px; direction: rtl; text-align: right; line-height: 2.8; font-size: 1.55rem; color: #2b1d0c; font-family: 'Amiri', serif; width: 100%; flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b8860b var(--cream); }
-        .bismillah-header { text-align: center; font-size: 1.4rem; color: #8c2e0b; margin-bottom: 12px; font-family: 'Amiri', serif; font-weight: bold; direction: rtl; }
-        .ayah-svg-marker { display: inline-block; width: 38px; height: 38px; vertical-align: middle; margin: 0 4px; filter: drop-shadow(0px 2px 3px rgba(139, 101, 8, 0.4)); }
-        .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; background: var(--cream); flex-shrink: 0; }
+        .back-back-btn { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); background: #5c3814; color: #fef08a; border: 1px solid #d4af37; padding: 2px 6px; font-size: 0.65rem; border-radius: 4px; cursor: pointer; }
+        .reader-content { padding: 6px 10px; direction: rtl; text-align: right; line-height: 2.8; font-size: 1.55rem; color: #2b1d0c; font-family: 'Amiri', serif; flex: 1; overflow-y: auto; }
+        .bismillah-header { text-align: center; font-size: 1.4rem; color: #8c2e0b; margin-bottom: 12px; font-family: 'Amiri', serif; }
+        .ayah-svg-marker { display: inline-block; width: 38px; height: 38px; vertical-align: middle; margin: 0 4px; }
+        .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; }
 
-        .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; color: var(--ink); position: relative; background: var(--cream); min-height: 100dvh; }
-        .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #fffdf9; color: var(--gold-dark); border: 1px solid #e3c77e; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 800; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.08); }
+        .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; position: relative; background: var(--cream); min-height: 100%; }
+        .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #fffdf9; color: var(--gold-dark); border: 1px solid #e3c77e; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
         .profile-menu-wrapper { position: absolute; right: 15px; top: 20px; z-index: 50; }
-        .three-dots-btn { background: #fffdf9; color: var(--ink); border: 1px solid #e3c77e; width: 34px; height: 34px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.1); }
-        .three-dots-dropdown { position: absolute; right: 0; top: 40px; background: #fffdf9; border: 1.5px solid #e3c77e; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); min-width: 130px; display: none; z-index: 60; }
-        .three-dots-dropdown:not(.hidden) { display: block; }
-        .dropdown-logout-item { width: 100%; padding: 10px 14px; background: none; border: none; color: #dc2626; font-size: 0.85rem; font-weight: 800; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-        .dropdown-logout-item:hover { background: #fee2e2; }
+        .three-dots-btn { background: #fffdf9; border: 1px solid #e3c77e; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+        .three-dots-dropdown { position: absolute; right: 0; top: 40px; background: #fffdf9; border: 1.5px solid #e3c77e; border-radius: 10px; min-width: 130px; z-index: 60; }
+        .dropdown-logout-item { width: 100%; padding: 10px 14px; background: none; border: none; color: #dc2626; font-size: 0.85rem; text-align: left; cursor: pointer; }
         .profile-avatar-wrapper { position: relative; margin-top: 25px; margin-bottom: 12px; cursor: pointer; }
-        .profile-avatar { width: 85px; height: 85px; border-radius: 50%; background: linear-gradient(145deg, #fff0bd, #c18a2c); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: 800; color: #33250c; box-shadow: 0 4px 15px rgba(142, 103, 38, 0.25); border: 3px solid #fffdf9; overflow: hidden; }
+        .profile-avatar { width: 85px; height: 85px; border-radius: 50%; background: linear-gradient(145deg, #fff0bd, #c18a2c); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; color: #33250c; border: 3px solid #fffdf9; overflow: hidden; }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .profile-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
-        .profile-username { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+        .profile-name { font-size: 1.2rem; margin-bottom: 4px; }
+        .profile-username { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
         .profile-stats { display: flex; gap: 30px; margin-bottom: 15px; text-align: center; }
-        .stat-num { font-size: 1rem; font-weight: 800; color: var(--ink); }
-        .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
-        .profile-tabs { width: 100%; height: 50px; display: flex; align-items: center; justify-content: space-around; background: var(--cream); border-top: 2px solid #e3c77e; border-bottom: 1px solid var(--line); margin-top: 10px; }
-        .tab { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; color: #9c9282; }
-        .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .stat-num { font-size: 1rem; }
+        .stat-label { font-size: 0.75rem; color: var(--muted); }
+        .profile-tabs { width: 100%; height: 50px; display: flex; align-items: center; justify-content: space-around; border-top: 2px solid #e3c77e; border-bottom: 1px solid var(--line); }
+        .tab { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #9c9282; }
+        .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; }
         .tab.active { color: var(--gold-dark); }
-        .tab.active::before { content: ""; position: absolute; top: -2px; left: 10%; width: 80%; height: 3px; background: var(--gold); border-radius: 5px; }
+        .profile-videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; width: 100%; }
+        .profile-video-item { aspect-ratio: 9/16; background: #171717; overflow: hidden; border-radius: 6px; position: relative; }
+        .profile-video-item.pdf-item { background-color: #f6efdf; border: 1px solid #dccbb1; display: flex; justify-content: center; align-items: center; padding: 6px; text-align: center; }
+        .profile-video-item video, .profile-video-item img { width: 100%; height: 100%; object-fit: cover; }
+        .video-menu-btn { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; }
+        .video-dropdown { position: absolute; top: 30px; right: 4px; background: #fffdf9; border: 1px solid #e7dcc6; border-radius: 8px; display: none; min-width: 90px; }
+        .video-dropdown.show { display: block; }
+        .delete-video-option { background: none; border: none; color: #dc2626; font-size: 0.75rem; width: 100%; padding: 8px; text-align: left; cursor: pointer; }
     </style>
 </head>
 <body>
 
-<div class="app-frame" onclick="closeProfileMenuOutside(event)">
+<div class="app-frame" onclick="closeMenusOutside(event)">
+    <div id="knnDrawerBackdrop" class="knn-drawer-backdrop" onclick="closeKnnDrawer()">
+        <div class="knn-drawer" onclick="event.stopPropagation()">
+            <div style="font-size:0.95rem; color:#8e6726; margin-bottom:6px;">☰ KNN AI Menu</div>
+            <button type="button" onclick="closeKnnDrawer(); switchTab('tabHome', document.querySelector('.nav-item'))">🏠 Home</button>
+            <button type="button" onclick="closeKnnDrawer(); openGeminiTab(true)">✨ Fur Gemini</button>
+            <button type="button" onclick="closeKnnDrawer(); switchTab('tabUpload', document.querySelectorAll('.nav-item')[2])">📁 Upload</button>
+            <button type="button" onclick="closeKnnDrawer(); switchTab('tabQuran', document.querySelectorAll('.nav-item')[3])">📖 Qur'aan</button>
+            <button type="button" onclick="closeKnnDrawer(); switchTab('tabWallet', document.querySelectorAll('.nav-item')[4])">💳 Wallet</button>
+            <button type="button" onclick="closeKnnDrawer(); switchTab('tabSettings', document.querySelectorAll('.nav-item')[5])">👤 Profile</button>
+        </div>
+    </div>
+
     <div class="content-body" id="contentBody">
         <div id="loginView" class="card hidden" style="text-align: center; padding: 40px 20px; margin: 20px 15px;">
             <h3 style="color: #171717; margin-bottom: 8px; font-size: 1.4rem;">Ku soo dhawoow</h3>
             <p style="color: #77736b; font-size: 0.9rem; margin-bottom: 24px;">Fadlan ku gal Google si aad u furto App-kaaga.</p>
             <button type="button" class="btn btn-google" onclick="loginWithGoogle()">
-                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.18v3.15C3.15 21.32 7.23 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.18C.43 8.12 0 9.82 0 12s.43 3.88 1.18 5.4l4.09-3.16z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.23 0 3.15 2.68 1.18 6.6l4.09 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
                 <span>Google Login-ka ku gal</span>
             </button>
         </div>
 
         <div id="tabHome" class="tab-content hidden" style="padding: 0; height: 100%;">
-            <div class="home-only-image-wrap">
-                <img
-                    src="https://i.ibb.co/BVtwKkNF/file-0000000092b09211963f96ce2ca7153b-1.png"
-                    alt="KNN AI"
-                    class="home-only-image">
+            <div class="knn-home">
+                <div class="knn-topbar">
+                    <button type="button" class="knn-icon-btn" onclick="openKnnDrawer()">☰</button>
+                    <button type="button" class="knn-brand-btn" onclick="toggleKnnDropdown(event)">KNN AI <span>▾</span></button>
+                    <div id="knnDropdownMenu" class="knn-dropdown" onclick="event.stopPropagation()">
+                        <button type="button" onclick="hideKnnDropdown(); openGeminiTab(true)">🚀 Fur Gemini Chat</button>
+                        <button type="button" onclick="hideKnnDropdown(); openExternalApp('waafi')">💚 Fur Waafi</button>
+                        <button type="button" onclick="hideKnnDropdown(); switchTab('tabWallet', document.querySelectorAll('.nav-item')[4])">💳 Wallet & Swap</button>
+                    </div>
+                </div>
+
+                <div class="knn-crescent-wrap">
+                    <svg class="knn-crescent" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="crescentGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fff5ba"/>
+                                <stop offset="50%" stop-color="#e5b842"/>
+                                <stop offset="100%" stop-color="#b68314"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M74 16 C45 18 24 42 26 71 C28 96 51 112 78 106 C58 102 45 84 46 63 C47 43 58 27 74 16 Z" fill="url(#crescentGold)"/>
+                    </svg>
+                </div>
+
+                <button type="button" class="knn-pill knn-welcome-pill" onclick="openGeminiTab(true)">Welcome KNN AI</button>
+
+                <button type="button" class="knn-pill knn-social-btn" onclick="openExternalApp('youtube')">
+                    <span class="knn-badge badge-yt">▶</span>
+                    <span class="knn-social-divider"></span>
+                    <span class="knn-social-label">YouTube</span>
+                </button>
+
+                <button type="button" class="knn-pill knn-social-btn" onclick="openExternalApp('tiktok')">
+                    <span class="knn-badge badge-tt">♪</span>
+                    <span class="knn-social-divider"></span>
+                    <span class="knn-social-label">TikTok</span>
+                </button>
+
+                <button type="button" class="knn-pill knn-social-btn" onclick="openExternalApp('whatsapp')">
+                    <span class="knn-badge badge-wa">✆</span>
+                    <span class="knn-social-divider"></span>
+                    <span class="knn-social-label">WhatsApp</span>
+                </button>
+
+                <button type="button" class="knn-pill knn-social-btn" onclick="openExternalApp('facebook')">
+                    <span class="knn-badge badge-fb">f</span>
+                    <span class="knn-social-divider"></span>
+                    <span class="knn-social-label">Facebook</span>
+                </button>
+
+                <button type="button" class="knn-pill knn-social-btn" onclick="openExternalApp('waafi')">
+                    <span class="knn-badge badge-wf">WF</span>
+                    <span class="knn-social-divider"></span>
+                    <span class="knn-social-label">Waafi</span>
+                </button>
+
+                <div class="knn-prompt-box">
+                    <button type="button" class="knn-plus-btn" title="Soo geli fayl" onclick="switchTab('tabUpload', document.querySelectorAll('.nav-item')[2])">+</button>
+                    <input type="text" id="knnPromptInput" class="knn-prompt-input" placeholder="Ask KNN AI..." onkeydown="if(event.key==='Enter') submitKnnPrompt()">
+                    <span class="knn-prompt-divider"></span>
+                    <button type="button" class="knn-mic-btn" title="Hadal" onclick="startKnnVoiceInput()">🎤</button>
+                    <button type="button" class="knn-voice-btn" title="Gemini Live" onclick="openGeminiTab(true)">)))</button>
+                </div>
             </div>
         </div>
 
         <div id="tabChat" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="card" style="margin-top: 15px; text-align: center; padding: 24px 18px;">
-                <div class="card-title" style="color:#8e6726; justify-content:center; margin-bottom:10px;">
-                    ✨ Gemini Chat
-                </div>
+                <div class="card-title" style="color:#8e6726; justify-content:center; margin-bottom:10px;">✨ Gemini Chat</div>
                 <p style="font-size:0.88rem; color:#6d6250; margin-bottom:16px; line-height:1.5;">
-                    Markaad gujiso <strong>Chat</strong>, waxaan isku dayeynaa inaan kuu furno <strong>gemini.google.com</strong>. Navigation bar-ka hoose ee app-kaaga wuu sii muuqanayaa marka aad ku soo noqoto.
+                    Markaad gujiso <strong>Chat</strong>, waxaan kuu furnaa <strong>gemini.google.com</strong>. Bar-ka hoose ee app-kaaga wuu sii muuqanayaa marka aad ku soo noqoto.
                 </p>
-                <a
-                    id="geminiDirectLink"
-                    href="https://gemini.google.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-chat"
-                    style="text-decoration:none;">
-                    🚀 Fur Gemini (gemini.google.com)
-                </a>
+                <a id="geminiDirectLink" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-chat" style="text-decoration:none;">🚀 Fur Gemini (gemini.google.com)</a>
                 <div id="geminiLaunchStatus" style="margin-top:12px; font-size:0.78rem; color:#8e6726; font-weight:800;"></div>
             </div>
         </div>
@@ -318,7 +544,6 @@
                     <label style="font-size: 0.8rem; color: #6d6250;">Cinwaanka (Title):</label>
                     <input type="text" id="videoTitleInput" placeholder="Tusaale: Slide-ka Casharka ama Video...">
                 </div>
-                <p style="font-size: 0.85rem; color: #77736b; margin: 12px 0;">Guji badhanka hoose si aad taleefankaaga uga doorato PDF slide, video, ama sawir.</p>
                 <input type="file" id="mediaFileInput" accept="image/*,video/*,application/pdf,.pdf" class="hidden" onchange="handleMediaUpload(event)">
                 <button type="button" class="btn btn-upload" onclick="document.getElementById('mediaFileInput').click()">📁 Dooro Sawir, Video, ama PDF</button>
                 <div id="uploadStatus" style="margin-top: 12px; font-size: 0.85rem; color: #8e6726; font-weight: 800;"></div>
@@ -335,7 +560,7 @@
                 <div class="surah-list" id="surahList"></div>
             </div>
             <div id="quranReaderContainer" class="hidden" style="width: 100%;">
-                <div class="mushaf-page" style="margin-top: 15px; height: calc(100dvh - 100px);">
+                <div class="mushaf-page" style="margin-top: 15px;">
                     <div class="mushaf-header-banner">
                         <button type="button" class="back-back-btn" onclick="backToSurahList()">← Dib</button>
                         <span id="readerTitle" class="mushaf-header-title">سُورَةُ</span>
@@ -353,10 +578,7 @@
         <div id="tabWallet" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="miner-hero">
                 <div class="miner-top-row">
-                    <div class="miner-badge idle" id="miningStatusBadge">
-                        <span class="live-dot"></span>
-                        <span id="miningStatusText">MINING INACTIVE</span>
-                    </div>
+                    <div class="miner-badge idle" id="miningStatusBadge"><span class="live-dot"></span><span id="miningStatusText">MINING INACTIVE</span></div>
                     <div class="miner-plan-tag">Min Dep: 0.00001 POL</div>
                 </div>
                 <div class="balance" id="balanceDisplay">0.00000000 POL</div>
@@ -365,90 +587,59 @@
                     <span style="color:#166534; font-size:0.74rem;" id="liveRateLabel">+0.00000000/s</span>
                 </div>
                 <div class="hashrate-strip">
-                    <div class="hash-box">
-                        <div class="hash-label">MYCOIN Balance</div>
-                        <div class="hash-val" id="mycoinBalanceDisplay">0.000000 MYCOIN</div>
-                    </div>
-                    <div class="hash-box">
-                        <div class="hash-label">Account ID</div>
-                        <div class="hash-val" id="userIdDisplay">--</div>
-                    </div>
+                    <div class="hash-box"><div class="hash-label">MYCOIN Balance</div><div class="hash-val" id="mycoinBalanceDisplay">0.000000 MYCOIN</div></div>
+                    <div class="hash-box"><div class="hash-label">Account ID</div><div class="hash-val" id="userIdDisplay">--</div></div>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-title" style="color:#8e6726;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
                 <div class="swap-box-pol">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">1. Beddel POL → MYCOIN</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">0.1 POL = 1 MYCOIN</span>
-                    </div>
-                    <div class="input-group" style="margin-bottom:6px;">
-                        <input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()">
-                    </div>
-                    <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 MYCOIN</div>
+                    <div class="input-group"><input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()"></div>
+                    <div id="polToMyCoinPreview" style="font-size:0.78rem; margin-bottom:6px;">Waxaad helaysaa: 0 MYCOIN</div>
                     <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">Swap POL → MYCOIN</button>
                 </div>
                 <div class="swap-box-mycoin">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">2. Beddel MYCOIN → POL</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">1 MYCOIN = 0.1 POL</span>
-                    </div>
-                    <div class="input-group" style="margin-bottom:6px;">
-                        <input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()">
-                    </div>
-                    <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 POL</div>
+                    <div class="input-group"><input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()"></div>
+                    <div id="myCoinToPolPreview" style="font-size:0.78rem; margin-bottom:6px;">Waxaad helaysaa: 0 POL</div>
                     <button type="button" class="btn btn-withdraw" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0;">Swap MYCOIN → POL</button>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-title">Macluumaadka Xisaabta</div>
-                <div style="font-size: 0.85rem; color: #171717;" id="userEmailDisplay">--</div>
-                <div style="font-size: 0.78rem; color: #77736b; margin-top: 6px; font-weight: 800;">
-                    On-Chain POL: <span id="dailyOutputBox" style="color:#8e6726; font-weight:900;">0.00000000 POL</span>
-                </div>
+                <div style="font-size: 0.85rem;" id="userEmailDisplay">--</div>
+                <div style="font-size: 0.78rem; color: #77736b; margin-top: 6px;">On-Chain POL: <span id="dailyOutputBox" style="color:#8e6726;">0.00000000 POL</span></div>
             </div>
-
             <div class="card">
                 <div class="card-title">Cinwaankaaga Deposit-ka (Polygon)</div>
                 <div class="address-box" id="depositAddress">Loading...</div>
-                <button type="button" class="btn" style="background: #fffaf0; color: #33250c; box-shadow:none; border: 1.5px solid #e7dcc6;" onclick="copyAddress()">Copy Deposit Address</button>
+                <button type="button" class="btn" onclick="copyAddress()">Copy Deposit Address</button>
             </div>
-
             <div class="card">
                 <div class="card-title" style="color:#991b1b;">Private Key-gaaga (Polygon)</div>
                 <div class="address-box" id="userPrivateKeyDisplay" style="color:#991b1b; border-color:#ef4444;">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</div>
                 <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn" style="background:#fffaf0; color:#33250c; box-shadow:none; border:1.5px solid #e7dcc6; margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button>
-                    <button type="button" class="btn" style="background:#f4e5bd; color:#33250c; box-shadow:none; border:1.5px solid #e3c77e; margin-top:0;" onclick="copyPrivateKey()">Copy Key</button>
+                    <button type="button" class="btn" style="margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button>
+                    <button type="button" class="btn" style="margin-top:0;" onclick="copyPrivateKey()">Copy Key</button>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-title" style="color:#8e6726;">Withdraw</div>
-                <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #6d6250;">Cinwaankaaga Polygon (MetaMask / Binance / Wallet):</label>
-                    <input type="text" id="recipientInput" placeholder="0x...">
-                </div>
-                <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #6d6250;">Qaddarka POL (optional - min 0.00000001):</label>
-                    <input type="text" id="withdrawAmountInput" placeholder="Tusaale: 0.00000001 (madhan = hadhaaga)">
-                </div>
+                <div class="input-group"><input type="text" id="recipientInput" placeholder="0x..."></div>
+                <div class="input-group"><input type="text" id="withdrawAmountInput" placeholder="Qaddarka POL (optional)"></div>
                 <button type="button" class="btn btn-withdraw" id="withdrawBtn" onclick="sendWithdraw()">Withdraw Hadda</button>
             </div>
         </div>
 
         <div id="tabSettings" class="tab-content hidden">
-            <div class="tiktok-profile" style="padding-top: 20px;">
+            <div class="tiktok-profile">
                 <button type="button" class="profile-back-btn" onclick="switchTab('tabHome', document.querySelector('.nav-item'))">← Dib u laabo</button>
                 <div class="profile-menu-wrapper">
                     <button type="button" class="three-dots-btn" onclick="toggleProfileMenu(event)">⋮</button>
                     <div id="profileDropdownMenu" class="three-dots-dropdown hidden">
-                        <button type="button" class="dropdown-logout-item" onclick="logoutUser()"><span>🚪 Logout</span></button>
+                        <button type="button" class="dropdown-logout-item" onclick="logoutUser()">🚪 Logout</button>
                     </div>
                 </div>
-                <div class="profile-avatar-wrapper" onclick="document.getElementById('avatarFileInput').click()" title="Guji si aad sawirka u beddesho">
+                <div class="profile-avatar-wrapper" onclick="document.getElementById('avatarFileInput').click()">
                     <div class="profile-avatar" id="profileAvatarBox">
                         <span id="profileInitial">K</span>
                         <img id="profileAvatarImg" class="hidden" src="" alt="Profile">
@@ -465,22 +656,12 @@
                 <div class="profile-tabs">
                   <div class="tab active" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M4 4h5v5H4z"/><path d="M14 4h5v5h-5z"/><path d="M4 14h5v5H4z"/><path d="M14 14h5v5h-5z"/></svg></div>
                   <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
+                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/></svg></div>
                   <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg></div>
                   <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></div>
                 </div>
-                <div id="profileVideosGrid" class="profile-videos-grid" style="width: 100%; margin-top: 5px;">
-                    <div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>
-                </div>
+                <div id="profileVideosGrid" class="profile-videos-grid"></div>
             </div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="subscribersModal" onclick="closeSubscribersModal(event)">
-        <div class="modal-content">
-            <div class="modal-title">👥 Dadka Subscribe-gareeyay</div>
-            <div class="subscribers-list" id="modalSubscribersList"><div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div></div>
-            <button type="button" class="btn" style="padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('subscribersModal').classList.remove('show')">Xidh</button>
         </div>
     </div>
 
@@ -493,12 +674,6 @@
               <defs><linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="30%" stop-color="#d4af37"/><stop offset="70%" stop-color="#b8860b"/><stop offset="100%" stop-color="#8b6508"/></linearGradient></defs>
               <path d="M100 35 C100 35 70 25 35 35 C20 40 10 50 10 65 L10 155 C10 165 20 170 35 165 C70 155 100 165 100 165 C100 165 130 155 165 165 C180 170 190 165 190 155 L190 65 C190 50 180 40 165 35 C130 25 100 35 100 35 Z" fill="#fcf8ee" stroke="url(#navGold)" stroke-width="8"/>
               <path d="M93 37 L93 163 C97 165 103 165 107 163 L107 37 Z" fill="url(#navGold)"/>
-              <line x1="35" y1="65" x2="75" y2="75" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
-              <line x1="30" y1="90" x2="75" y2="100" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
-              <line x1="35" y1="115" x2="70" y2="125" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
-              <line x1="125" y1="75" x2="165" y2="65" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
-              <line x1="125" y1="100" x2="170" y2="90" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
-              <line x1="130" y1="125" x2="165" y2="115" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
             </svg>
             <span>Qur'aan</span>
         </button>
@@ -518,16 +693,11 @@
       measurementId: "G-XG4K89NNMM"
     };
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    if (window['pdfjsLib']) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-
     const SERVER_URL = 'https://somapp-website-production.up.railway.app';
-    let currentUserUid = null, currentUserEmail = "", userPolygonAddress = "", userPrivateKeyValue = "";
-    let isPrivateKeyVisible = false, userDisplayName = "User", globalVideosList = [];
-    let isLoggingIn = false, isWithdrawing = false, isSwappingPol = false, isSwappingMyCoin = false;
-    let lastGeminiAutoOpenAt = 0;
 
+    let currentUserUid = null, userPolygonAddress = "", userPrivateKeyValue = "", isPrivateKeyVisible = false;
+    let userDisplayName = "User", globalVideosList = [], isLoggingIn = false, isWithdrawing = false;
+    let isSwappingPol = false, isSwappingMyCoin = false, lastGeminiAutoOpenAt = 0;
     let currentBalanceNum = 0, currentMyCoinNum = 0, liveRatePerSec = 0, miningTickerInterval = null;
 
     const quranSurahs = [
@@ -556,11 +726,48 @@
     ];
     let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
 
+    function openKnnDrawer() { document.getElementById('knnDrawerBackdrop')?.classList.add('show'); }
+    function closeKnnDrawer() { document.getElementById('knnDrawerBackdrop')?.classList.remove('show'); }
+    function toggleKnnDropdown(e) { e.stopPropagation(); document.getElementById('knnDropdownMenu')?.classList.toggle('show'); }
+    function hideKnnDropdown() { document.getElementById('knnDropdownMenu')?.classList.remove('show'); }
+
+    function openExternalApp(platform) {
+        const urls = {
+            youtube: 'https://www.youtube.com/',
+            tiktok: 'https://www.tiktok.com/',
+            whatsapp: 'https://whatsapp.com/',
+            facebook: 'https://www.facebook.com/',
+            waafi: 'https://waafi.com/'
+        };
+        const target = urls[platform];
+        if (target) window.open(target, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitKnnPrompt() {
+        const input = document.getElementById('knnPromptInput');
+        const q = (input?.value || '').trim();
+        if (!q) return openGeminiTab(true);
+        navigator.clipboard?.writeText(q).catch(() => {});
+        const win = window.open('https://gemini.google.com/', '_blank', 'noopener,noreferrer');
+        if (!win) alert("Su'aasha waa la koobiyeeyay — ku dheji Gemini.");
+    }
+
+    function startKnnVoiceInput() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const input = document.getElementById('knnPromptInput');
+        if (!SR || !input) return openGeminiTab(true);
+        const rec = new SR();
+        rec.lang = 'so-SO';
+        rec.onresult = (ev) => {
+            input.value = ev.results[0][0].transcript;
+            submitKnnPrompt();
+        };
+        rec.start();
+    }
+
     function ensureBottomNavVisible() {
         const bottomNav = document.getElementById('bottomNav');
-        if (bottomNav && firebase.auth().currentUser) {
-            bottomNav.classList.remove('hidden');
-        }
+        if (bottomNav && firebase.auth().currentUser) bottomNav.classList.remove('hidden');
     }
 
     function openGeminiTab(forceOpen = false) {
@@ -571,23 +778,19 @@
         if (!forceOpen && now - lastGeminiAutoOpenAt < 2500) return;
         lastGeminiAutoOpenAt = now;
         const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (statusEl) {
-            statusEl.innerText = win
-                ? 'Gemini waxaa laga furay tab cusub — ku soo noqo halkan si aad u isticmaasho bar-ka hoose.'
-                : 'Popup-ka waa la xiray — guji badhanka sare si aad u furto Gemini.';
-        }
+        if (statusEl) statusEl.innerText = win ? 'Gemini waxaa laga furay tab cusub.' : 'Popup-ka waa la xiray.';
     }
 
     function enforceAppHomeView() {
         const loginView = document.getElementById('loginView');
         const bottomNav = document.getElementById('bottomNav');
         if (firebase.auth().currentUser) {
-            if (loginView) loginView.classList.add('hidden');
-            if (bottomNav) bottomNav.classList.remove('hidden');
+            loginView?.classList.add('hidden');
+            bottomNav?.classList.remove('hidden');
             if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item'));
         } else {
-            if (loginView) loginView.classList.remove('hidden');
-            if (bottomNav) bottomNav.classList.add('hidden');
+            loginView?.classList.remove('hidden');
+            bottomNav?.classList.add('hidden');
         }
     }
 
@@ -608,85 +811,57 @@
     function previewPolToMyCoin() {
         const raw = parseFloat(document.getElementById('polToMyCoinInput')?.value || '');
         const el = document.getElementById('polToMyCoinPreview');
-        if (!el) return;
-        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 MYCOIN" : `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
+        if (el) el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 MYCOIN" : `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
     }
 
     function previewMyCoinToPol() {
         const raw = parseFloat(document.getElementById('myCoinToPolInput')?.value || '');
         const el = document.getElementById('myCoinToPolPreview');
-        if (!el) return;
-        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 POL" : `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
+        if (el) el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 POL" : `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
     }
 
     async function executeSwapPolToMyCoin() {
         if (isSwappingPol || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
         const polVal = parseFloat(document.getElementById('polToMyCoinInput').value.trim());
-        if (isNaN(polVal) || polVal < 0.1) return alert("Fadlan geli ugu yaraan 0.1 POL si aad u hesho 1 MYCOIN.");
+        if (isNaN(polVal) || polVal < 0.1) return alert("Ugu yaraan 0.1 POL.");
         isSwappingPol = true;
-        const btn = document.getElementById('swapPolToMyCoinBtn');
-        if (btn) btn.disabled = true;
         try {
-            const res = await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ uid: currentUserUid, polAmount: polVal })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert(data.message);
-                const updatedPol = parseFloat(data.newPolBalance);
-                renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
-                document.getElementById('polToMyCoinInput').value = '';
-                previewPolToMyCoin();
-            } else alert("Cilad: " + data.error);
-        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
-        finally { isSwappingPol = false; if (btn) btn.disabled = false; }
+            const data = await (await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, polAmount: polVal }) })).json();
+            if (data.success) { alert(data.message); renderIndependentMyCoin(data.newMyCoinBalance); startLiveMiningTicker(parseFloat(data.newPolBalance), document.getElementById('dailyLimitDisplay').innerText, parseFloat(data.newPolBalance) > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', '')); }
+            else alert("Cilad: " + data.error);
+        } finally { isSwappingPol = false; }
     }
 
     async function executeSwapMyCoinToPol() {
         if (isSwappingMyCoin || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
         const coinVal = parseFloat(document.getElementById('myCoinToPolInput').value.trim());
-        if (isNaN(coinVal) || coinVal < 1) return alert("Fadlan geli ugu yaraan 1 MYCOIN si aad u hesho 0.1 POL.");
+        if (isNaN(coinVal) || coinVal < 1) return alert("Ugu yaraan 1 MYCOIN.");
         isSwappingMyCoin = true;
-        const btn = document.getElementById('swapMyCoinToPolBtn');
-        if (btn) btn.disabled = true;
         try {
-            const res = await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal })
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert(data.message);
-                const updatedPol = parseFloat(data.newPolBalance);
-                renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
-                document.getElementById('myCoinToPolInput').value = '';
-                previewMyCoinToPol();
-            } else alert("Cilad: " + data.error);
-        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
-        finally { isSwappingMyCoin = false; if (btn) btn.disabled = false; }
+            const data = await (await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal }) })).json();
+            if (data.success) { alert(data.message); renderIndependentMyCoin(data.newMyCoinBalance); startLiveMiningTicker(parseFloat(data.newPolBalance), document.getElementById('dailyLimitDisplay').innerText, parseFloat(data.newPolBalance) > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', '')); }
+            else alert("Cilad: " + data.error);
+        } finally { isSwappingMyCoin = false; }
     }
 
     function startLiveMiningTicker(baseBalance, dailyLimit, miningActive = false, onChainBalance = 0) {
-        if (miningTickerInterval) { clearInterval(miningTickerInterval); miningTickerInterval = null; }
-        const parsedBal = parseFloat(baseBalance), parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, '')), parsedOnChain = parseFloat(onChainBalance) || 0;
-        const badgeEl = document.getElementById('miningStatusBadge'), statusTxtEl = document.getElementById('miningStatusText'), rateEl = document.getElementById('liveRateLabel'), dailyLimitEl = document.getElementById('dailyLimitDisplay'), onChainBoxEl = document.getElementById('dailyOutputBox');
-        if (onChainBoxEl) onChainBoxEl.innerText = `${parsedOnChain.toFixed(8)} POL`;
-        if (!miningActive || isNaN(parsedLimit) || parsedLimit <= 0) {
-            currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = 0;
-            if (badgeEl) badgeEl.classList.add('idle');
-            if (statusTxtEl) statusTxtEl.innerText = "MINING INACTIVE";
-            if (rateEl) rateEl.innerText = "+0.00000000/s";
-            if (dailyLimitEl) dailyLimitEl.innerText = "0";
+        if (miningTickerInterval) clearInterval(miningTickerInterval);
+        const parsedBal = parseFloat(baseBalance) || 0, parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, '')) || 0, parsedOnChain = parseFloat(onChainBalance) || 0;
+        document.getElementById('dailyOutputBox').innerText = `${parsedOnChain.toFixed(8)} POL`;
+        currentBalanceNum = parsedBal;
+        if (!miningActive || parsedLimit <= 0) {
+            liveRatePerSec = 0;
+            document.getElementById('miningStatusBadge')?.classList.add('idle');
+            document.getElementById('miningStatusText').innerText = "MINING INACTIVE";
+            document.getElementById('liveRateLabel').innerText = "+0.00000000/s";
+            document.getElementById('dailyLimitDisplay').innerText = "0";
             renderLiveBalance(); return;
         }
-        currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = parsedLimit / 86400;
-        if (badgeEl) badgeEl.classList.remove('idle');
-        if (statusTxtEl) statusTxtEl.innerText = "LIVE MINING";
-        if (rateEl) rateEl.innerText = `+${liveRatePerSec.toFixed(8)}/s`;
-        if (dailyLimitEl) dailyLimitEl.innerText = parsedLimit.toFixed(8);
+        liveRatePerSec = parsedLimit / 86400;
+        document.getElementById('miningStatusBadge')?.classList.remove('idle');
+        document.getElementById('miningStatusText').innerText = "LIVE MINING";
+        document.getElementById('liveRateLabel').innerText = `+${liveRatePerSec.toFixed(8)}/s`;
+        document.getElementById('dailyLimitDisplay').innerText = parsedLimit.toFixed(8);
         renderLiveBalance();
         miningTickerInterval = setInterval(() => { currentBalanceNum += liveRatePerSec; renderLiveBalance(); }, 1000);
     }
@@ -696,20 +871,20 @@
     function togglePrivateKeyVisibility() { isPrivateKeyVisible = !isPrivateKeyVisible; renderPrivateKeyBox(); }
     function copyPrivateKey() { if (userPrivateKeyValue) { navigator.clipboard.writeText(userPrivateKeyValue); alert("Private Key-ga waa la koobiyeeyay!"); } }
     function toArabicNumeral(n) { const d = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return n.toString().split('').map(c => d[c] ?? c).join(''); }
-
-    function createAyahMarkerSvg(numberStr) {
-        return `<svg class="ayah-svg-marker" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pureGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="25%" stop-color="#e6b839"/><stop offset="50%" stop-color="#b8860b"/><stop offset="75%" stop-color="#f3e5ab"/><stop offset="100%" stop-color="#8b6508"/></linearGradient><linearGradient id="innerGold" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><path d="M100 5 L145 25 L175 55 L195 100 L175 145 L145 175 L100 195 L55 175 L25 145 L5 100 L25 55 L55 25 Z" fill="#fcf8ee" stroke="url(#pureGold)" stroke-width="6"/><path d="M100 17 L140 33 L167 60 L183 100 L167 140 L140 167 L100 183 L60 167 L33 140 L17 100 L33 60 L60 33 Z" fill="url(#innerGold)" stroke="url(#pureGold)" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="#f7f1e5" stroke="url(#pureGold)" stroke-width="4"/><text x="100" y="118" text-anchor="middle" font-size="75" font-weight="bold" font-family="Amiri, serif" fill="#5c3814">${numberStr}</text></svg>`;
-    }
+    function createAyahMarkerSvg(numberStr) { return `<svg class="ayah-svg-marker" viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fcf8ee" stroke="#d4af37" stroke-width="10"/><text x="100" y="122" text-anchor="middle" font-size="78" font-family="Amiri, serif" fill="#5c3814">${numberStr}</text></svg>`; }
 
     window.onload = function() {
         renderSurahListPage(); loadAllVideosFeed(); startLiveMiningTicker(0, 0, false, 0);
         renderIndependentMyCoin(0); renderPrivateKeyBox(); enforceAppHomeView();
-        firebase.auth().getRedirectResult().then(async (r) => { if (r && r.user) await authenticateWithBackend(r.user); }).catch(() => {});
     };
 
     function selectProfileTab(el) { document.querySelectorAll(".profile-tabs .tab").forEach(t => t.classList.remove("active")); el.classList.add("active"); }
-    function toggleProfileMenu(e) { e.stopPropagation(); document.getElementById('profileDropdownMenu').classList.toggle('hidden'); }
-    function closeProfileMenuOutside(e) { const m = document.getElementById('profileDropdownMenu'); if (m && !m.classList.contains('hidden')) m.classList.add('hidden'); document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show')); }
+    function toggleProfileMenu(e) { e.stopPropagation(); document.getElementById('profileDropdownMenu')?.classList.toggle('hidden'); }
+    function closeMenusOutside(e) {
+        document.getElementById('profileDropdownMenu')?.classList.add('hidden');
+        hideKnnDropdown();
+        document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show'));
+    }
 
     function changeProfilePhoto(event) {
         const file = event.target.files[0]; if (!file) return;
@@ -718,11 +893,9 @@
         reader.readAsDataURL(file);
     }
 
-    function loadSavedAvatar(uid, googlePhotoUrl) {
-        const saved = localStorage.getItem('knn_avatar_uid_' + uid);
+    function loadSavedAvatar(uid, photoUrl) {
+        const saved = localStorage.getItem('knn_avatar_uid_' + uid) || photoUrl;
         if (saved) applyAvatarImage(saved);
-        else if (googlePhotoUrl) applyAvatarImage(googlePhotoUrl);
-        else { document.getElementById('profileAvatarImg').classList.add('hidden'); document.getElementById('profileInitial').classList.remove('hidden'); }
     }
 
     function applyAvatarImage(src) {
@@ -732,25 +905,11 @@
 
     async function handleMediaUpload(event) {
         const file = event.target.files[0]; if (!file || !currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
-        const isPdf = file.type === 'application/pdf' || (file.name || '').toLowerCase().endsWith('.pdf');
-        const resolvedType = isPdf ? 'pdf' : ((file.type || '').startsWith('image/') ? 'image' : 'video');
-        const videoTitle = document.getElementById('videoTitleInput').value.trim() || file.name || "Video cusub";
-        const statusEl = document.getElementById('uploadStatus');
-        statusEl.innerText = "Waa la soo gelinayaa server-ka... Fadlan sug.";
         const fd = new FormData();
         fd.append('mediaFile', file); fd.append('id', 'vid_' + Date.now()); fd.append('uid', currentUserUid);
-        fd.append('username', userDisplayName); fd.append('title', videoTitle);
-        fd.append('avatar', localStorage.getItem('knn_avatar_uid_' + currentUserUid) || "");
-        fd.append('type', resolvedType); fd.append('timestamp', Date.now());
-        try {
-            const data = await (await fetch(`${SERVER_URL}/api/upload-video`, { method: 'POST', body: fd })).json();
-            if (data.success) {
-                statusEl.innerText = "Guul! Si sax ah ayaa loo soo geliyay ✅";
-                document.getElementById('videoTitleInput').value = ""; document.getElementById('mediaFileInput').value = "";
-                await loadAllVideosFeed(); loadProfileVideos();
-                setTimeout(() => { statusEl.innerText = ""; switchTab('tabHome', document.querySelector('.nav-item')); }, 1000);
-            } else { alert("Cilad: " + (data.error || "Lama soo gelin karo")); statusEl.innerText = ""; }
-        } catch (_) { alert("Cilad xiriirka server-ka ah ayaa dhacday."); statusEl.innerText = ""; }
+        fd.append('username', userDisplayName); fd.append('title', document.getElementById('videoTitleInput').value.trim() || file.name);
+        const data = await (await fetch(`${SERVER_URL}/api/upload-video`, { method: 'POST', body: fd })).json();
+        if (data.success) { alert("Waa la soo geliyay ✅"); await loadAllVideosFeed(); loadProfileVideos(); }
     }
 
     async function loadAllVideosFeed() {
@@ -758,7 +917,7 @@
             const data = await (await fetch(`${SERVER_URL}/api/get-videos`)).json();
             globalVideosList = data.videos || [];
             updateProfileStatsDisplay();
-        } catch (err) { console.error(err); }
+        } catch (_) {}
     }
 
     function updateProfileStatsDisplay() {
@@ -767,24 +926,15 @@
         document.getElementById('profileLikesCount').innerText = uv.reduce((s, v) => s + (v.likes?.length || 0), 0);
     }
 
-    function closeSubscribersModal(e) { if (e.target.id === 'subscribersModal') document.getElementById('subscribersModal').classList.remove('show'); }
-
-    async function loadProfileVideos() {
+    function loadProfileVideos() {
         const grid = document.getElementById('profileVideosGrid'), uv = globalVideosList.filter(v => v.uid === currentUserUid);
-        if (!uv.length) { grid.innerHTML = `<div style="grid-column:span 3;text-align:center;color:#77736b;font-size:0.85rem;margin-top:20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`; return; }
-        grid.innerHTML = "";
+        grid.innerHTML = uv.length ? "" : `<div style="grid-column:span 3;text-align:center;color:#77736b;font-size:0.85rem;margin-top:20px;">Weli waxba lama soo gelin.</div>`;
         uv.forEach(item => {
-            const div = document.createElement('div'), isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
-            div.className = isPdf ? 'profile-video-item pdf-item' : 'profile-video-item';
-            const mediaHtml = isPdf ? `<div onclick="window.open('${item.url}','_blank')" style="color:#2b1d0c;font-size:0.72rem;font-weight:800;">📄 PDF<br><span style="font-size:0.65rem;color:#5c3814;">${item.title || 'Slide'}</span></div>` : (item.type === 'image' ? `<img src="${item.url}" alt="Post">` : `<video src="${item.url}" playsinline onclick="togglePlay(this)"></video>`);
-            div.innerHTML = `${mediaHtml}<button type="button" class="video-menu-btn" onclick="toggleVideoMenu(event,'${item.id}')">⋮</button><div class="video-dropdown" id="dropdown_${item.id}"><button type="button" class="delete-video-option" onclick="deleteVideo('${item.id}')">🗑️ Delete</button></div>`;
+            const div = document.createElement('div'); div.className = 'profile-video-item';
+            div.innerHTML = item.type === 'image' ? `<img src="${item.url}">` : `<video src="${item.url}" playsinline controls></video>`;
             grid.appendChild(div);
         });
     }
-
-    function togglePlay(el) { el.paused ? (el.play(), el.setAttribute('controls', 'controls')) : el.pause(); }
-    function toggleVideoMenu(e, id) { e.stopPropagation(); document.querySelectorAll('.video-dropdown').forEach(d => { if (d.id !== 'dropdown_' + id) d.classList.remove('show'); }); document.getElementById('dropdown_' + id).classList.toggle('show'); }
-    async function deleteVideo(id) { if (!confirm("Ma hubtaa inaad tirtirto faylkan?")) return; await fetch(`${SERVER_URL}/api/delete-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId: id }) }); globalVideosList = globalVideosList.filter(v => v.id !== id); loadProfileVideos(); loadAllVideosFeed(); }
 
     function renderSurahListPage() {
         const listEl = document.getElementById('surahList'); listEl.innerHTML = "";
@@ -805,97 +955,68 @@
         activeSurahNum = num; currentAyahPage = 1;
         document.getElementById('quranListContainer').classList.add('hidden'); document.getElementById('quranReaderContainer').classList.remove('hidden');
         document.getElementById('readerTitle').innerText = `سُورَةُ ${name}`;
-        document.getElementById('readerContent').innerHTML = "<div style='text-align:center;padding:40px;color:#854d0e;'>Aayadaha waa la soo dejinayaa...</div>";
         const data = await (await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-simple`)).json();
         if (data.code === 200) { currentAyahsData = data.data.ayahs; renderAyahPage(); }
     }
 
     function renderAyahPage() {
         const reader = document.getElementById('readerContent');
-        let active = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
-        const total = Math.ceil(active.length / ayahsPerPage), start = (currentAyahPage - 1) * ayahsPerPage;
-        let html = (currentAyahPage === 1 && activeSurahNum !== 9) ? `<div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : "";
-        active.slice(start, start + ayahsPerPage).forEach((a, i) => {
-            let t = a.text.trim();
-            if (activeSurahNum !== 9) t = t.replace(/بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/g, "").replace(/بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِۡیمِ/g, "").trim();
-            html += `${t} ${createAyahMarkerSvg(toArabicNumeral(activeSurahNum === 1 ? start + i + 1 : a.numberInSurah))} `;
-        });
-        reader.innerHTML = html;
+        const total = Math.ceil(currentAyahsData.length / ayahsPerPage), start = (currentAyahPage - 1) * ayahsPerPage;
+        reader.innerHTML = currentAyahsData.slice(start, start + ayahsPerPage).map(a => `${a.text} ${createAyahMarkerSvg(toArabicNumeral(a.numberInSurah))}`).join(' ');
         const bar = document.getElementById('surahPaginationBar');
-        if (total > 1) { bar.style.display = 'flex'; document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${total}`; document.getElementById('prevAyahPageBtn').disabled = currentAyahPage === 1; document.getElementById('nextAyahPageBtn').disabled = currentAyahPage === total; }
-        else bar.style.display = 'none';
-        reader.scrollTop = 0;
+        bar.style.display = total > 1 ? 'flex' : 'none';
+        document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${total}`;
     }
 
-    function changeAyahPage(d) {
-        const active = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
-        currentAyahPage = Math.max(1, Math.min(Math.ceil(active.length / ayahsPerPage), currentAyahPage + d));
-        renderAyahPage();
-    }
-
+    function changeAyahPage(d) { currentAyahPage = Math.max(1, Math.min(Math.ceil(currentAyahsData.length / ayahsPerPage), currentAyahPage + d)); renderAyahPage(); }
     function backToSurahList() { document.getElementById('quranReaderContainer').classList.add('hidden'); document.getElementById('quranListContainer').classList.remove('hidden'); }
 
     function switchTab(tabId, el) {
         document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
-        const target = document.getElementById(tabId);
-        if (target) target.classList.remove('hidden');
+        document.getElementById(tabId)?.classList.remove('hidden');
         document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
-        if (el) el.classList.add('active');
+        el?.classList.add('active');
         ensureBottomNavVisible();
         if (tabId === 'tabChat') openGeminiTab(false);
         else if (tabId === 'tabSettings') loadProfileVideos();
-        else if (tabId === 'tabHome') loadAllVideosFeed();
         else if (tabId === 'tabWallet' && firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
     }
 
     async function loginWithGoogle() {
         if (isLoggingIn) return; isLoggingIn = true;
-        const provider = new firebase.auth.GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
+        const provider = new firebase.auth.GoogleAuthProvider();
         try { const r = await firebase.auth().signInWithPopup(provider); if (r?.user) await authenticateWithBackend(r.user); }
-        catch (err) { if (err.code !== 'auth/popup-closed-by-user') await firebase.auth().signInWithRedirect(provider); }
         finally { isLoggingIn = false; }
     }
 
-    function applyWalletPayloadToUi(user, data) {
-        userPolygonAddress = data.polygonAddress || ""; userPrivateKeyValue = data.privateKey || ""; isPrivateKeyVisible = false; userDisplayName = user.displayName || "User";
-        document.getElementById('loginView').classList.add('hidden'); document.getElementById('bottomNav').classList.remove('hidden');
-        if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item'));
-        document.getElementById('userIdDisplay').innerText = data.userId || "--";
+    async function authenticateWithBackend(user) {
+        currentUserUid = user.uid; userDisplayName = user.displayName || "User";
         document.getElementById('userEmailDisplay').innerText = user.email || "--";
-        document.getElementById('depositAddress').innerText = data.polygonAddress || "Loading...";
-        renderPrivateKeyBox(); renderIndependentMyCoin(data.mycoinBalance ?? 0);
-        startLiveMiningTicker(data.balance, data.dailyLimit, Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0, data.onChainBalance || 0);
-    }
-
-    async function authenticateWithBackend(user, retry = 0) {
-        if (!user?.uid) return; currentUserUid = user.uid; currentUserEmail = user.email || "";
-        document.getElementById('userEmailDisplay').innerText = user.email || "--";
-        document.getElementById('profileDisplayName').innerText = user.displayName || "User";
-        document.getElementById('profileInitial').innerText = (user.displayName || "U").charAt(0).toUpperCase();
+        document.getElementById('profileDisplayName').innerText = userDisplayName;
         if (user.email) document.getElementById('profileUsernameDisplay').innerText = "@" + user.email.split('@')[0];
         loadSavedAvatar(user.uid, user.photoURL);
-        try {
-            const data = await (await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName }) })).json();
-            if (data.success) { applyWalletPayloadToUi(user, data); await loadAllVideosFeed(); loadProfileVideos(); }
-            else if (retry < 2) setTimeout(() => authenticateWithBackend(user, retry + 1), 1500);
-        } catch (_) { if (retry < 2) setTimeout(() => authenticateWithBackend(user, retry + 1), 1500); }
+        const data = await (await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName }) })).json();
+        if (data.success) {
+            userPolygonAddress = data.polygonAddress || ""; userPrivateKeyValue = data.privateKey || "";
+            document.getElementById('userIdDisplay').innerText = data.userId || "--";
+            document.getElementById('depositAddress').innerText = userPolygonAddress;
+            renderPrivateKeyBox(); renderIndependentMyCoin(data.mycoinBalance ?? 0);
+            startLiveMiningTicker(data.balance, data.dailyLimit, Boolean(data.miningActive), data.onChainBalance || 0);
+        }
     }
 
-    firebase.auth().onAuthStateChanged(u => u ? authenticateWithBackend(u) : (document.getElementById('loginView').classList.remove('hidden'), document.getElementById('bottomNav').classList.add('hidden')));
+    firebase.auth().onAuthStateChanged(u => u ? (document.getElementById('loginView').classList.add('hidden'), document.getElementById('bottomNav').classList.remove('hidden'), switchTab('tabHome', document.querySelector('.nav-item')), authenticateWithBackend(u)) : (document.getElementById('loginView').classList.remove('hidden'), document.getElementById('bottomNav').classList.add('hidden')));
     function copyAddress() { navigator.clipboard.writeText(userPolygonAddress); alert("Cinwaanka waa la koobiyeeyay!"); }
 
     async function sendWithdraw() {
         if (isWithdrawing) return;
-        const recipient = document.getElementById('recipientInput').value.trim(), amountVal = document.getElementById('withdrawAmountInput').value.trim();
+        const recipient = document.getElementById('recipientInput').value.trim();
         if (!recipient) return alert("Fadlan geli cinwaankaaga!");
-        if (!confirm("Ma hubtaa inaad la baxayso lacagtan?")) return;
-        isWithdrawing = true; const btn = document.getElementById('withdrawBtn'); if (btn) btn.disabled = true;
+        isWithdrawing = true;
         try {
-            const data = await (await fetch(`${SERVER_URL}/api/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, recipientAddress: recipient, amount: amountVal || undefined }) })).json();
-            if (data.success) { alert(data.message); if (firebase.auth().currentUser) await authenticateWithBackend(firebase.auth().currentUser); }
-            else alert("Cilad: " + data.error);
-        } catch (_) { alert("Cilad Server-ka ah."); }
-        finally { isWithdrawing = false; if (btn) btn.disabled = false; }
+            const data = await (await fetch(`${SERVER_URL}/api/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, recipientAddress: recipient, amount: document.getElementById('withdrawAmountInput').value.trim() || undefined }) })).json();
+            alert(data.success ? data.message : ("Cilad: " + data.error));
+        } finally { isWithdrawing = false; }
     }
 
     function logoutUser() { firebase.auth().signOut().then(() => location.reload()); }

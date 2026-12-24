@@ -66,11 +66,14 @@
             backdrop-filter: blur(12px);
             box-shadow: 0 -4px 20px rgba(142, 103, 38, 0.10);
             border-top: 1px solid var(--line);
-            display: flex;
+            display: flex !important;
             justify-content: space-around;
             align-items: center;
-            z-index: 100;
+            z-index: 200;
             padding-bottom: 15px;
+        }
+        .bottom-nav.hidden {
+            display: none !important;
         }
         .nav-item {
             background: none;
@@ -313,7 +316,7 @@
                     ✨ Gemini Chat
                 </div>
                 <p style="font-size:0.88rem; color:#6d6250; margin-bottom:16px; line-height:1.5;">
-                    Markaad gujiso <strong>Chat</strong>, waxaan isku dayeynaa inaan kuu furno <strong>gemini.google.com</strong>[span_1](start_span)[span_1](end_span). Haddii taleefanku xiro <em>popup</em>-ka, guji badhanka hoose.
+                    Markaad gujiso <strong>Chat</strong>, waxaan isku dayeynaa inaan kuu furno <strong>gemini.google.com</strong>. Navigation bar-ka hoose ee app-kaaga wuu sii muuqanayaa marka aad ku soo noqoto.
                 </p>
                 <a
                     id="geminiDirectLink"
@@ -574,17 +577,25 @@
     ];
     let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
 
+    function ensureBottomNavVisible() {
+        const bottomNav = document.getElementById('bottomNav');
+        if (bottomNav && firebase.auth().currentUser) {
+            bottomNav.classList.remove('hidden');
+        }
+    }
+
     function openGeminiTab(forceOpen = false) {
         const url = 'https://gemini.google.com/';
         const statusEl = document.getElementById('geminiLaunchStatus');
         const now = Date.now();
+        ensureBottomNavVisible();
         if (!forceOpen && now - lastGeminiAutoOpenAt < 2500) return;
         lastGeminiAutoOpenAt = now;
         const win = window.open(url, '_blank', 'noopener,noreferrer');
         if (statusEl) {
             statusEl.innerText = win
-                ? 'Gemini waxaa laga furay tab cusub ✅'
-                : 'Popup-ka waa la xiray — guji badhanka sare si aad u furto.';
+                ? 'Gemini waxaa laga furay tab cusub — ku soo noqo halkan si aad u isticmaasho bar-ka hoose.'
+                : 'Popup-ka waa la xiray — guji badhanka sare si aad u furto Gemini.';
         }
     }
 
@@ -926,6 +937,7 @@
         if (target) target.classList.remove('hidden');
         document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
         if (el) el.classList.add('active');
+        ensureBottomNavVisible();
         if (tabId === 'tabChat') openGeminiTab(false);
         else if (tabId === 'tabSettings') loadProfileVideos();
         else if (tabId === 'tabHome') loadAllVideosFeed();

@@ -64,6 +64,18 @@
             display: none !important;
         }
 
+        /* Marka Chat Room furan yahay, bottom nav-ka guud ha muuqdo */
+        .app-frame.chatsapp-mode.room-open .content-body {
+            margin-bottom: 85px;
+            overflow: hidden;
+        }
+        .app-frame.chatsapp-mode.room-open .bottom-nav {
+            display: flex !important;
+        }
+        .app-frame.chatsapp-mode.room-open .chatsapp-room {
+            bottom: 85px;
+        }
+
         /* Bottom Nav — Cream & Gold */
         .bottom-nav,
         .app-frame.ai-composing .bottom-nav {
@@ -160,8 +172,9 @@
         .chatsapp-skeleton-row:hover { background: #f2e8d2; }
         .chatsapp-skel-avatar {
             width: 50px; height: 50px; border-radius: 50%; background: #ece0c7;
-            flex-shrink: 0; display: grid; place-items: center; color: #6e572b; font-weight: 900;
+            flex-shrink: 0; display: grid; place-items: center; color: #6e572b; font-weight: 900; overflow: hidden;
         }
+        .chatsapp-skel-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .chatsapp-skel-lines { flex: 1; min-width: 0; }
         .chatsapp-row-title { font-size: 0.98rem; font-weight: 800; color: #261e12; }
         .chatsapp-row-sub { font-size: 0.8rem; color: #7d6d52; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -193,26 +206,227 @@
         }
         .chatsapp-tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
 
+        /* Chat Room — Sawirka 1000101191.png + Profile dhexda qolka */
         .chatsapp-room {
-            position: absolute; inset: 0; background: #f7f0df; z-index: 30;
-            display: flex; flex-direction: column;
+            position: absolute;
+            inset: 0;
+            background: #f6eed9;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
         }
         .chatsapp-room-head {
-            padding: 14px 16px; background: #fffdf9; border-bottom: 1px solid #e7dcc6;
-            display: flex; align-items: center; gap: 10px;
+            height: 62px;
+            padding: 8px 14px;
+            background: #f7f0df;
+            border-bottom: 1px solid #eadec6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .chatsapp-room-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .chatsapp-room-back {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            color: #7c5c1f;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .chatsapp-room-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .chatsapp-room-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #e3c77e;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: #6f4b12;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .chatsapp-room-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chatsapp-room-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            line-height: 1.15;
+        }
+        .chatsapp-room-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #3d2d12;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chatsapp-room-handle {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #7d6d52;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chatsapp-room-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chatsapp-room-icon-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: #7c5c1f;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .chatsapp-room-icon-btn svg,
+        .chatsapp-room-back svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
         .chatsapp-room-messages {
-            flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
+        .chatsapp-peer-card {
+            margin: 6px auto 8px;
+            width: 100%;
+            max-width: 340px;
+            background: #fffdf9;
+            border: 1.5px solid #e3c77e;
+            border-radius: 18px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(142, 103, 38, 0.08);
+        }
+        .chatsapp-peer-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            background: linear-gradient(145deg, #fff0bd, #c18a2c);
+            color: #33250c;
+            font-size: 1.6rem;
+            font-weight: 900;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 2px solid #e3c77e;
+        }
+        .chatsapp-peer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .chatsapp-peer-name { font-size: 1.05rem; font-weight: 900; color: #171717; }
+        .chatsapp-peer-username { font-size: 0.8rem; font-weight: 800; color: #8e6726; margin-top: 2px; }
+        .chatsapp-peer-bio { font-size: 0.78rem; font-weight: 600; color: #6d6250; margin-top: 8px; line-height: 1.35; }
+
         .chatsapp-msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; }
         .chatsapp-msg.me { align-self: flex-end; background: #dfb867; color: #2b1d0c; }
         .chatsapp-msg.them { align-self: flex-start; background: #fffdf9; border: 1px solid #e7dcc6; color: #171717; }
-        .chatsapp-room-input {
-            padding: 10px 12px; background: #fffdf9; border-top: 1px solid #e7dcc6; display: flex; gap: 8px;
-        }
-        .chatsapp-room-input input { margin-top: 0; flex: 1; }
 
-        /* KNN AI Home — Mar walba Cream & Gold */
+        .chatsapp-room-bar {
+            padding: 8px 12px 10px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chatsapp-room-pill {
+            flex: 1;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(142, 103, 38, 0.08);
+        }
+        .chatsapp-pill-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: #6f6a60;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .chatsapp-pill-btn svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .chatsapp-room-pill input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-top: 0;
+            padding: 0;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #2b2214;
+        }
+        .chatsapp-room-pill input::placeholder { color: #7c766b; }
+        .chatsapp-mic-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #e5c685;
+            color: #4f3812;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(142, 103, 38, 0.22);
+        }
+        .chatsapp-mic-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* KNN AI Home — Cream & Gold */
         .ai-home,
         .ai-home.composing {
             min-height: calc(100dvh - 85px);
@@ -580,7 +794,7 @@
             </div>
         </div>
 
-        <!-- ChatsApp View + Feed Drawer -->
+        <!-- ChatsApp View -->
         <div id="tabChat" class="tab-content hidden" style="padding: 0;">
             <div class="chatsapp-shell">
                 <div class="chatsapp-top">
@@ -624,15 +838,57 @@
                     </button>
                 </div>
 
+                <!-- Chat Room -->
                 <div class="chatsapp-room hidden" id="chatsAppRoom">
                     <div class="chatsapp-room-head">
-                        <button type="button" class="chatsapp-back-app" onclick="closeChatRoom()">← Back</button>
-                        <div id="roomContactName" style="font-weight:900; color:#261e12;">Chat</div>
+                        <div class="chatsapp-room-left">
+                            <button type="button" class="chatsapp-room-back" onclick="closeChatRoom()" title="Back">
+                                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            </button>
+                            <div class="chatsapp-room-identity">
+                                <div class="chatsapp-room-avatar" id="roomAvatar">A</div>
+                                <div class="chatsapp-room-meta">
+                                    <div id="roomContactName" class="chatsapp-room-title">Axmed</div>
+                                    <div id="roomContactUsername" class="chatsapp-room-handle">@axmed</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chatsapp-room-actions">
+                            <button type="button" class="chatsapp-room-icon-btn" onclick="alert('Wicitaanka codka waa diyaar!')" title="Call">
+                                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </button>
+                            <button type="button" class="chatsapp-room-icon-btn" onclick="createNewChatPrompt()" title="Options">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+                            </button>
+                        </div>
                     </div>
-                    <div class="chatsapp-room-messages" id="roomMessages"></div>
-                    <div class="chatsapp-room-input">
-                        <input type="text" id="roomInput" placeholder="Qor fariin..." onkeydown="if(event.key==='Enter')sendRoomMessage()">
-                        <button type="button" class="btn" style="width:auto; margin-top:0; padding:0 16px;" onclick="sendRoomMessage()">Dir</button>
+
+                    <div class="chatsapp-room-messages" id="roomMessages">
+                        <div class="chatsapp-peer-card" id="roomPeerCard">
+                            <div class="chatsapp-peer-avatar" id="roomPeerAvatar">A</div>
+                            <div class="chatsapp-peer-name" id="roomPeerName">Axmed</div>
+                            <div class="chatsapp-peer-username" id="roomPeerUsername">@axmed</div>
+                            <div class="chatsapp-peer-bio" id="roomPeerBio">Wadasheekaysi cusub ayaa la bilaabay.</div>
+                        </div>
+                        <div id="roomMessagesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                    </div>
+
+                    <div class="chatsapp-room-bar">
+                        <div class="chatsapp-room-pill">
+                            <button type="button" class="chatsapp-pill-btn" onclick="insertRoomEmoji()" title="Emoji">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>
+                            </button>
+                            <input type="text" id="roomInput" placeholder="Message" oninput="syncRoomMicButton()" onkeydown="if(event.key==='Enter')sendRoomMessage()">
+                            <button type="button" class="chatsapp-pill-btn" onclick="document.getElementById('mediaFileInput').click()" title="Attach">
+                                <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                            </button>
+                            <button type="button" class="chatsapp-pill-btn" onclick="document.getElementById('mediaFileInput').click()" title="Camera">
+                                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            </button>
+                        </div>
+                        <button type="button" class="chatsapp-mic-btn" id="roomMicBtn" onclick="handleRoomAction()" title="Voice / Send">
+                            <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -897,13 +1153,13 @@
     let activeChatsAppTab = 'chats';
     let activeChatId = null;
     let chatsAppData = [
-        { id: 'c1', name: 'KNN Support', lastMsg: 'Ku soo dhawoow ChatsApp!', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Ku soo dhawoow KNN ChatsApp!' }] },
-        { id: 'c2', name: 'Axmed', lastMsg: 'Maxaa cusub?', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Maxaa cusub?' }] },
-        { id: 'c3', name: 'Polygon Group', lastMsg: 'Swap-ku waa diyaar.', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Swap-ku waa diyaar.' }] },
-        { id: 'c4', name: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c5', name: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c6', name: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c7', name: '', lastMsg: '', unread: 0, skeleton: true, messages: [] }
+        { id: 'c1', name: 'KNN Support', username: '@knnsupport', avatar: '', bio: 'Taageerada rasmiga ah ee KNN.', lastMsg: 'Ku soo dhawoow ChatsApp!', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Ku soo dhawoow KNN ChatsApp!' }] },
+        { id: 'c2', name: 'Axmed', username: '@axmed', avatar: '', bio: 'Xubin ka tirsan bulshada KNN.', lastMsg: 'Maxaa cusub?', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Maxaa cusub?' }] },
+        { id: 'c3', name: 'Polygon Group', username: '@polygongroup', avatar: '', bio: 'Kooxda swap-ka iyo wallet-ka.', lastMsg: 'Swap-ku waa diyaar.', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Swap-ku waa diyaar.' }] },
+        { id: 'c4', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
+        { id: 'c5', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
+        { id: 'c6', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
+        { id: 'c7', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] }
     ];
 
     const quranSurahs = [
@@ -938,6 +1194,19 @@
     const ayahsPerPage = 8;
     let activeSurahNum = 1;
 
+    function formatHandle(name, username) {
+        const clean = (username || name || 'user')
+            .toString().trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9._]+/g, '');
+        return '@' + (clean || 'user');
+    }
+
+    function setAvatarContent(el, name, avatarUrl) {
+        if (!el) return;
+        const initial = (name || 'U').trim().charAt(0).toUpperCase();
+        if (avatarUrl) el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}">`;
+        else el.textContent = initial;
+    }
+
     function setChatsAppTab(tab) {
         activeChatsAppTab = tab;
         document.getElementById('caTabChats')?.classList.toggle('active', tab === 'chats');
@@ -962,13 +1231,13 @@
             return;
         }
 
-        const filtered = chatsAppData.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
+        const filtered = chatsAppData.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.username || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
         list.innerHTML = filtered.map(c => {
             if (!c.name && c.skeleton) {
                 return `<div class="chatsapp-skeleton-row" onclick="createNewChatPrompt()"><div class="chatsapp-skel-avatar"></div><div class="chatsapp-skel-lines"><div class="chatsapp-skel-bar"></div></div></div>`;
             }
-            const initial = (c.name || 'C').charAt(0).toUpperCase();
-            return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${initial}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${c.lastMsg || 'No messages yet'}</div></div></div>`;
+            const avatarHtml = c.avatar ? `<img src="${c.avatar}" alt="${c.name}">` : (c.name || 'C').charAt(0).toUpperCase();
+            return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${avatarHtml}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${formatHandle(c.name, c.username)} • ${c.lastMsg || 'No messages yet'}</div></div></div>`;
         }).join('');
 
         const totalUnread = chatsAppData.reduce((sum, c) => sum + (c.unread || 0), 0);
@@ -982,8 +1251,19 @@
     function createNewChatPrompt() {
         const name = prompt('Geli magaca qofka ama group-ka:');
         if (!name || !name.trim()) return;
+        const rawUser = prompt('Geli @username-ka (ikhtiyaari):', formatHandle(name, ''));
         const id = 'c_' + Date.now();
-        chatsAppData.unshift({ id, name: name.trim(), lastMsg: '', unread: 0, skeleton: false, messages: [] });
+        chatsAppData.unshift({
+            id,
+            name: name.trim(),
+            username: formatHandle(name, rawUser),
+            avatar: '',
+            bio: 'Wadasheekaysi cusub ayaa la bilaabay.',
+            lastMsg: '',
+            unread: 0,
+            skeleton: false,
+            messages: []
+        });
         renderChatsAppList();
         openChatRoom(id);
     }
@@ -993,23 +1273,41 @@
         const chat = chatsAppData.find(c => c.id === id);
         if (!chat) return;
         chat.unread = 0;
-        document.getElementById('roomContactName').textContent = chat.name || 'Chat';
+
+        const displayName = chat.name || 'User';
+        const handle = formatHandle(displayName, chat.username);
+        const bio = chat.bio || 'Wadasheekaysi cusub ayaa la bilaabay.';
+
+        document.getElementById('roomContactName').textContent = displayName;
+        document.getElementById('roomContactUsername').textContent = handle;
+        setAvatarContent(document.getElementById('roomAvatar'), displayName, chat.avatar);
+
+        document.getElementById('roomPeerName').textContent = displayName;
+        document.getElementById('roomPeerUsername').textContent = handle;
+        document.getElementById('roomPeerBio').textContent = bio;
+        setAvatarContent(document.getElementById('roomPeerAvatar'), displayName, chat.avatar);
+
         document.getElementById('chatsAppRoom').classList.remove('hidden');
+        document.getElementById('appFrame')?.classList.add('room-open');
+
         renderRoomMessages();
         renderChatsAppList();
+        syncRoomMicButton();
     }
 
     function closeChatRoom() {
         activeChatId = null;
         document.getElementById('chatsAppRoom').classList.add('hidden');
+        document.getElementById('appFrame')?.classList.remove('room-open');
     }
 
     function renderRoomMessages() {
-        const box = document.getElementById('roomMessages');
+        const box = document.getElementById('roomMessagesList');
+        const scrollBox = document.getElementById('roomMessages');
         const chat = chatsAppData.find(c => c.id === activeChatId);
         if (!box || !chat) return;
         box.innerHTML = chat.messages.map(m => `<div class="chatsapp-msg ${m.from}">${m.text}</div>`).join('');
-        box.scrollTop = box.scrollHeight;
+        if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
     }
 
     function sendRoomMessage() {
@@ -1022,8 +1320,33 @@
         chat.lastMsg = txt;
         chat.skeleton = false;
         input.value = '';
+        syncRoomMicButton();
         renderRoomMessages();
         renderChatsAppList();
+    }
+
+    function syncRoomMicButton() {
+        const inp = document.getElementById('roomInput');
+        const btn = document.getElementById('roomMicBtn');
+        if (!inp || !btn) return;
+        const hasText = inp.value.trim().length > 0;
+        btn.innerHTML = hasText
+            ? `<svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`
+            : `<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
+    }
+
+    function handleRoomAction() {
+        const txt = (document.getElementById('roomInput')?.value || '').trim();
+        if (txt) sendRoomMessage();
+        else startVoiceInput();
+    }
+
+    function insertRoomEmoji() {
+        const inp = document.getElementById('roomInput');
+        if (!inp) return;
+        inp.value += ' 😊';
+        syncRoomMicButton();
+        inp.focus();
     }
 
     function toggleAiMoreMenu(event) {
@@ -1157,9 +1480,14 @@
         rec.lang = 'en-US';
         rec.onresult = (e) => {
             const transcript = e.results[0][0].transcript;
-            const input = document.getElementById('aiPromptInput');
-            if (input) { input.value = transcript; handleAiComposerInput(); }
-            sendAiPrompt();
+            if (activeChatId) {
+                const inp = document.getElementById('roomInput');
+                if (inp) { inp.value = transcript; syncRoomMicButton(); sendRoomMessage(); }
+            } else {
+                const input = document.getElementById('aiPromptInput');
+                if (input) { input.value = transcript; handleAiComposerInput(); }
+                sendAiPrompt();
+            }
         };
         rec.start();
     }
@@ -1600,7 +1928,10 @@
         if (element) element.classList.add('active');
 
         const frame = document.getElementById('appFrame');
-        if (frame) frame.classList.toggle('chatsapp-mode', tabId === 'tabChat');
+        if (frame) {
+            frame.classList.toggle('chatsapp-mode', tabId === 'tabChat');
+            if (tabId !== 'tabChat') frame.classList.remove('room-open');
+        }
 
         if (tabId === 'tabChat') { closeChatRoom(); renderChatsAppList(); }
         else if (tabId === 'tabSettings') loadProfileVideos();

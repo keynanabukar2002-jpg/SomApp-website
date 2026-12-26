@@ -64,7 +64,7 @@
             display: none !important;
         }
 
-        /* Marka Chat Room furan yahay, bottom nav-ka guud ha muuqdo */
+        /* Marka Chat Room furan yahay: bottom-nav-ka app-ka ayaa muuqanaya sida 1000101191_2.png */
         .app-frame.chatsapp-mode.room-open .content-body {
             margin-bottom: 85px;
             overflow: hidden;
@@ -130,37 +130,56 @@
             overflow: hidden;
         }
         .chatsapp-top {
-            padding: 16px 18px 10px;
+            padding: 18px 18px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             background: #f7f0df;
         }
-        .chatsapp-title-wrap { display: flex; align-items: center; gap: 10px; }
-        .chatsapp-back-app {
-            border: 1px solid #e3c77e;
-            background: #fffdf9;
-            color: #4a3717;
-            border-radius: 10px;
-            padding: 5px 10px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .chatsapp-title { font-size: 1.75rem; font-weight: 900; color: #47371b; letter-spacing: -0.4px; }
+        .chatsapp-title { font-size: 1.75rem; font-weight: 900; color: #5c4212; letter-spacing: -0.4px; }
+        .chatsapp-menu-wrap, .chatsapp-room-menu-wrap { position: relative; }
         .chatsapp-menu-btn {
             width: 34px; height: 34px; border: none; background: transparent;
-            color: #47371b; font-size: 1.35rem; font-weight: 900; cursor: pointer; border-radius: 50%;
+            color: #5c4212; font-size: 1.35rem; font-weight: 900; cursor: pointer; border-radius: 50%;
         }
+        .chatsapp-menu-dropdown, .chatsapp-room-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 170px;
+            background: #fffdf9;
+            border: 1.5px solid #e3c77e;
+            border-radius: 14px;
+            box-shadow: 0 12px 26px rgba(23, 23, 23, 0.16);
+            padding: 6px;
+            z-index: 130;
+        }
+        .chatsapp-menu-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #261e12;
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 10px 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .chatsapp-menu-item:hover { background: #f6efdf; }
+
         .chatsapp-search-wrap { padding: 4px 18px 12px; }
         .chatsapp-search-box {
-            height: 46px; border-radius: 999px; background: #efe5cf;
+            height: 48px; border-radius: 999px; background: #efe5cf;
             display: flex; align-items: center; gap: 10px; padding: 0 16px;
         }
         .chatsapp-search-box svg { width: 18px; height: 18px; stroke: #7d6d52; fill: none; stroke-width: 2.2; flex-shrink: 0; }
         .chatsapp-search-box input {
             flex: 1; border: none; background: transparent; outline: none;
-            color: #2b2214; font-size: 0.95rem; font-weight: 600; margin-top: 0; padding: 0;
+            color: #2b2214; font-size: 0.96rem; font-weight: 600; margin-top: 0; padding: 0;
         }
         .chatsapp-search-box input::placeholder { color: #7d6d52; }
 
@@ -178,35 +197,34 @@
         .chatsapp-skel-lines { flex: 1; min-width: 0; }
         .chatsapp-row-title { font-size: 0.98rem; font-weight: 800; color: #261e12; }
         .chatsapp-row-sub { font-size: 0.8rem; color: #7d6d52; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .chatsapp-skel-bar { height: 10px; border-radius: 999px; background: #ece0c7; width: 65%; }
 
         .chatsapp-fab {
-            position: absolute; right: 20px; bottom: 84px; width: 58px; height: 58px;
-            border-radius: 18px; border: none; background: #dfb867; color: #2b1d0c;
-            font-size: 1.8rem; font-weight: 700; box-shadow: 0 10px 24px rgba(142, 103, 38, 0.25);
+            position: absolute; right: 20px; bottom: 86px; width: 58px; height: 58px;
+            border-radius: 18px; border: none; background: #e8c46a; color: #47320d;
+            font-size: 1.8rem; font-weight: 700; box-shadow: 0 10px 24px rgba(142, 103, 38, 0.22);
             cursor: pointer; display: grid; place-items: center; z-index: 20;
         }
 
         .chatsapp-bottom {
-            height: 70px; background: #f7f0df; border-top: 1px solid #e9dec7;
+            height: 76px; background: #f7f0df; border-top: 1px solid #e9dec7;
             display: flex; align-items: center; justify-content: space-around; padding: 6px 10px 10px;
         }
         .chatsapp-tab {
             border: none; background: transparent; display: flex; flex-direction: column;
-            align-items: center; gap: 3px; color: #5b4d37; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+            align-items: center; gap: 3px; color: #5c4212; font-size: 0.78rem; font-weight: 800; cursor: pointer;
         }
         .chatsapp-tab-pill {
-            padding: 4px 18px; border-radius: 999px; display: flex;
+            padding: 5px 22px; border-radius: 999px; display: flex;
             align-items: center; justify-content: center; position: relative;
         }
-        .chatsapp-tab.active .chatsapp-tab-pill { background: #e8cfa0; color: #36250c; }
+        .chatsapp-tab.active .chatsapp-tab-pill { background: #ebd29b; color: #5c4212; }
         .chatsapp-badge {
-            position: absolute; top: -2px; right: 6px; background: #6c4d1a; color: #fff8e8;
-            font-size: 0.62rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+            position: absolute; top: -2px; right: 10px; background: #7a5617; color: #fff8e8;
+            font-size: 0.65rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
         }
-        .chatsapp-tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .chatsapp-tab svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-        /* Chat Room — Sawirka 1000101191.png + Profile dhexda qolka */
+        /* Chat Room — Sawirka 1000101191_2.png */
         .chatsapp-room {
             position: absolute;
             inset: 0;
@@ -216,327 +234,91 @@
             flex-direction: column;
         }
         .chatsapp-room-head {
-            height: 62px;
-            padding: 8px 14px;
-            background: #f7f0df;
-            border-bottom: 1px solid #eadec6;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            height: 62px; padding: 8px 14px; background: #f7f0df;
+            border-bottom: 1px solid #eadec6; display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
-        .chatsapp-room-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
+        .chatsapp-room-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .chatsapp-room-back {
-            width: 34px;
-            height: 34px;
-            border: none;
-            background: transparent;
-            color: #7c5c1f;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            border-radius: 50%;
-            flex-shrink: 0;
+            width: 34px; height: 34px; border: none; background: transparent;
+            color: #7c5c1f; display: grid; place-items: center; cursor: pointer; border-radius: 50%; flex-shrink: 0;
         }
-        .chatsapp-room-identity {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
+        .chatsapp-room-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .chatsapp-room-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid #e3c77e;
-            display: grid;
-            place-items: center;
-            font-weight: 900;
-            color: #6f4b12;
-            overflow: hidden;
-            flex-shrink: 0;
+            width: 38px; height: 38px; border-radius: 50%; background: #ffffff;
+            border: 1px solid #e3c77e; display: grid; place-items: center; font-weight: 900; color: #6f4b12; overflow: hidden; flex-shrink: 0;
         }
         .chatsapp-room-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .chatsapp-room-meta {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            line-height: 1.15;
-        }
-        .chatsapp-room-title {
-            font-size: 1.02rem;
-            font-weight: 800;
-            color: #3d2d12;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .chatsapp-room-handle {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #7d6d52;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .chatsapp-room-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .chatsapp-room-title { font-size: 1.05rem; font-weight: 800; color: #5c4212; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chatsapp-room-actions { display: flex; align-items: center; gap: 6px; }
         .chatsapp-room-icon-btn {
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: transparent;
-            color: #7c5c1f;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            border-radius: 50%;
+            width: 36px; height: 36px; border: none; background: transparent;
+            color: #7c5c1f; display: grid; place-items: center; cursor: pointer; border-radius: 50%;
         }
-        .chatsapp-room-icon-btn svg,
-        .chatsapp-room-back svg {
-            width: 21px;
-            height: 21px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.1;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+        .chatsapp-room-icon-btn svg, .chatsapp-room-back svg {
+            width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
         }
-        .chatsapp-room-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .chatsapp-peer-card {
-            margin: 6px auto 8px;
-            width: 100%;
-            max-width: 340px;
-            background: #fffdf9;
-            border: 1.5px solid #e3c77e;
-            border-radius: 18px;
-            padding: 16px 14px;
-            text-align: center;
-            box-shadow: 0 6px 18px rgba(142, 103, 38, 0.08);
-        }
-        .chatsapp-peer-avatar {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            margin: 0 auto 8px;
-            background: linear-gradient(145deg, #fff0bd, #c18a2c);
-            color: #33250c;
-            font-size: 1.6rem;
-            font-weight: 900;
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-            border: 2px solid #e3c77e;
-        }
-        .chatsapp-peer-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .chatsapp-peer-name { font-size: 1.05rem; font-weight: 900; color: #171717; }
-        .chatsapp-peer-username { font-size: 0.8rem; font-weight: 800; color: #8e6726; margin-top: 2px; }
-        .chatsapp-peer-bio { font-size: 0.78rem; font-weight: 600; color: #6d6250; margin-top: 8px; line-height: 1.35; }
-
+        .chatsapp-room-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
         .chatsapp-msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.4; }
         .chatsapp-msg.me { align-self: flex-end; background: #dfb867; color: #2b1d0c; }
         .chatsapp-msg.them { align-self: flex-start; background: #fffdf9; border: 1px solid #e7dcc6; color: #171717; }
-
-        .chatsapp-room-bar {
-            padding: 8px 12px 10px;
-            background: transparent;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .chatsapp-room-bar { padding: 8px 12px 10px; background: transparent; display: flex; align-items: center; gap: 8px; }
         .chatsapp-room-pill {
-            flex: 1;
-            height: 48px;
-            background: #ffffff;
-            border-radius: 999px;
-            padding: 0 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 8px rgba(142, 103, 38, 0.08);
+            flex: 1; height: 48px; background: #ffffff; border-radius: 999px; padding: 0 12px;
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(142, 103, 38, 0.08);
         }
-        .chatsapp-pill-btn {
-            width: 30px;
-            height: 30px;
-            border: none;
-            background: transparent;
-            color: #6f6a60;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .chatsapp-pill-btn svg {
-            width: 21px;
-            height: 21px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.9;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .chatsapp-room-pill input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            outline: none;
-            margin-top: 0;
-            padding: 0;
-            font-size: 0.96rem;
-            font-weight: 500;
-            color: #2b2214;
-        }
+        .chatsapp-pill-btn { width: 30px; height: 30px; border: none; background: transparent; color: #6f6a60; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+        .chatsapp-pill-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .chatsapp-room-pill input { flex: 1; border: none; background: transparent; outline: none; margin-top: 0; padding: 0; font-size: 0.96rem; font-weight: 500; color: #2b2214; }
         .chatsapp-room-pill input::placeholder { color: #7c766b; }
         .chatsapp-mic-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            background: #e5c685;
-            color: #4f3812;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(142, 103, 38, 0.22);
+            width: 50px; height: 50px; border-radius: 50%; border: none; background: #e5c685;
+            color: #4f3812; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.22);
         }
-        .chatsapp-mic-btn svg {
-            width: 22px;
-            height: 22px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.1;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+        .chatsapp-mic-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* KNN AI Home — Cream & Gold */
-        .ai-home,
-        .ai-home.composing {
+        /* KNN AI Home */
+        .ai-home, .ai-home.composing {
             min-height: calc(100dvh - 85px);
             background: linear-gradient(180deg, #fbf7ee 0%, #f5ebd6 100%) !important;
-            color: #171717 !important;
-            padding: 14px 16px 22px;
-            display: flex; flex-direction: column; justify-content: space-between;
+            color: #171717 !important; padding: 14px 16px 22px; display: flex; flex-direction: column; justify-content: space-between;
         }
         .ai-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .ai-top-left { display: flex; align-items: center; gap: 14px; }
-        .ai-icon-btn {
-            width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent;
-            color: #2b2620 !important; font-size: 1.15rem; font-weight: 900;
-            display: grid; place-items: center; cursor: pointer;
-        }
+        .ai-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: #2b2620 !important; font-size: 1.15rem; font-weight: 900; display: grid; place-items: center; cursor: pointer; }
         .ai-brand-title { font-size: 1.08rem; font-weight: 900; color: #171717; line-height: 1.1; }
         .ai-brand-sub { font-size: 0.62rem; letter-spacing: 1.2px; color: #8e6726 !important; font-weight: 800; }
         .ai-top-right { display: flex; align-items: center; gap: 10px; }
-        .ai-new-dashed {
-            width: 34px; height: 34px; border-radius: 50%; border: 1.6px dashed #c8a252;
-            background: transparent; color: #8e6726; font-size: 0.95rem; font-weight: 800;
-            display: grid; place-items: center; cursor: pointer;
-        }
+        .ai-new-dashed { width: 34px; height: 34px; border-radius: 50%; border: 1.6px dashed #c8a252; background: transparent; color: #8e6726; font-size: 0.95rem; font-weight: 800; display: grid; place-items: center; cursor: pointer; }
         .ai-more-wrap { position: relative; }
-        .ai-more-menu {
-            position: absolute; top: 44px; right: 0; width: 228px; background: #fffdf9;
-            border: 1.5px solid #e3c77e; border-radius: 16px;
-            box-shadow: 0 14px 32px rgba(23, 23, 23, 0.18); padding: 6px; z-index: 250;
-        }
-        .ai-more-item {
-            width: 100%; border: none; background: transparent; color: #171717;
-            font-size: 0.9rem; font-weight: 800; padding: 11px 12px; border-radius: 11px;
-            display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer;
-        }
+        .ai-more-menu { position: absolute; top: 44px; right: 0; width: 228px; background: #fffdf9; border: 1.5px solid #e3c77e; border-radius: 16px; box-shadow: 0 14px 32px rgba(23, 23, 23, 0.18); padding: 6px; z-index: 250; }
+        .ai-more-item { width: 100%; border: none; background: transparent; color: #171717; font-size: 0.9rem; font-weight: 800; padding: 11px 12px; border-radius: 11px; display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer; }
         .ai-more-item:hover { background: #f6efdf; }
         .ai-more-item.danger { color: #dc2626; }
-        .ai-more-ico {
-            width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor;
-            fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
-        }
+        .ai-more-ico { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
         .ai-more-item.danger .ai-more-ico { stroke: #dc2626; }
-
         .ai-hero-center { text-align: center; margin: 44px auto 26px; max-width: 340px; }
-        .ai-sparkle {
-            font-size: 2.3rem; background: linear-gradient(135deg, #f3d58d, #c6922c);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
-        }
+        .ai-sparkle { font-size: 2.3rem; background: linear-gradient(135deg, #f3d58d, #c6922c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
         .ai-greeting { font-size: 1.75rem; font-weight: 900; color: #171717; line-height: 1.18; letter-spacing: -0.4px; }
         .ai-subtitle { font-size: 0.88rem; color: #5c554a !important; margin-top: 8px; font-weight: 600; }
         .ai-prompts { display: flex; flex-direction: column; gap: 18px; margin: 14px 4px 24px; }
-        .ai-prompt-row {
-            display: flex; align-items: center; gap: 16px; text-align: left;
-            background: transparent; border: none; color: #171717 !important;
-            font-size: 1.02rem; font-weight: 600; line-height: 1.25; padding: 4px; cursor: pointer;
-        }
+        .ai-prompt-row { display: flex; align-items: center; gap: 16px; text-align: left; background: transparent; border: none; color: #171717 !important; font-size: 1.02rem; font-weight: 600; line-height: 1.25; padding: 4px; cursor: pointer; }
         .ai-prompt-ico { width: 26px; text-align: center; color: #6d6250 !important; font-size: 1.15rem; flex-shrink: 0; }
         .ai-mode-switch { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
-        .ai-mode-btn {
-            border: none; background: transparent; color: #2b2620 !important;
-            font-weight: 800; font-size: 0.96rem; padding: 9px 22px; border-radius: 999px; cursor: pointer;
-        }
-        .ai-mode-btn.active {
-            background: linear-gradient(100deg, #f6e7be, #dfb868) !important;
-            color: #2b1d0c !important; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.22);
-        }
-        .ai-thread {
-            max-height: 260px; overflow-y: auto; display: flex;
-            flex-direction: column; gap: 8px; margin-bottom: 12px; padding: 4px 2px;
-        }
+        .ai-mode-btn { border: none; background: transparent; color: #2b2620 !important; font-weight: 800; font-size: 0.96rem; padding: 9px 22px; border-radius: 999px; cursor: pointer; }
+        .ai-mode-btn.active { background: linear-gradient(100deg, #f6e7be, #dfb868) !important; color: #2b1d0c !important; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.22); }
+        .ai-thread { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding: 4px 2px; }
         .ai-msg { padding: 10px 13px; border-radius: 16px; font-size: 0.88rem; line-height: 1.45; max-width: 88%; word-wrap: break-word; }
         .ai-msg.user { background: #171717 !important; color: #fffdf8 !important; align-self: flex-end; }
         .ai-msg.bot { background: #fffdf9 !important; color: #171717 !important; border: 1.5px solid #171717 !important; align-self: flex-start; }
-        .ai-composer,
-        .ai-home.composing .ai-composer {
-            background: #fffdf9 !important; border: 1.5px solid #efe5d2 !important;
-            border-radius: 34px; padding: 8px 10px 8px 14px;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 10px 24px rgba(142, 103, 38, 0.14) !important;
-        }
-        .ai-composer textarea {
-            flex: 1; min-width: 120px; max-height: 110px; resize: none;
-            border: none; background: transparent; outline: none;
-            color: #171717 !important; font-size: 1rem; font-weight: 600;
-            padding: 8px 4px; line-height: 1.3;
-        }
+        .ai-composer, .ai-home.composing .ai-composer { background: #fffdf9 !important; border: 1.5px solid #efe5d2 !important; border-radius: 34px; padding: 8px 10px 8px 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px rgba(142, 103, 38, 0.14) !important; }
+        .ai-composer textarea { flex: 1; min-width: 120px; max-height: 110px; resize: none; border: none; background: transparent; outline: none; color: #171717 !important; font-size: 1rem; font-weight: 600; padding: 8px 4px; line-height: 1.3; }
         .ai-composer textarea::placeholder { color: #5c554a !important; }
-        .ai-send-btn,
-        .ai-home.composing .ai-send-btn {
-            width: 44px; height: 44px; border-radius: 50%; border: none;
-            background: radial-gradient(circle at 35% 30%, #f6e7be, #c89639) !important;
-            color: #33250c !important; font-weight: 900; font-size: 1.05rem;
-            cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
-            box-shadow: 0 4px 12px rgba(142, 103, 38, 0.25);
-        }
+        .ai-send-btn, .ai-home.composing .ai-send-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: radial-gradient(circle at 35% 30%, #f6e7be, #c89639) !important; color: #33250c !important; font-weight: 900; font-size: 1.05rem; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.25); }
 
-        /* Cards — Cream & Gold */
-        .card {
-            background: #fffdf9; border-radius: 18px; padding: 16px; margin-bottom: 14px;
-            border: 1px solid #fff; box-shadow: 0 5px 20px #9c7c3414;
-        }
-        .card-title {
-            color: #6d6250; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
-            margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-        }
-
-        /* Wallet Cards */
-        #tabWallet .card {
-            background: #fffdf9; border-radius: 18px; padding: 18px; margin-bottom: 16px;
-            border: 1.5px solid #e7dcc6; box-shadow: 0 6px 22px rgba(142, 103, 38, 0.10);
-        }
+        /* Cards, Wallet, Feed, Quran, Profile */
+        .card { background: #fffdf9; border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 1px solid #fff; box-shadow: 0 5px 20px #9c7c3414; }
+        .card-title { color: #6d6250; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        #tabWallet .card { background: #fffdf9; border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1.5px solid #e7dcc6; box-shadow: 0 6px 22px rgba(142, 103, 38, 0.10); }
         #tabWallet .card-title { color: #33250c; font-size: 0.86rem; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 10px; }
         #tabWallet #userEmailDisplay { font-size: 1rem; font-weight: 900; color: var(--ink); }
         #tabWallet .address-box { font-size: 0.86rem; font-weight: 900; border-width: 1.5px; padding: 13px; border-radius: 12px; }
@@ -544,24 +326,11 @@
         #tabWallet #userPrivateKeyDisplay { background: #fef2f2; color: #991b1b; border-color: #ef4444; font-size: 0.9rem; font-weight: 900; }
         #tabWallet label { font-size: 0.84rem !important; font-weight: 800 !important; color: #6d6250 !important; }
         #tabWallet input[type="text"] { font-weight: 900; font-size: 0.95rem; border-width: 1.5px; border-color: #e7dcc8; background: #fffaf1; color: var(--ink); }
-        #tabWallet input[type="text"]:focus { border-color: #c99e43; }
-        #tabWallet .btn { font-weight: 900; font-size: 0.92rem; letter-spacing: 0.2px; }
-
         .swap-box-pol { background: #fffaf0; border: 1.5px solid #e3c77e; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
         .swap-box-mycoin { background: #faf6ed; border: 1.5px solid #d9c396; border-radius: 14px; padding: 12px; }
-
-        /* Miner Hero */
-        .miner-hero {
-            background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%);
-            color: var(--ink); border: 1.5px solid #e3c77e; border-radius: 20px;
-            padding: 18px; margin-bottom: 14px; box-shadow: 0 7px 22px rgba(139, 106, 43, 0.14);
-        }
+        .miner-hero { background: linear-gradient(125deg, #fffdf8 0%, #f4ead6 60%, #eed9a8 100%); color: var(--ink); border: 1.5px solid #e3c77e; border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: 0 7px 22px rgba(139, 106, 43, 0.14); }
         .miner-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .miner-badge {
-            display: inline-flex; align-items: center; gap: 6px; background: #e9f8ee;
-            color: #166534; border: 1px solid #86efac; padding: 4px 10px;
-            border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-        }
+        .miner-badge { display: inline-flex; align-items: center; gap: 6px; background: #e9f8ee; color: #166534; border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
         .miner-badge.idle { background: #f4e5bd; color: var(--gold-dark); border-color: #e3c77e; }
         .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulseDot 1.4s infinite; }
         .miner-badge.idle .live-dot { background: var(--gold-dark); animation: none; }
@@ -573,35 +342,15 @@
         .hash-box { background: #fffaf0; border: 1px solid #eee4d2; border-radius: 12px; padding: 9px 10px; }
         .hash-label { font-size: 0.68rem; color: var(--gold-dark); text-transform: uppercase; font-weight: 800; }
         .hash-val { font-size: 0.92rem; color: var(--ink); font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-        .address-box {
-            word-break: break-all; background: #fffaf0; padding: 12px; border-radius: 10px;
-            font-family: monospace; color: #6f4b12; font-weight: 800; font-size: 0.78rem;
-            margin: 8px 0; border: 1.5px solid #e3c77e;
-        }
-
-        /* Buttons */
-        .btn {
-            background: linear-gradient(100deg, #fff4d4, #dfbd70); color: #33250c;
-            border: 1px solid #e3c77e; padding: 13px 16px; border-radius: 14px; width: 100%;
-            font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex;
-            justify-content: center; align-items: center; gap: 8px; margin-top: 8px;
-            box-shadow: 0 3px 9px #a17c3224;
-        }
+        .address-box { word-break: break-all; background: #fffaf0; padding: 12px; border-radius: 10px; font-family: monospace; color: #6f4b12; font-weight: 800; font-size: 0.78rem; margin: 8px 0; border: 1.5px solid #e3c77e; }
+        .btn { background: linear-gradient(100deg, #fff4d4, #dfbd70); color: #33250c; border: 1px solid #e3c77e; padding: 13px 16px; border-radius: 14px; width: 100%; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; box-shadow: 0 3px 9px #a17c3224; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-google { background: #fffdf9; color: var(--ink); border: 1.5px solid #e7dcc6; box-shadow: 0 4px 12px rgba(142, 103, 38, 0.08); }
         .btn-withdraw { background: linear-gradient(100deg, #dfbd70, #c99e43); color: #2b1d0c; border-color: #b88a2e; }
         .btn-upload { background: linear-gradient(100deg, #f7e9c3, #d7ad55); color: #33250c; }
-
-        input[type="text"] {
-            width: 100%; padding: 13px; border-radius: 11px; border: 1.5px solid #e7dcc8;
-            background: #fffaf1; color: var(--ink); font-weight: 800; font-size: 0.92rem;
-            margin-top: 6px; outline: none;
-        }
+        input[type="text"] { width: 100%; padding: 13px; border-radius: 11px; border: 1.5px solid #e7dcc8; background: #fffaf1; color: var(--ink); font-weight: 800; font-size: 0.92rem; margin-top: 6px; outline: none; }
         .input-group { margin-bottom: 10px; }
         .hidden { display: none !important; }
-
-        /* Feed */
         .feed-container { display: flex; flex-direction: column; gap: 16px; padding: 10px 0; }
         .yt-card { background: #fffdf9; width: 100%; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(139, 106, 43, 0.08); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
         .yt-media-container { width: 100%; background: #171717; position: relative; max-height: 440px; }
@@ -633,14 +382,12 @@
         .comment-input-box button { padding: 8px 12px; width: auto; font-size: 0.8rem; margin-top: 0; }
         .comment-list { max-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
         .comment-bubble { background: #fffdf9; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; border: 1px solid var(--line); color: var(--ink); }
-
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: center; z-index: 1000; display: none; }
         .modal-overlay.show { display: flex; }
         .modal-content { background: #fffdf9; border: 1.5px solid #e7dcc6; width: 85%; max-width: 320px; border-radius: 18px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); text-align: center; }
         .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--ink); }
         .subscribers-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; text-align: left; }
         .subscriber-row { padding: 8px 12px; background: #fffaf0; border-radius: 8px; font-size: 0.85rem; font-weight: 800; color: #33250c; border: 1px solid #eee4d2; }
-
         .profile-videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; width: 100%; }
         .profile-video-item { aspect-ratio: 9/16; background: #171717; overflow: hidden; border-radius: 6px; position: relative; }
         .profile-video-item.pdf-item { background-color: #f6efdf; border: 1px solid #dccbb1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 6px; text-align: center; cursor: pointer; }
@@ -649,8 +396,6 @@
         .video-dropdown { position: absolute; top: 30px; right: 4px; background: #fffdf9; border: 1px solid #e7dcc6; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; z-index: 20; min-width: 90px; }
         .video-dropdown.show { display: block; }
         .delete-video-option { background: none; border: none; color: #dc2626; font-size: 0.75rem; font-weight: 800; width: 100%; padding: 8px; text-align: left; cursor: pointer; }
-
-        /* Quran */
         .surah-list { display: flex; flex-direction: column; width: 100%; background: var(--cream); }
         .surah-row { background: #efe5d4; padding: 14px 18px; border-bottom: 1px solid #dccbb1; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .surah-row:hover { background: #e6d7be; }
@@ -668,8 +413,6 @@
         .bismillah-header { text-align: center; font-size: 1.4rem; color: #8c2e0b; margin-bottom: 12px; font-family: 'Amiri', serif; font-weight: bold; direction: rtl; }
         .ayah-svg-marker { display: inline-block; width: 38px; height: 38px; vertical-align: middle; margin: 0 4px; filter: drop-shadow(0px 2px 3px rgba(139, 101, 8, 0.4)); }
         .surah-pagination { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 2px solid #d4af37; background: var(--cream); flex-shrink: 0; }
-
-        /* Profile */
         .tiktok-profile { display: flex; flex-direction: column; align-items: center; padding: 20px 15px; color: var(--ink); position: relative; background: var(--cream); min-height: 100dvh; }
         .profile-back-btn { position: absolute; left: 15px; top: 20px; background: #fffdf9; color: var(--gold-dark); border: 1px solid #e3c77e; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 800; box-shadow: 0 2px 6px rgba(142, 103, 38, 0.08); }
         .profile-menu-wrapper { position: absolute; right: 15px; top: 20px; z-index: 50; }
@@ -798,11 +541,18 @@
         <div id="tabChat" class="tab-content hidden" style="padding: 0;">
             <div class="chatsapp-shell">
                 <div class="chatsapp-top">
-                    <div class="chatsapp-title-wrap">
-                        <button type="button" class="chatsapp-back-app" onclick="switchTab('tabHome', document.querySelectorAll('.nav-item')[0])">← App</button>
-                        <div class="chatsapp-title" id="chatsAppTitle">ChatsApp</div>
+                    <div class="chatsapp-title" id="chatsAppTitle">ChatsApp</div>
+                    <div class="chatsapp-menu-wrap" onclick="event.stopPropagation()">
+                        <button type="button" class="chatsapp-menu-btn" onclick="toggleChatsAppMenu(event)" title="Options">⋮</button>
+                        <div class="chatsapp-menu-dropdown hidden" id="chatsAppMenu">
+                            <button type="button" class="chatsapp-menu-item" onclick="closeChatsAppMenu(); switchTab('tabHome', document.querySelectorAll('.nav-item')[0]);">
+                                <span>← Back</span>
+                            </button>
+                            <button type="button" class="chatsapp-menu-item" onclick="closeChatsAppMenu(); createNewChatPrompt();">
+                                <span>+ New Chat</span>
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" class="chatsapp-menu-btn" onclick="createNewChatPrompt()" title="New Chat">⋮</button>
                 </div>
 
                 <div class="chatsapp-search-wrap">
@@ -838,7 +588,7 @@
                     </button>
                 </div>
 
-                <!-- Chat Room -->
+                <!-- Chat Room — Sawirka 1000101191_2.png -->
                 <div class="chatsapp-room hidden" id="chatsAppRoom">
                     <div class="chatsapp-room-head">
                         <div class="chatsapp-room-left">
@@ -846,30 +596,31 @@
                                 <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                             </button>
                             <div class="chatsapp-room-identity">
-                                <div class="chatsapp-room-avatar" id="roomAvatar">A</div>
-                                <div class="chatsapp-room-meta">
-                                    <div id="roomContactName" class="chatsapp-room-title">Axmed</div>
-                                    <div id="roomContactUsername" class="chatsapp-room-handle">@axmed</div>
-                                </div>
+                                <div class="chatsapp-room-avatar" id="roomAvatar">+</div>
+                                <div id="roomContactName" class="chatsapp-room-title">+252 61 6336134</div>
                             </div>
                         </div>
                         <div class="chatsapp-room-actions">
                             <button type="button" class="chatsapp-room-icon-btn" onclick="alert('Wicitaanka codka waa diyaar!')" title="Call">
                                 <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                             </button>
-                            <button type="button" class="chatsapp-room-icon-btn" onclick="createNewChatPrompt()" title="Options">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
-                            </button>
+                            <div class="chatsapp-room-menu-wrap" onclick="event.stopPropagation()">
+                                <button type="button" class="chatsapp-room-icon-btn" onclick="toggleRoomMenu(event)" title="Options">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+                                </button>
+                                <div class="chatsapp-room-dropdown hidden" id="chatsAppRoomMenu">
+                                    <button type="button" class="chatsapp-menu-item" onclick="closeRoomMenu(); switchTab('tabHome', document.querySelectorAll('.nav-item')[0]);">
+                                        <span>← Back</span>
+                                    </button>
+                                    <button type="button" class="chatsapp-menu-item" onclick="closeRoomMenu(); closeChatRoom();">
+                                        <span>Chats List</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="chatsapp-room-messages" id="roomMessages">
-                        <div class="chatsapp-peer-card" id="roomPeerCard">
-                            <div class="chatsapp-peer-avatar" id="roomPeerAvatar">A</div>
-                            <div class="chatsapp-peer-name" id="roomPeerName">Axmed</div>
-                            <div class="chatsapp-peer-username" id="roomPeerUsername">@axmed</div>
-                            <div class="chatsapp-peer-bio" id="roomPeerBio">Wadasheekaysi cusub ayaa la bilaabay.</div>
-                        </div>
                         <div id="roomMessagesList" style="display:flex; flex-direction:column; gap:8px;"></div>
                     </div>
 
@@ -937,176 +688,60 @@
         <div id="tabWallet" class="tab-content hidden" style="padding: 15px 15px 0 15px;">
             <div class="miner-hero">
                 <div class="miner-top-row">
-                    <div class="miner-badge idle" id="miningStatusBadge">
-                        <span class="live-dot"></span>
-                        <span id="miningStatusText">MINING INACTIVE</span>
-                    </div>
+                    <div class="miner-badge idle" id="miningStatusBadge"><span class="live-dot"></span><span id="miningStatusText">MINING INACTIVE</span></div>
                     <div class="miner-plan-tag">Min Dep: 0.00001 POL</div>
                 </div>
                 <div class="balance" id="balanceDisplay">0.00000000 POL</div>
-                <div class="balance-sub">
-                    <span>Saamiga maalinlaha ah: <strong id="dailyLimitDisplay" style="color:#8e6726;">0</strong> POL</span>
-                    <span style="color:#166534; font-size:0.74rem;" id="liveRateLabel">+0.00000000/s</span>
-                </div>
+                <div class="balance-sub"><span>Saamiga maalinlaha ah: <strong id="dailyLimitDisplay" style="color:#8e6726;">0</strong> POL</span><span style="color:#166534; font-size:0.74rem;" id="liveRateLabel">+0.00000000/s</span></div>
                 <div class="hashrate-strip">
-                    <div class="hash-box">
-                        <div class="hash-label">MYCOIN Balance</div>
-                        <div class="hash-val" id="mycoinBalanceDisplay">0.000000 MYCOIN</div>
-                    </div>
-                    <div class="hash-box">
-                        <div class="hash-label">Account ID</div>
-                        <div class="hash-val" id="userIdDisplay">--</div>
-                    </div>
+                    <div class="hash-box"><div class="hash-label">MYCOIN Balance</div><div class="hash-val" id="mycoinBalanceDisplay">0.000000 MYCOIN</div></div>
+                    <div class="hash-box"><div class="hash-label">Account ID</div><div class="hash-val" id="userIdDisplay">--</div></div>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-title" style="color:#8e6726;">🔄 Swap Kala-Madaxbannaan (0.1 POL = 1 MYCOIN)</div>
                 <div class="swap-box-pol">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">1. Beddel POL → MYCOIN</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">0.1 POL = 1 MYCOIN</span>
-                    </div>
-                    <div class="input-group" style="margin-bottom:6px;">
-                        <input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()">
-                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span style="font-size:0.8rem; font-weight:900; color:#33250c;">1. Beddel POL → MYCOIN</span><span style="font-size:0.74rem; font-weight:900; color:#8e6726;">0.1 POL = 1 MYCOIN</span></div>
+                    <div class="input-group" style="margin-bottom:6px;"><input type="text" id="polToMyCoinInput" placeholder="Geli POL (tusaale: 0.1)" oninput="previewPolToMyCoin()"></div>
                     <div id="polToMyCoinPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 MYCOIN</div>
                     <button type="button" class="btn" id="swapPolToMyCoinBtn" onclick="executeSwapPolToMyCoin()" style="margin-top:0;">Swap POL → MYCOIN</button>
                 </div>
-
                 <div class="swap-box-mycoin">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:0.8rem; font-weight:900; color:#33250c;">2. Beddel MYCOIN → POL</span>
-                        <span style="font-size:0.74rem; font-weight:900; color:#8e6726;">1 MYCOIN = 0.1 POL</span>
-                    </div>
-                    <div class="input-group" style="margin-bottom:6px;">
-                        <input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()">
-                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span style="font-size:0.8rem; font-weight:900; color:#33250c;">2. Beddel MYCOIN → POL</span><span style="font-size:0.74rem; font-weight:900; color:#8e6726;">1 MYCOIN = 0.1 POL</span></div>
+                    <div class="input-group" style="margin-bottom:6px;"><input type="text" id="myCoinToPolInput" placeholder="Geli MYCOIN (tusaale: 1)" oninput="previewMyCoinToPol()"></div>
                     <div id="myCoinToPolPreview" style="font-size:0.78rem; font-weight:900; color:#33250c; margin-bottom:6px;">Waxaad helaysaa: 0 POL</div>
                     <button type="button" class="btn btn-withdraw" id="swapMyCoinToPolBtn" onclick="executeSwapMyCoinToPol()" style="margin-top:0;">Swap MYCOIN → POL</button>
                 </div>
             </div>
-
-            <div class="card">
-                <div class="card-title">Macluumaadka Xisaabta</div>
-                <div style="font-size: 0.85rem; color: #171717;" id="userEmailDisplay">--</div>
-                <div style="font-size: 0.78rem; color: #77736b; margin-top: 6px; font-weight: 800;">
-                    On-Chain POL: <span id="dailyOutputBox" style="color:#8e6726; font-weight:900;">0.00000000 POL</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">Cinwaankaaga Deposit-ka (Polygon)</div>
-                <div class="address-box" id="depositAddress">Loading...</div>
-                <button type="button" class="btn" style="background: #fffaf0; color: #33250c; box-shadow:none; border: 1.5px solid #e7dcc6;" onclick="copyAddress()">Copy Deposit Address</button>
-            </div>
-
-            <div class="card">
-                <div class="card-title" style="color:#991b1b;">Private Key-gaaga (Polygon)</div>
-                <div class="address-box" id="userPrivateKeyDisplay" style="color:#991b1b; border-color:#ef4444;">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</div>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn" style="background:#fffaf0; color:#33250c; box-shadow:none; border:1.5px solid #e7dcc6; margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button>
-                    <button type="button" class="btn" style="background:#f4e5bd; color:#33250c; box-shadow:none; border:1.5px solid #e3c77e; margin-top:0;" onclick="copyPrivateKey()">Copy Key</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title" style="color:#8e6726;">Withdraw</div>
-                <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #6d6250;">Cinwaankaaga Polygon (MetaMask / Binance / Wallet):</label>
-                    <input type="text" id="recipientInput" placeholder="0x...">
-                </div>
-                <div class="input-group">
-                    <label style="font-size: 0.8rem; color: #6d6250;">Qaddarka POL (optional - min 0.00000001):</label>
-                    <input type="text" id="withdrawAmountInput" placeholder="Tusaale: 0.00000001 (madhan = hadhaaga)">
-                </div>
-                <button type="button" class="btn btn-withdraw" id="withdrawBtn" onclick="sendWithdraw()">Withdraw Hadda</button>
-            </div>
+            <div class="card"><div class="card-title">Macluumaadka Xisaabta</div><div style="font-size: 0.85rem; color: #171717;" id="userEmailDisplay">--</div><div style="font-size: 0.78rem; color: #77736b; margin-top: 6px; font-weight: 800;">On-Chain POL: <span id="dailyOutputBox" style="color:#8e6726; font-weight:900;">0.00000000 POL</span></div></div>
+            <div class="card"><div class="card-title">Cinwaankaaga Deposit-ka (Polygon)</div><div class="address-box" id="depositAddress">Loading...</div><button type="button" class="btn" style="background: #fffaf0; color: #33250c; box-shadow:none; border: 1.5px solid #e7dcc6;" onclick="copyAddress()">Copy Deposit Address</button></div>
+            <div class="card"><div class="card-title" style="color:#991b1b;">Private Key-gaaga (Polygon)</div><div class="address-box" id="userPrivateKeyDisplay" style="color:#991b1b; border-color:#ef4444;">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</div><div style="display:flex; gap:8px;"><button type="button" class="btn" style="background:#fffaf0; color:#33250c; box-shadow:none; border:1.5px solid #e7dcc6; margin-top:0;" onclick="togglePrivateKeyVisibility()">Show / Hide</button><button type="button" class="btn" style="background:#f4e5bd; color:#33250c; box-shadow:none; border:1.5px solid #e3c77e; margin-top:0;" onclick="copyPrivateKey()">Copy Key</button></div></div>
+            <div class="card"><div class="card-title" style="color:#8e6726;">Withdraw</div><div class="input-group"><label style="font-size: 0.8rem; color: #6d6250;">Cinwaankaaga Polygon (MetaMask / Binance / Wallet):</label><input type="text" id="recipientInput" placeholder="0x..."></div><div class="input-group"><label style="font-size: 0.8rem; color: #6d6250;">Qaddarka POL (optional - min 0.00000001):</label><input type="text" id="withdrawAmountInput" placeholder="Tusaale: 0.00000001 (madhan = hadhaaga)"></div><button type="button" class="btn btn-withdraw" id="withdrawBtn" onclick="sendWithdraw()">Withdraw Hadda</button></div>
         </div>
 
         <div id="tabSettings" class="tab-content hidden">
             <div class="tiktok-profile" style="padding-top: 20px;">
                 <button type="button" class="profile-back-btn" onclick="switchTab('tabHome', document.querySelector('.nav-item'))">← Dib u laabo</button>
-                <div class="profile-menu-wrapper">
-                    <button type="button" class="three-dots-btn" onclick="toggleProfileMenu(event)">⋮</button>
-                    <div id="profileDropdownMenu" class="three-dots-dropdown hidden">
-                        <button type="button" class="dropdown-logout-item" onclick="logoutUser()"><span>Logout</span></button>
-                    </div>
-                </div>
-                <div class="profile-avatar-wrapper" onclick="document.getElementById('avatarFileInput').click()" title="Guji si aad sawirka u beddesho">
-                    <div class="profile-avatar" id="profileAvatarBox">
-                        <span id="profileInitial">K</span>
-                        <img id="profileAvatarImg" class="hidden" src="" alt="Profile">
-                    </div>
-                    <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="changeProfilePhoto(event)">
-                </div>
+                <div class="profile-menu-wrapper"><button type="button" class="three-dots-btn" onclick="toggleProfileMenu(event)">⋮</button><div id="profileDropdownMenu" class="three-dots-dropdown hidden"><button type="button" class="dropdown-logout-item" onclick="logoutUser()"><span>Logout</span></button></div></div>
+                <div class="profile-avatar-wrapper" onclick="document.getElementById('avatarFileInput').click()"><div class="profile-avatar" id="profileAvatarBox"><span id="profileInitial">K</span><img id="profileAvatarImg" class="hidden" src="" alt="Profile"></div><input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="changeProfilePhoto(event)"></div>
                 <div class="profile-name" id="profileDisplayName">Keynan abukar</div>
                 <div class="profile-username" id="profileUsernameDisplay">@keynanabukar2002</div>
-                <div class="profile-stats">
-                    <div><div class="stat-num">14</div><div class="stat-label">Following</div></div>
-                    <div><div class="stat-num" id="profileSubscribersCount">0</div><div class="stat-label">Subscribers</div></div>
-                    <div><div class="stat-num" id="profileLikesCount">0</div><div class="stat-label">Likes</div></div>
-                </div>
-                <div class="profile-tabs">
-                  <div class="tab active" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M4 4h5v5H4z"/><path d="M14 4h5v5h-5z"/><path d="M4 14h5v5H4z"/><path d="M14 14h5v5h-5z"/></svg></div>
-                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
-                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg></div>
-                  <div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></div>
-                </div>
-                <div id="profileVideosGrid" class="profile-videos-grid" style="width: 100%; margin-top: 5px;">
-                    <div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>
-                </div>
+                <div class="profile-stats"><div><div class="stat-num">14</div><div class="stat-label">Following</div></div><div><div class="stat-num" id="profileSubscribersCount">0</div><div class="stat-label">Subscribers</div></div><div><div class="stat-num" id="profileLikesCount">0</div><div class="stat-label">Likes</div></div></div>
+                <div class="profile-tabs"><div class="tab active" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M4 4h5v5H4z"/><path d="M14 4h5v5h-5z"/><path d="M4 14h5v5H4z"/><path d="M14 14h5v5h-5z"/></svg></div><div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg></div><div class="tab" onclick="selectProfileTab(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></div></div>
+                <div id="profileVideosGrid" class="profile-videos-grid" style="width: 100%; margin-top: 5px;"><div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div></div>
             </div>
         </div>
     </div>
 
-    <div class="modal-overlay" id="subscribersModal" onclick="closeSubscribersModal(event)">
-        <div class="modal-content">
-            <div class="modal-title">Dadka Subscribe-gareeyay</div>
-            <div class="subscribers-list" id="modalSubscribersList">
-                <div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div>
-            </div>
-            <button type="button" class="btn" style="padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('subscribersModal').classList.remove('show')">Xidh</button>
-        </div>
-    </div>
+    <div class="modal-overlay" id="subscribersModal" onclick="closeSubscribersModal(event)"><div class="modal-content"><div class="modal-title">Dadka Subscribe-gareeyay</div><div class="subscribers-list" id="modalSubscribersList"><div style="text-align: center; color: #77736b; font-size: 0.8rem;">Weli qof ma jiro.</div></div><button type="button" class="btn" style="padding: 10px; font-size: 0.85rem;" onclick="document.getElementById('subscribersModal').classList.remove('show')">Xidh</button></div></div>
 
     <div id="bottomNav" class="bottom-nav hidden">
-        <button type="button" class="nav-item active" onclick="switchTab('tabHome', this)">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>Home</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabChat', this)">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
-            <span>Chat</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabUpload', this)">
-            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-            <span>Upload</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabQuran', this)">
-            <svg class="nav-quran-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fff6cc"/>
-                  <stop offset="30%" stop-color="#d4af37"/>
-                  <stop offset="70%" stop-color="#b8860b"/>
-                  <stop offset="100%" stop-color="#8b6508"/>
-                </linearGradient>
-              </defs>
-              <path d="M100 35 C100 35 70 25 35 35 C20 40 10 50 10 65 L10 155 C10 165 20 170 35 165 C70 155 100 165 100 165 C100 165 130 155 165 165 C180 170 190 165 190 155 L190 65 C190 50 180 40 165 35 C130 25 100 35 100 35 Z" fill="#fcf8ee" stroke="url(#navGold)" stroke-width="8"/>
-              <path d="M93 37 L93 163 C97 165 103 165 107 163 L107 37 Z" fill="url(#navGold)"/>
-            </svg>
-            <span>Qur'aan</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabWallet', this)">
-            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-            <span>Wallet</span>
-        </button>
-        <button type="button" class="nav-item" onclick="switchTab('tabSettings', this)">
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            <span>Profile</span>
-        </button>
+        <button type="button" class="nav-item active" onclick="switchTab('tabHome', this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabChat', this)"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span>Chat</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabUpload', this)"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>Upload</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabQuran', this)"><svg class="nav-quran-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="30%" stop-color="#d4af37"/><stop offset="70%" stop-color="#b8860b"/><stop offset="100%" stop-color="#8b6508"/></linearGradient></defs><path d="M100 35 C100 35 70 25 35 35 C20 40 10 50 10 65 L10 155 C10 165 20 170 35 165 C70 155 100 165 100 165 C100 165 130 155 165 165 C180 170 190 165 190 155 L190 65 C190 50 180 40 165 35 C130 25 100 35 100 35 Z" fill="#fcf8ee" stroke="url(#navGold)" stroke-width="8"/><path d="M93 37 L93 163 C97 165 103 165 107 163 L107 37 Z" fill="url(#navGold)"/></svg><span>Qur'aan</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabWallet', this)"><svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span>Wallet</span></button>
+        <button type="button" class="nav-item" onclick="switchTab('tabSettings', this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></button>
     </div>
 </div>
 
@@ -1127,39 +762,17 @@
     }
 
     const SERVER_URL = 'https://somapp-website-production.up.railway.app';
-    let currentUserUid = null;
-    let currentUserEmail = "";
-    let userPolygonAddress = "";
-    let userPrivateKeyValue = "";
-    let isPrivateKeyVisible = false;
-    let userDisplayName = "User";
-    let globalVideosList = [];
-    let isLoggingIn = false;
-    let isWithdrawing = false;
-    let isSwappingPol = false;
-    let isSwappingMyCoin = false;
-
+    let currentUserUid = null, currentUserEmail = "", userPolygonAddress = "", userPrivateKeyValue = "", isPrivateKeyVisible = false, userDisplayName = "User";
+    let globalVideosList = [], isLoggingIn = false, isWithdrawing = false, isSwappingPol = false, isSwappingMyCoin = false;
     const pdfSlideState = {};
-    let currentBalanceNum = 0;
-    let currentMyCoinNum = 0;
-    let liveRatePerSec = 0;
-    let miningTickerInterval = null;
+    let currentBalanceNum = 0, currentMyCoinNum = 0, liveRatePerSec = 0, miningTickerInterval = null;
+    let aiMode = 'Chat', hasAiMessages = false, isAiPinned = false, aiChatTitle = 'KNN';
+    let activeChatsAppTab = 'chats', activeChatId = null;
 
-    let aiMode = 'Chat';
-    let hasAiMessages = false;
-    let isAiPinned = false;
-    let aiChatTitle = 'KNN';
-
-    let activeChatsAppTab = 'chats';
-    let activeChatId = null;
     let chatsAppData = [
-        { id: 'c1', name: 'KNN Support', username: '@knnsupport', avatar: '', bio: 'Taageerada rasmiga ah ee KNN.', lastMsg: 'Ku soo dhawoow ChatsApp!', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Ku soo dhawoow KNN ChatsApp!' }] },
-        { id: 'c2', name: 'Axmed', username: '@axmed', avatar: '', bio: 'Xubin ka tirsan bulshada KNN.', lastMsg: 'Maxaa cusub?', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Maxaa cusub?' }] },
-        { id: 'c3', name: 'Polygon Group', username: '@polygongroup', avatar: '', bio: 'Kooxda swap-ka iyo wallet-ka.', lastMsg: 'Swap-ku waa diyaar.', unread: 1, skeleton: true, messages: [{ from: 'them', text: 'Swap-ku waa diyaar.' }] },
-        { id: 'c4', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c5', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c6', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] },
-        { id: 'c7', name: '', username: '', avatar: '', bio: '', lastMsg: '', unread: 0, skeleton: true, messages: [] }
+        { id: 'c1', name: '+252 61 6336134', username: '@somalia', avatar: '', lastMsg: '', unread: 1, messages: [] },
+        { id: 'c2', name: 'KNN Support', username: '@knnsupport', avatar: '', lastMsg: '', unread: 1, messages: [] },
+        { id: 'c3', name: 'Polygon Group', username: '@polygongroup', avatar: '', lastMsg: '', unread: 1, messages: [] }
     ];
 
     const quranSurahs = [
@@ -1187,22 +800,16 @@
         {name: "قريش", ayahs: 4}, {name: "الماعون", ayahs: 7}, {name: "الكوثر", ayahs: 3}, {name: "الكافرون", ayahs: 6}, {name: "النصر", ayahs: 3}, {name: "المسد", ayahs: 5}, {name: "الإخلاص", ayahs: 4}, {name: "الفلق", ayahs: 5}, {name: "الناس", ayahs: 6}
     ];
 
-    let currentSurahPage = 1;
-    const surahsPerPage = 20;
-    let currentAyahsData = [];
-    let currentAyahPage = 1;
-    const ayahsPerPage = 8;
-    let activeSurahNum = 1;
+    let currentSurahPage = 1, surahsPerPage = 20, currentAyahsData = [], currentAyahPage = 1, ayahsPerPage = 8, activeSurahNum = 1;
 
-    function formatHandle(name, username) {
-        const clean = (username || name || 'user')
-            .toString().trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9._]+/g, '');
-        return '@' + (clean || 'user');
-    }
+    function toggleChatsAppMenu(event) { event.stopPropagation(); document.getElementById('chatsAppMenu')?.classList.toggle('hidden'); }
+    function closeChatsAppMenu() { document.getElementById('chatsAppMenu')?.classList.add('hidden'); }
+    function toggleRoomMenu(event) { event.stopPropagation(); document.getElementById('chatsAppRoomMenu')?.classList.toggle('hidden'); }
+    function closeRoomMenu() { document.getElementById('chatsAppRoomMenu')?.classList.add('hidden'); }
 
     function setAvatarContent(el, name, avatarUrl) {
         if (!el) return;
-        const initial = (name || 'U').trim().charAt(0).toUpperCase();
+        const initial = (name || '+').trim().charAt(0).toUpperCase();
         if (avatarUrl) el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}">`;
         else el.textContent = initial;
     }
@@ -1212,8 +819,7 @@
         document.getElementById('caTabChats')?.classList.toggle('active', tab === 'chats');
         document.getElementById('caTabStatus')?.classList.toggle('active', tab === 'status');
         document.getElementById('caTabCalls')?.classList.toggle('active', tab === 'calls');
-        document.getElementById('chatsAppTitle').textContent =
-            tab === 'chats' ? 'ChatsApp' : (tab === 'status' ? 'Status' : 'Calls');
+        document.getElementById('chatsAppTitle').textContent = tab === 'chats' ? 'ChatsApp' : (tab === 'status' ? 'Status' : 'Calls');
         renderChatsAppList();
     }
 
@@ -1222,48 +828,31 @@
         if (!list) return;
         const q = (document.getElementById('chatsAppSearch')?.value || '').trim().toLowerCase();
 
-        if (activeChatsAppTab === 'status') {
+        if (!q && activeChatsAppTab === 'chats') {
+            list.innerHTML = '';
+        } else if (activeChatsAppTab === 'status') {
             list.innerHTML = `<div class="chatsapp-skeleton-row"><div class="chatsapp-skel-avatar">+</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">My status</div><div class="chatsapp-row-sub">Tap to add status update</div></div></div>`;
-            return;
-        }
-        if (activeChatsAppTab === 'calls') {
+        } else if (activeChatsAppTab === 'calls') {
             list.innerHTML = `<div class="chatsapp-skeleton-row"><div class="chatsapp-skel-avatar">📞</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">No recent calls</div><div class="chatsapp-row-sub">Tap + to start a call</div></div></div>`;
-            return;
+        } else {
+            const filtered = chatsAppData.filter(c => (c.name || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
+            list.innerHTML = filtered.map(c => {
+                const avatarHtml = c.avatar ? `<img src="${c.avatar}" alt="${c.name}">` : (c.name || '+').charAt(0).toUpperCase();
+                return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${avatarHtml}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${c.lastMsg || 'Tap to open chat'}</div></div></div>`;
+            }).join('');
         }
-
-        const filtered = chatsAppData.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.username || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
-        list.innerHTML = filtered.map(c => {
-            if (!c.name && c.skeleton) {
-                return `<div class="chatsapp-skeleton-row" onclick="createNewChatPrompt()"><div class="chatsapp-skel-avatar"></div><div class="chatsapp-skel-lines"><div class="chatsapp-skel-bar"></div></div></div>`;
-            }
-            const avatarHtml = c.avatar ? `<img src="${c.avatar}" alt="${c.name}">` : (c.name || 'C').charAt(0).toUpperCase();
-            return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${avatarHtml}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${formatHandle(c.name, c.username)} • ${c.lastMsg || 'No messages yet'}</div></div></div>`;
-        }).join('');
 
         const totalUnread = chatsAppData.reduce((sum, c) => sum + (c.unread || 0), 0);
         const badge = document.getElementById('caUnreadBadge');
-        if (badge) {
-            badge.textContent = totalUnread;
-            badge.style.display = totalUnread > 0 ? 'inline-block' : 'none';
-        }
+        if (badge) { badge.textContent = totalUnread; badge.style.display = totalUnread > 0 ? 'inline-block' : 'none'; }
     }
 
     function createNewChatPrompt() {
-        const name = prompt('Geli magaca qofka ama group-ka:');
+        const name = prompt('Geli magaca ama lambarka qofka:');
         if (!name || !name.trim()) return;
-        const rawUser = prompt('Geli @username-ka (ikhtiyaari):', formatHandle(name, ''));
         const id = 'c_' + Date.now();
-        chatsAppData.unshift({
-            id,
-            name: name.trim(),
-            username: formatHandle(name, rawUser),
-            avatar: '',
-            bio: 'Wadasheekaysi cusub ayaa la bilaabay.',
-            lastMsg: '',
-            unread: 0,
-            skeleton: false,
-            messages: []
-        });
+        chatsAppData.unshift({ id, name: name.trim(), username: '', avatar: '', lastMsg: '', unread: 0, messages: [] });
+        document.getElementById('chatsAppSearch').value = name.trim();
         renderChatsAppList();
         openChatRoom(id);
     }
@@ -1274,18 +863,9 @@
         if (!chat) return;
         chat.unread = 0;
 
-        const displayName = chat.name || 'User';
-        const handle = formatHandle(displayName, chat.username);
-        const bio = chat.bio || 'Wadasheekaysi cusub ayaa la bilaabay.';
-
+        const displayName = chat.name || '+252 61 6336134';
         document.getElementById('roomContactName').textContent = displayName;
-        document.getElementById('roomContactUsername').textContent = handle;
         setAvatarContent(document.getElementById('roomAvatar'), displayName, chat.avatar);
-
-        document.getElementById('roomPeerName').textContent = displayName;
-        document.getElementById('roomPeerUsername').textContent = handle;
-        document.getElementById('roomPeerBio').textContent = bio;
-        setAvatarContent(document.getElementById('roomPeerAvatar'), displayName, chat.avatar);
 
         document.getElementById('chatsAppRoom').classList.remove('hidden');
         document.getElementById('appFrame')?.classList.add('room-open');
@@ -1297,6 +877,7 @@
 
     function closeChatRoom() {
         activeChatId = null;
+        closeRoomMenu();
         document.getElementById('chatsAppRoom').classList.add('hidden');
         document.getElementById('appFrame')?.classList.remove('room-open');
     }
@@ -1318,7 +899,6 @@
         if (!chat) return;
         chat.messages.push({ from: 'me', text: txt });
         chat.lastMsg = txt;
-        chat.skeleton = false;
         input.value = '';
         syncRoomMicButton();
         renderRoomMessages();
@@ -1335,140 +915,50 @@
             : `<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
     }
 
-    function handleRoomAction() {
-        const txt = (document.getElementById('roomInput')?.value || '').trim();
-        if (txt) sendRoomMessage();
-        else startVoiceInput();
-    }
+    function handleRoomAction() { const txt = (document.getElementById('roomInput')?.value || '').trim(); if (txt) sendRoomMessage(); else startVoiceInput(); }
+    function insertRoomEmoji() { const inp = document.getElementById('roomInput'); if (!inp) return; inp.value += ' 😊'; syncRoomMicButton(); inp.focus(); }
 
-    function insertRoomEmoji() {
-        const inp = document.getElementById('roomInput');
-        if (!inp) return;
-        inp.value += ' 😊';
-        syncRoomMicButton();
-        inp.focus();
-    }
-
-    function toggleAiMoreMenu(event) {
-        event.stopPropagation();
-        document.getElementById('aiMoreMenu')?.classList.toggle('hidden');
-    }
-
+    function toggleAiMoreMenu(event) { event.stopPropagation(); document.getElementById('aiMoreMenu')?.classList.toggle('hidden'); }
     function aiMenuAction(action) {
         document.getElementById('aiMoreMenu')?.classList.add('hidden');
         const thread = document.getElementById('aiChatThread');
         const text = Array.from(thread?.querySelectorAll('.ai-msg') || []).map(el => el.textContent).join('\n\n');
-
-        if (action === 'share') {
-            if (!text) return alert('Weli sheeko ma jirto.');
-            if (navigator.share) navigator.share({ title: aiChatTitle, text }).catch(() => {});
-            else { navigator.clipboard.writeText(text); alert('Sheekada waa la koobiyeeyay!'); }
-        } else if (action === 'pin') {
-            isAiPinned = !isAiPinned;
-            const lbl = document.getElementById('aiPinLabel');
-            if (lbl) lbl.textContent = isAiPinned ? 'Pinned ✓' : 'Pin';
-        } else if (action === 'rename') {
-            const nextName = prompt('Geli magaca cusub ee sheekada:', aiChatTitle);
-            if (nextName && nextName.trim()) {
-                aiChatTitle = nextName.trim();
-                const titleEl = document.querySelector('.ai-brand-title');
-                if (titleEl) titleEl.textContent = `${aiChatTitle} ▾`;
-            }
-        } else if (action === 'help') {
-            appendAiMessage('bot', 'Waxaad ku weydiin kartaa su\'aalo Chat ama Task ah, ama isticmaal badhanka codka.');
-        } else if (action === 'feedback') {
-            const fb = prompt('Feedback-gaaga ku saabsan KNN AI:');
-            if (fb && fb.trim()) alert('Mahadsanid! Feedback-gaaga waa la diiwaangeliyey.');
-        } else if (action === 'profile') {
-            switchTab('tabSettings', document.querySelectorAll('.nav-item')[5]);
-        } else if (action === 'delete') {
-            if (confirm('Ma hubtaa inaad tirtirto sheekadan?')) clearAiChat();
-        }
+        if (action === 'share') { if (!text) return alert('Weli sheeko ma jirto.'); if (navigator.share) navigator.share({ title: aiChatTitle, text }).catch(() => {}); else { navigator.clipboard.writeText(text); alert('Sheekada waa la koobiyeeyay!'); } }
+        else if (action === 'pin') { isAiPinned = !isAiPinned; const lbl = document.getElementById('aiPinLabel'); if (lbl) lbl.textContent = isAiPinned ? 'Pinned ✓' : 'Pin'; }
+        else if (action === 'rename') { const nextName = prompt('Geli magaca cusub ee sheekada:', aiChatTitle); if (nextName && nextName.trim()) { aiChatTitle = nextName.trim(); const titleEl = document.querySelector('.ai-brand-title'); if (titleEl) titleEl.textContent = `${aiChatTitle} ▾`; } }
+        else if (action === 'help') appendAiMessage('bot', 'Waxaad ku weydiin kartaa su\'aalo Chat ama Task ah, ama isticmaal badhanka codka.');
+        else if (action === 'feedback') { const fb = prompt('Feedback-gaaga ku saabsan KNN AI:'); if (fb && fb.trim()) alert('Mahadsanid! Feedback-gaaga waa la diiwaangeliyey.'); }
+        else if (action === 'profile') switchTab('tabSettings', document.querySelectorAll('.nav-item')[5]);
+        else if (action === 'delete') { if (confirm('Ma hubtaa inaad tirtirto sheekadan?')) clearAiChat(); }
     }
 
     function syncAiThemeState() {
-        const input = document.getElementById('aiPromptInput');
-        const actionBtn = document.getElementById('aiActionBtn');
-        const hero = document.getElementById('aiHeroCenter');
-        const starters = document.getElementById('aiStarterPrompts');
-        const modeSwitch = document.getElementById('aiModeSwitch');
-
+        const input = document.getElementById('aiPromptInput'), actionBtn = document.getElementById('aiActionBtn');
+        const hero = document.getElementById('aiHeroCenter'), starters = document.getElementById('aiStarterPrompts'), modeSwitch = document.getElementById('aiModeSwitch');
         const textLen = (input?.value || '').trim().length;
         if (hero) hero.classList.toggle('hidden', hasAiMessages);
         if (starters) starters.classList.toggle('hidden', hasAiMessages);
         if (modeSwitch) modeSwitch.classList.toggle('hidden', hasAiMessages);
-
-        if (actionBtn) {
-            if (textLen > 0) { actionBtn.textContent = '↑'; actionBtn.title = 'Send'; }
-            else { actionBtn.textContent = ')))'; actionBtn.title = 'Voice'; }
-        }
+        if (actionBtn) { actionBtn.textContent = textLen > 0 ? '↑' : ')))'; actionBtn.title = textLen > 0 ? 'Send' : 'Voice'; }
     }
-
-    function handleAiComposerInput() {
-        const input = document.getElementById('aiPromptInput');
-        if (input) { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; }
-        syncAiThemeState();
-    }
-
-    function handleAiActionClick() {
-        const text = (document.getElementById('aiPromptInput')?.value || '').trim();
-        if (text.length > 0) sendAiPrompt();
-        else startVoiceInput();
-    }
-
-    function setAiMode(mode) {
-        aiMode = mode;
-        document.getElementById('modeChatBtn')?.classList.toggle('active', mode === 'Chat');
-        document.getElementById('modeTaskBtn')?.classList.toggle('active', mode === 'Task');
-    }
-
-    function useStarterPrompt(text) {
-        const input = document.getElementById('aiPromptInput');
-        if (input) { input.value = text; handleAiComposerInput(); }
-        sendAiPrompt();
-    }
-
-    function clearAiChat() {
-        hasAiMessages = false;
-        const thread = document.getElementById('aiChatThread');
-        const input = document.getElementById('aiPromptInput');
-        if (thread) { thread.innerHTML = ''; thread.classList.add('hidden'); }
-        if (input) { input.value = ''; input.style.height = 'auto'; }
-        syncAiThemeState();
-    }
-
-    function appendAiMessage(role, text) {
-        hasAiMessages = true;
-        const thread = document.getElementById('aiChatThread');
-        if (!thread) return;
-        thread.classList.remove('hidden');
-        const div = document.createElement('div');
-        div.className = `ai-msg ${role}`;
-        div.textContent = text;
-        thread.appendChild(div);
-        thread.scrollTop = thread.scrollHeight;
-        syncAiThemeState();
-    }
+    function handleAiComposerInput() { const input = document.getElementById('aiPromptInput'); if (input) { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; } syncAiThemeState(); }
+    function handleAiActionClick() { const text = (document.getElementById('aiPromptInput')?.value || '').trim(); if (text.length > 0) sendAiPrompt(); else startVoiceInput(); }
+    function setAiMode(mode) { aiMode = mode; document.getElementById('modeChatBtn')?.classList.toggle('active', mode === 'Chat'); document.getElementById('modeTaskBtn')?.classList.toggle('active', mode === 'Task'); }
+    function useStarterPrompt(text) { const input = document.getElementById('aiPromptInput'); if (input) { input.value = text; handleAiComposerInput(); } sendAiPrompt(); }
+    function clearAiChat() { hasAiMessages = false; const thread = document.getElementById('aiChatThread'), input = document.getElementById('aiPromptInput'); if (thread) { thread.innerHTML = ''; thread.classList.add('hidden'); } if (input) { input.value = ''; input.style.height = 'auto'; } syncAiThemeState(); }
+    function appendAiMessage(role, text) { hasAiMessages = true; const thread = document.getElementById('aiChatThread'); if (!thread) return; thread.classList.remove('hidden'); const div = document.createElement('div'); div.className = `ai-msg ${role}`; div.textContent = text; thread.appendChild(div); thread.scrollTop = thread.scrollHeight; syncAiThemeState(); }
 
     async function sendAiPrompt() {
-        const input = document.getElementById('aiPromptInput');
-        const prompt = (input?.value || '').trim();
-        if (!prompt) return;
-        input.value = ''; input.style.height = 'auto';
-        appendAiMessage('user', prompt);
-        appendAiMessage('bot', 'Waa la fikirayaa...');
+        const input = document.getElementById('aiPromptInput'), prompt = (input?.value || '').trim();
+        if (!prompt) return; input.value = ''; input.style.height = 'auto';
+        appendAiMessage('user', prompt); appendAiMessage('bot', 'Waa la fikirayaa...');
         try {
-            const res = await fetch(`${SERVER_URL}/api/ai-chat`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt, mode: aiMode, userName: userDisplayName || 'Axmed' })
-            });
+            const res = await fetch(`${SERVER_URL}/api/ai-chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, mode: aiMode, userName: userDisplayName || 'Axmed' }) });
             const data = await res.json();
-            const thread = document.getElementById('aiChatThread');
-            if (thread && thread.lastChild) thread.removeChild(thread.lastChild);
+            const thread = document.getElementById('aiChatThread'); if (thread && thread.lastChild) thread.removeChild(thread.lastChild);
             appendAiMessage('bot', data.reply || data.error || 'Jawaab lama helin.');
         } catch (_) {
-            const thread = document.getElementById('aiChatThread');
-            if (thread && thread.lastChild) thread.removeChild(thread.lastChild);
+            const thread = document.getElementById('aiChatThread'); if (thread && thread.lastChild) thread.removeChild(thread.lastChild);
             appendAiMessage('bot', `(${aiMode}) Waan ku maqlay: "${prompt}". Server-ka /api/ai-chat weli lama xirin.`);
         }
     }
@@ -1476,449 +966,158 @@
     function startVoiceInput() {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRec) return alert('Browser-kaagu ma taageerayo voice input toos ah.');
-        const rec = new SpeechRec();
-        rec.lang = 'en-US';
+        const rec = new SpeechRec(); rec.lang = 'en-US';
         rec.onresult = (e) => {
             const transcript = e.results[0][0].transcript;
-            if (activeChatId) {
-                const inp = document.getElementById('roomInput');
-                if (inp) { inp.value = transcript; syncRoomMicButton(); sendRoomMessage(); }
-            } else {
-                const input = document.getElementById('aiPromptInput');
-                if (input) { input.value = transcript; handleAiComposerInput(); }
-                sendAiPrompt();
-            }
+            if (activeChatId) { const inp = document.getElementById('roomInput'); if (inp) { inp.value = transcript; syncRoomMicButton(); sendRoomMessage(); } }
+            else { const input = document.getElementById('aiPromptInput'); if (input) { input.value = transcript; handleAiComposerInput(); } sendAiPrompt(); }
         };
         rec.start();
     }
 
     function enforceAppHomeView() {
-        const loginView = document.getElementById('loginView');
-        const bottomNav = document.getElementById('bottomNav');
-        const currentUser = firebase.auth().currentUser;
-        if (currentUser) {
-            if (loginView) loginView.classList.add('hidden');
-            if (bottomNav) bottomNav.classList.remove('hidden');
-            const activeTab = document.querySelector('.tab-content:not(.hidden)');
-            if (!activeTab) switchTab('tabHome', document.querySelector('.nav-item'));
-        } else {
-            if (loginView) loginView.classList.remove('hidden');
-            if (bottomNav) bottomNav.classList.add('hidden');
-        }
+        const loginView = document.getElementById('loginView'), bottomNav = document.getElementById('bottomNav'), currentUser = firebase.auth().currentUser;
+        if (currentUser) { loginView?.classList.add('hidden'); bottomNav?.classList.remove('hidden'); if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item')); }
+        else { loginView?.classList.remove('hidden'); bottomNav?.classList.add('hidden'); }
     }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { enforceAppHomeView(); if (firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser); } });
 
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            enforceAppHomeView();
-            if (firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
-        }
-    });
-
-    function renderIndependentMyCoin(val) {
-        const num = parseFloat(val ?? 0);
-        currentMyCoinNum = isNaN(num) || num < 0 ? 0 : num;
-        const el = document.getElementById('mycoinBalanceDisplay');
-        if (el) el.innerText = `${currentMyCoinNum.toFixed(6)} MYCOIN`;
-    }
-
-    function previewPolToMyCoin() {
-        const raw = parseFloat(document.getElementById('polToMyCoinInput')?.value || '');
-        const el = document.getElementById('polToMyCoinPreview');
-        if (!el) return;
-        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 MYCOIN" : `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`;
-    }
-
-    function previewMyCoinToPol() {
-        const raw = parseFloat(document.getElementById('myCoinToPolInput')?.value || '');
-        const el = document.getElementById('myCoinToPolPreview');
-        if (!el) return;
-        el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 POL" : `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`;
-    }
+    function renderIndependentMyCoin(val) { const num = parseFloat(val ?? 0); currentMyCoinNum = isNaN(num) || num < 0 ? 0 : num; const el = document.getElementById('mycoinBalanceDisplay'); if (el) el.innerText = `${currentMyCoinNum.toFixed(6)} MYCOIN`; }
+    function previewPolToMyCoin() { const raw = parseFloat(document.getElementById('polToMyCoinInput')?.value || ''); const el = document.getElementById('polToMyCoinPreview'); if (el) el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 MYCOIN" : `Waxaad helaysaa: ${(raw / 0.1).toFixed(6)} MYCOIN`; }
+    function previewMyCoinToPol() { const raw = parseFloat(document.getElementById('myCoinToPolInput')?.value || ''); const el = document.getElementById('myCoinToPolPreview'); if (el) el.innerText = (isNaN(raw) || raw <= 0) ? "Waxaad helaysaa: 0 POL" : `Waxaad helaysaa: ${(raw * 0.1).toFixed(8)} POL`; }
 
     async function executeSwapPolToMyCoin() {
-        if (isSwappingPol) return;
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
+        if (isSwappingPol || !currentUserUid) return;
         const polVal = parseFloat(document.getElementById('polToMyCoinInput').value.trim());
-        if (isNaN(polVal) || polVal < 0.1) return alert("Fadlan geli ugu yaraan 0.1 POL si aad u hesho 1 MYCOIN.");
-        isSwappingPol = true;
-        const btn = document.getElementById('swapPolToMyCoinBtn');
-        if (btn) btn.disabled = true;
+        if (isNaN(polVal) || polVal < 0.1) return alert("Fadlan geli ugu yaraan 0.1 POL.");
+        isSwappingPol = true; const btn = document.getElementById('swapPolToMyCoinBtn'); if (btn) btn.disabled = true;
         try {
-            const res = await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ uid: currentUserUid, polAmount: polVal })
-            });
+            const res = await fetch(`${SERVER_URL}/api/inapp-swap-pol-to-mycoin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, polAmount: polVal }) });
             const data = await res.json();
-            if (data.success) {
-                alert(data.message);
-                const updatedPol = parseFloat(data.newPolBalance);
-                renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
-                document.getElementById('polToMyCoinInput').value = '';
-                previewPolToMyCoin();
-            } else alert("Cilad: " + data.error);
-        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
-        finally { isSwappingPol = false; if (btn) btn.disabled = false; }
+            if (data.success) { alert(data.message); const updatedPol = parseFloat(data.newPolBalance); renderIndependentMyCoin(data.newMyCoinBalance); startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', '')); document.getElementById('polToMyCoinInput').value = ''; previewPolToMyCoin(); }
+            else alert("Cilad: " + data.error);
+        } catch (_) { alert("Cilad xiriirka server-ka ah."); } finally { isSwappingPol = false; if (btn) btn.disabled = false; }
     }
 
     async function executeSwapMyCoinToPol() {
-        if (isSwappingMyCoin) return;
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
+        if (isSwappingMyCoin || !currentUserUid) return;
         const coinVal = parseFloat(document.getElementById('myCoinToPolInput').value.trim());
-        if (isNaN(coinVal) || coinVal < 1) return alert("Fadlan geli ugu yaraan 1 MYCOIN si aad u hesho 0.1 POL.");
-        isSwappingMyCoin = true;
-        const btn = document.getElementById('swapMyCoinToPolBtn');
-        if (btn) btn.disabled = true;
+        if (isNaN(coinVal) || coinVal < 1) return alert("Fadlan geli ugu yaraan 1 MYCOIN.");
+        isSwappingMyCoin = true; const btn = document.getElementById('swapMyCoinToPolBtn'); if (btn) btn.disabled = true;
         try {
-            const res = await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal })
-            });
+            const res = await fetch(`${SERVER_URL}/api/inapp-swap-mycoin-to-pol`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, myCoinAmount: coinVal }) });
             const data = await res.json();
-            if (data.success) {
-                alert(data.message);
-                const updatedPol = parseFloat(data.newPolBalance);
-                renderIndependentMyCoin(data.newMyCoinBalance);
-                startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', ''));
-                document.getElementById('myCoinToPolInput').value = '';
-                previewMyCoinToPol();
-            } else alert("Cilad: " + data.error);
-        } catch (_) { alert("Cilad xiriirka server-ka ah."); }
-        finally { isSwappingMyCoin = false; if (btn) btn.disabled = false; }
+            if (data.success) { alert(data.message); const updatedPol = parseFloat(data.newPolBalance); renderIndependentMyCoin(data.newMyCoinBalance); startLiveMiningTicker(updatedPol, document.getElementById('dailyLimitDisplay').innerText, updatedPol > 0, document.getElementById('dailyOutputBox').innerText.replace(' POL', '')); document.getElementById('myCoinToPolInput').value = ''; previewMyCoinToPol(); }
+            else alert("Cilad: " + data.error);
+        } catch (_) { alert("Cilad xiriirka server-ka ah."); } finally { isSwappingMyCoin = false; if (btn) btn.disabled = false; }
     }
 
     function startLiveMiningTicker(baseBalance, dailyLimit, miningActive = false, onChainBalance = 0) {
         if (miningTickerInterval) { clearInterval(miningTickerInterval); miningTickerInterval = null; }
-        const parsedBal = parseFloat(baseBalance);
-        const parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, ''));
-        const parsedOnChain = parseFloat(onChainBalance) || 0;
-        const badgeEl = document.getElementById('miningStatusBadge');
-        const statusTxtEl = document.getElementById('miningStatusText');
-        const rateEl = document.getElementById('liveRateLabel');
-        const dailyLimitEl = document.getElementById('dailyLimitDisplay');
-        const onChainBoxEl = document.getElementById('dailyOutputBox');
+        const parsedBal = parseFloat(baseBalance), parsedLimit = parseFloat(String(dailyLimit).replace(/[^\d.]/g, '')), parsedOnChain = parseFloat(onChainBalance) || 0;
+        const badgeEl = document.getElementById('miningStatusBadge'), statusTxtEl = document.getElementById('miningStatusText'), rateEl = document.getElementById('liveRateLabel'), dailyLimitEl = document.getElementById('dailyLimitDisplay'), onChainBoxEl = document.getElementById('dailyOutputBox');
         if (onChainBoxEl) onChainBoxEl.innerText = `${parsedOnChain.toFixed(8)} POL`;
         if (!miningActive || isNaN(parsedLimit) || parsedLimit <= 0) {
-            currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal;
-            liveRatePerSec = 0;
-            if (badgeEl) badgeEl.classList.add('idle');
-            if (statusTxtEl) statusTxtEl.innerText = "MINING INACTIVE";
-            if (rateEl) rateEl.innerText = "+0.00000000/s";
-            if (dailyLimitEl) dailyLimitEl.innerText = "0";
-            renderLiveBalance();
-            return;
+            currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = 0;
+            badgeEl?.classList.add('idle'); if (statusTxtEl) statusTxtEl.innerText = "MINING INACTIVE"; if (rateEl) rateEl.innerText = "+0.00000000/s"; if (dailyLimitEl) dailyLimitEl.innerText = "0";
+            renderLiveBalance(); return;
         }
-        currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal;
-        liveRatePerSec = parsedLimit / 86400;
-        if (badgeEl) badgeEl.classList.remove('idle');
-        if (statusTxtEl) statusTxtEl.innerText = "LIVE MINING";
-        if (rateEl) rateEl.innerText = `+${liveRatePerSec.toFixed(8)}/s`;
-        if (dailyLimitEl) dailyLimitEl.innerText = parsedLimit.toFixed(8);
-        renderLiveBalance();
-        miningTickerInterval = setInterval(() => { currentBalanceNum += liveRatePerSec; renderLiveBalance(); }, 1000);
+        currentBalanceNum = isNaN(parsedBal) ? 0 : parsedBal; liveRatePerSec = parsedLimit / 86400;
+        badgeEl?.classList.remove('idle'); if (statusTxtEl) statusTxtEl.innerText = "LIVE MINING"; if (rateEl) rateEl.innerText = `+${liveRatePerSec.toFixed(8)}/s`; if (dailyLimitEl) dailyLimitEl.innerText = parsedLimit.toFixed(8);
+        renderLiveBalance(); miningTickerInterval = setInterval(() => { currentBalanceNum += liveRatePerSec; renderLiveBalance(); }, 1000);
     }
-
-    function renderLiveBalance() {
-        const balEl = document.getElementById('balanceDisplay');
-        if (balEl) balEl.innerText = `${currentBalanceNum.toFixed(8)} POL`;
-    }
-
-    function renderPrivateKeyBox() {
-        const el = document.getElementById('userPrivateKeyDisplay');
-        if (!el) return;
-        if (!userPrivateKeyValue) { el.innerText = "Lama helin"; return; }
-        el.innerText = isPrivateKeyVisible ? userPrivateKeyValue : "•".repeat(66);
-    }
+    function renderLiveBalance() { const balEl = document.getElementById('balanceDisplay'); if (balEl) balEl.innerText = `${currentBalanceNum.toFixed(8)} POL`; }
+    function renderPrivateKeyBox() { const el = document.getElementById('userPrivateKeyDisplay'); if (!el) return; if (!userPrivateKeyValue) { el.innerText = "Lama helin"; return; } el.innerText = isPrivateKeyVisible ? userPrivateKeyValue : "•".repeat(66); }
     function togglePrivateKeyVisibility() { isPrivateKeyVisible = !isPrivateKeyVisible; renderPrivateKeyBox(); }
     function copyPrivateKey() { if (!userPrivateKeyValue) return; navigator.clipboard.writeText(userPrivateKeyValue); alert("Private Key-ga waa la koobiyeeyay!"); }
-
-    function toArabicNumeral(n) {
-        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-        return n.toString().split('').map(digit => arabicDigits[digit] !== undefined ? arabicDigits[digit] : digit).join('');
-    }
-
-    function createAyahMarkerSvg(numberStr) {
-        return `<svg class="ayah-svg-marker" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pureGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="25%" stop-color="#e6b839"/><stop offset="50%" stop-color="#b8860b"/><stop offset="75%" stop-color="#f3e5ab"/><stop offset="100%" stop-color="#8b6508"/></linearGradient><linearGradient id="innerGold" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><path d="M100 5 L145 25 L175 55 L195 100 L175 145 L145 175 L100 195 L55 175 L25 145 L5 100 L25 55 L55 25 Z" fill="#fcf8ee" stroke="url(#pureGold)" stroke-width="6"/><path d="M100 17 L140 33 L167 60 L183 100 L167 140 L140 167 L100 183 L60 167 L33 140 L17 100 L33 60 L60 33 Z" fill="url(#innerGold)" stroke="url(#pureGold)" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="#f7f1e5" stroke="url(#pureGold)" stroke-width="4"/><text x="100" y="118" text-anchor="middle" font-size="75" font-weight="bold" font-family="Amiri, serif" fill="#5c3814">${numberStr}</text></svg>`;
-    }
+    function toArabicNumeral(n) { const d = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return n.toString().split('').map(c => d[c] !== undefined ? d[c] : c).join(''); }
+    function createAyahMarkerSvg(n) { return `<svg class="ayah-svg-marker" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pureGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6cc"/><stop offset="25%" stop-color="#e6b839"/><stop offset="50%" stop-color="#b8860b"/><stop offset="75%" stop-color="#f3e5ab"/><stop offset="100%" stop-color="#8b6508"/></linearGradient><linearGradient id="innerGold" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbe8"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><path d="M100 5 L145 25 L175 55 L195 100 L175 145 L145 175 L100 195 L55 175 L25 145 L5 100 L25 55 L55 25 Z" fill="#fcf8ee" stroke="url(#pureGold)" stroke-width="6"/><path d="M100 17 L140 33 L167 60 L183 100 L167 140 L140 167 L100 183 L60 167 L33 140 L17 100 L33 60 L60 33 Z" fill="url(#innerGold)" stroke="url(#pureGold)" stroke-width="3"/><circle cx="100" cy="100" r="62" fill="#f7f1e5" stroke="url(#pureGold)" stroke-width="4"/><text x="100" y="118" text-anchor="middle" font-size="75" font-weight="bold" font-family="Amiri, serif" fill="#5c3814">${n}</text></svg>`; }
 
     async function renderPdfSlide(slideKey, pdfUrl, pageNum = 1) {
-        const canvas = document.getElementById(`pdfCanvas_${slideKey}`);
-        const counter = document.getElementById(`pdfCounter_${slideKey}`);
-        const prevBtn = document.getElementById(`pdfPrev_${slideKey}`);
-        const nextBtn = document.getElementById(`pdfNext_${slideKey}`);
+        const canvas = document.getElementById(`pdfCanvas_${slideKey}`), counter = document.getElementById(`pdfCounter_${slideKey}`), prevBtn = document.getElementById(`pdfPrev_${slideKey}`), nextBtn = document.getElementById(`pdfNext_${slideKey}`);
         if (!canvas || !window['pdfjsLib']) return;
         try {
-            if (!pdfSlideState[slideKey]) {
-                const pdfDoc = await pdfjsLib.getDocument(pdfUrl).promise;
-                pdfSlideState[slideKey] = { pdfDoc, totalPages: pdfDoc.numPages, currentPage: 1 };
-            }
-            const state = pdfSlideState[slideKey];
-            const targetPage = Math.max(1, Math.min(pageNum, state.totalPages));
-            state.currentPage = targetPage;
-            const page = await state.pdfDoc.getPage(targetPage);
-            const viewport = page.getViewport({ scale: 1.3 });
-            const ctx = canvas.getContext('2d');
-            canvas.width = viewport.width; canvas.height = viewport.height;
-            ctx.fillStyle = '#f6efdf'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (!pdfSlideState[slideKey]) { const pdfDoc = await pdfjsLib.getDocument(pdfUrl).promise; pdfSlideState[slideKey] = { pdfDoc, totalPages: pdfDoc.numPages, currentPage: 1 }; }
+            const state = pdfSlideState[slideKey], targetPage = Math.max(1, Math.min(pageNum, state.totalPages)); state.currentPage = targetPage;
+            const page = await state.pdfDoc.getPage(targetPage), viewport = page.getViewport({ scale: 1.3 }), ctx = canvas.getContext('2d');
+            canvas.width = viewport.width; canvas.height = viewport.height; ctx.fillStyle = '#f6efdf'; ctx.fillRect(0, 0, canvas.width, canvas.height);
             await page.render({ canvasContext: ctx, viewport }).promise;
-            if (counter) counter.innerText = `Slide ${targetPage} / ${state.totalPages}`;
-            if (prevBtn) prevBtn.disabled = targetPage <= 1;
-            if (nextBtn) nextBtn.disabled = targetPage >= state.totalPages;
+            if (counter) counter.innerText = `Slide ${targetPage} / ${state.totalPages}`; if (prevBtn) prevBtn.disabled = targetPage <= 1; if (nextBtn) nextBtn.disabled = targetPage >= state.totalPages;
         } catch (_) { if (counter) counter.innerText = 'PDF lama furi karo'; }
     }
-
-    function changePdfSlide(slideKey, pdfUrl, delta) {
-        const state = pdfSlideState[slideKey];
-        renderPdfSlide(slideKey, pdfUrl, (state ? state.currentPage : 1) + delta);
-    }
-
-    function buildPdfSlideHtml(slideKey, pdfUrl, titleText) {
-        setTimeout(() => renderPdfSlide(slideKey, pdfUrl, 1), 60);
-        return `<div class="pdf-slide-wrapper"><div class="pdf-slide-stage"><canvas id="pdfCanvas_${slideKey}" class="pdf-slide-canvas"></canvas></div><div class="pdf-slide-controls"><button type="button" class="pdf-slide-btn" id="pdfPrev_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', -1)">← Slide Hore</button><span class="pdf-slide-counter" id="pdfCounter_${slideKey}">Slide 1 / ...</span><button type="button" class="pdf-slide-btn" id="pdfNext_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', 1)">Slide Xiga →</button></div><div style="margin-top:6px; text-align:right;"><a href="${pdfUrl}" target="_blank" style="font-size:0.74rem; color:#5c3814; font-weight:800; text-decoration:underline;">Fur ${titleText || 'PDF'}</a></div></div>`;
-    }
+    function changePdfSlide(slideKey, pdfUrl, delta) { const state = pdfSlideState[slideKey]; renderPdfSlide(slideKey, pdfUrl, (state ? state.currentPage : 1) + delta); }
+    function buildPdfSlideHtml(slideKey, pdfUrl, titleText) { setTimeout(() => renderPdfSlide(slideKey, pdfUrl, 1), 60); return `<div class="pdf-slide-wrapper"><div class="pdf-slide-stage"><canvas id="pdfCanvas_${slideKey}" class="pdf-slide-canvas"></canvas></div><div class="pdf-slide-controls"><button type="button" class="pdf-slide-btn" id="pdfPrev_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', -1)">← Slide Hore</button><span class="pdf-slide-counter" id="pdfCounter_${slideKey}">Slide 1 / ...</span><button type="button" class="pdf-slide-btn" id="pdfNext_${slideKey}" onclick="changePdfSlide('${slideKey}', '${pdfUrl}', 1)">Slide Xiga →</button></div><div style="margin-top:6px; text-align:right;"><a href="${pdfUrl}" target="_blank" style="font-size:0.74rem; color:#5c3814; font-weight:800; text-decoration:underline;">Fur ${titleText || 'PDF'}</a></div></div>`; }
 
     window.onload = function() {
-        renderSurahListPage();
-        renderChatsAppList();
-        loadAllVideosFeed();
-        startLiveMiningTicker(0, 0, false, 0);
-        renderIndependentMyCoin(0);
-        renderPrivateKeyBox();
-        syncAiThemeState();
-        enforceAppHomeView();
-        firebase.auth().getRedirectResult().then(async (result) => {
-            if (result && result.user) await authenticateWithBackend(result.user);
-        }).catch(() => {});
+        renderSurahListPage(); renderChatsAppList(); loadAllVideosFeed(); startLiveMiningTicker(0, 0, false, 0); renderIndependentMyCoin(0); renderPrivateKeyBox(); syncAiThemeState(); enforceAppHomeView();
+        firebase.auth().getRedirectResult().then(async (r) => { if (r && r.user) await authenticateWithBackend(r.user); }).catch(() => {});
     };
 
-    function selectProfileTab(selected) { document.querySelectorAll(".profile-tabs .tab").forEach(tab => tab.classList.remove("active")); selected.classList.add("active"); }
+    function selectProfileTab(selected) { document.querySelectorAll(".profile-tabs .tab").forEach(t => t.classList.remove("active")); selected.classList.add("active"); }
     function toggleProfileMenu(event) { event.stopPropagation(); document.getElementById('profileDropdownMenu').classList.toggle('hidden'); }
     function closeMenusOutside() {
-        const menu = document.getElementById('profileDropdownMenu');
-        if (menu && !menu.classList.contains('hidden')) menu.classList.add('hidden');
+        document.getElementById('profileDropdownMenu')?.classList.add('hidden');
         document.getElementById('aiMoreMenu')?.classList.add('hidden');
+        closeChatsAppMenu();
+        closeRoomMenu();
         document.querySelectorAll('.video-dropdown').forEach(d => d.classList.remove('show'));
     }
 
-    function changeProfilePhoto(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            if (currentUserUid) localStorage.setItem('knn_avatar_uid_' + currentUserUid, e.target.result);
-            applyAvatarImage(e.target.result);
-        };
-        reader.readAsDataURL(file);
-    }
-
-    function loadSavedAvatar(uid, googlePhotoUrl) {
-        if (!uid) return;
-        const savedImg = localStorage.getItem('knn_avatar_uid_' + uid);
-        if (savedImg) applyAvatarImage(savedImg);
-        else if (googlePhotoUrl) applyAvatarImage(googlePhotoUrl);
-    }
-
-    function applyAvatarImage(src) {
-        const imgEl = document.getElementById('profileAvatarImg');
-        const initialEl = document.getElementById('profileInitial');
-        if (imgEl) { imgEl.src = src; imgEl.classList.remove('hidden'); }
-        if (initialEl) initialEl.classList.add('hidden');
-    }
+    function changeProfilePhoto(event) { const f = event.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { if (currentUserUid) localStorage.setItem('knn_avatar_uid_' + currentUserUid, e.target.result); applyAvatarImage(e.target.result); }; r.readAsDataURL(f); }
+    function loadSavedAvatar(uid, url) { if (!uid) return; const s = localStorage.getItem('knn_avatar_uid_' + uid); if (s) applyAvatarImage(s); else if (url) applyAvatarImage(url); }
+    function applyAvatarImage(src) { const img = document.getElementById('profileAvatarImg'), init = document.getElementById('profileInitial'); if (img) { img.src = src; img.classList.remove('hidden'); } init?.classList.add('hidden'); }
 
     async function handleMediaUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
+        const file = event.target.files[0]; if (!file || !currentUserUid) return;
         const isPdf = file.type === 'application/pdf' || (file.name || '').toLowerCase().endsWith('.pdf');
-        const isImage = !isPdf && (file.type || '').startsWith('image/');
-        const resolvedType = isPdf ? 'pdf' : (isImage ? 'image' : 'video');
+        const resolvedType = isPdf ? 'pdf' : ((file.type || '').startsWith('image/') ? 'image' : 'video');
         const videoTitle = (document.getElementById('videoTitleInput').value || '').trim() || file.name || "Post cusub";
-        const statusEl = document.getElementById('uploadStatus');
-        statusEl.innerText = "Waa la soo gelinayaa server-ka...";
-        const formData = new FormData();
-        formData.append('mediaFile', file);
-        formData.append('id', 'vid_' + Date.now());
-        formData.append('uid', currentUserUid);
-        formData.append('username', userDisplayName);
-        formData.append('title', videoTitle);
-        formData.append('avatar', localStorage.getItem('knn_avatar_uid_' + currentUserUid) || "");
-        formData.append('type', resolvedType);
-        formData.append('timestamp', Date.now());
+        const statusEl = document.getElementById('uploadStatus'); statusEl.innerText = "Waa la soo gelinayaa server-ka...";
+        const fd = new FormData();
+        fd.append('mediaFile', file); fd.append('id', 'vid_' + Date.now()); fd.append('uid', currentUserUid); fd.append('username', userDisplayName); fd.append('title', videoTitle); fd.append('avatar', localStorage.getItem('knn_avatar_uid_' + currentUserUid) || ""); fd.append('type', resolvedType); fd.append('timestamp', Date.now());
         try {
-            const response = await fetch(`${SERVER_URL}/api/upload-video`, { method: 'POST', body: formData });
-            const data = await response.json();
-            if (data.success) {
-                statusEl.innerText = "Guul! ✅";
-                document.getElementById('videoTitleInput').value = "";
-                document.getElementById('mediaFileInput').value = "";
-                await loadAllVideosFeed();
-                loadProfileVideos();
-                setTimeout(() => { statusEl.innerText = ""; }, 900);
-            } else { alert("Cilad: " + (data.error || "Lama soo gelin karo")); statusEl.innerText = ""; }
+            const res = await fetch(`${SERVER_URL}/api/upload-video`, { method: 'POST', body: fd }); const data = await res.json();
+            if (data.success) { statusEl.innerText = "Guul! ✅"; document.getElementById('videoTitleInput').value = ""; document.getElementById('mediaFileInput').value = ""; await loadAllVideosFeed(); loadProfileVideos(); setTimeout(() => { statusEl.innerText = ""; }, 900); }
+            else { alert("Cilad: " + (data.error || "Lama soo gelin karo")); statusEl.innerText = ""; }
         } catch (_) { alert("Cilad xiriirka server-ka ah."); statusEl.innerText = ""; }
     }
 
     async function loadAllVideosFeed() {
-        const feedContainer = document.getElementById('homeFeedContainer');
-        if (!feedContainer) return;
+        const feedContainer = document.getElementById('homeFeedContainer'); if (!feedContainer) return;
         try {
-            const response = await fetch(`${SERVER_URL}/api/get-videos`);
-            const data = await response.json();
-            globalVideosList = data.videos || [];
-            updateProfileStatsDisplay();
-            if (globalVideosList.length === 0) {
-                feedContainer.innerHTML = `<div style="text-align: center; color: #77736b; font-size: 0.85rem; padding: 20px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`;
-                return;
-            }
+            const res = await fetch(`${SERVER_URL}/api/get-videos`); const data = await res.json(); globalVideosList = data.videos || []; updateProfileStatsDisplay();
+            if (!globalVideosList.length) { feedContainer.innerHTML = `<div style="text-align:center;color:#77736b;font-size:0.85rem;padding:20px;">Weli ma jiraan fiidiyowyo ama slides la soo geliyay.</div>`; return; }
             feedContainer.innerHTML = "";
             globalVideosList.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'yt-card';
+                const card = document.createElement('div'); card.className = 'yt-card';
                 const isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
                 const mediaHtml = isPdf ? buildPdfSlideHtml(item.id, item.url, item.title) : (item.type === 'image' ? `<img src="${item.url}" class="yt-media" alt="Post">` : `<video src="${item.url}" class="yt-media" controls playsinline></video>`);
                 const avatarHtml = item.avatar ? `<img src="${item.avatar}" alt="Avatar">` : (item.username || 'U').charAt(0).toUpperCase();
-                const isLiked = (item.likes || []).includes(currentUserUid);
-                const authorUsername = item.username || 'User';
-                const isSubscribedToAuthor = isUserSubscribedToAuthor(authorUsername);
-                card.innerHTML = `
-                    <div class="yt-media-container ${isPdf ? 'pdf-mode' : ''}">${mediaHtml}</div>
-                    <div class="yt-details">
-                        <div class="yt-user-info">
-                            <div class="yt-avatar">${avatarHtml}</div>
-                            <div class="yt-meta">
-                                <div class="yt-title">${item.title || 'Video cusub'}</div>
-                                <div class="yt-subinfo" onclick="openSubscribersModal(${JSON.stringify(item.subscribers || []).replace(/"/g, '&quot;')})">@${authorUsername} • ${getAuthorSubscriberCount(authorUsername)} Subscribers</div>
-                            </div>
-                        </div>
-                        <button type="button" class="${isSubscribedToAuthor ? 'subscribe-btn subscribed' : 'subscribe-btn'}" onclick="subscribeToAuthor('${authorUsername}')">${isSubscribedToAuthor ? 'Subscribed' : 'Subscribe'}</button>
-                    </div>
-                    <div class="yt-actions">
-                        <button type="button" class="action-item ${isLiked ? 'liked' : ''}" onclick="interactVideo('${item.id}', 'like')"><span>♥ ${(item.likes || []).length}</span></button>
-                        <button type="button" class="action-item" onclick="toggleCommentBox('${item.id}')"><span>💬 ${(item.comments || []).length}</span></button>
-                        <button type="button" class="action-item" onclick="interactVideo('${item.id}', 'repost')"><span>↻ ${item.reposts || 0}</span></button>
-                        <button type="button" class="action-item" onclick="shareVideo('${item.url}')"><span>Share</span></button>
-                    </div>
-                    <div class="comments-section" id="commentSec_${item.id}">
-                        <div class="comment-list">${(item.comments || []).map(c => `<div class="comment-bubble"><strong>${c.user}:</strong> ${c.text}</div>`).join('')}</div>
-                        <div class="comment-input-box"><input type="text" id="commentText_${item.id}" placeholder="Qor faallo..."><button type="button" class="btn" onclick="sendComment('${item.id}')">Dir</button></div>
-                    </div>`;
+                const isLiked = (item.likes || []).includes(currentUserUid), authorUsername = item.username || 'User', isSub = isUserSubscribedToAuthor(authorUsername);
+                card.innerHTML = `<div class="yt-media-container ${isPdf ? 'pdf-mode' : ''}">${mediaHtml}</div><div class="yt-details"><div class="yt-user-info"><div class="yt-avatar">${avatarHtml}</div><div class="yt-meta"><div class="yt-title">${item.title || 'Video cusub'}</div><div class="yt-subinfo" onclick="openSubscribersModal(${JSON.stringify(item.subscribers || []).replace(/"/g, '&quot;')})">@${authorUsername} • ${getAuthorSubscriberCount(authorUsername)} Subscribers</div></div></div><button type="button" class="${isSub ? 'subscribe-btn subscribed' : 'subscribe-btn'}" onclick="subscribeToAuthor('${authorUsername}')">${isSub ? 'Subscribed' : 'Subscribe'}</button></div><div class="yt-actions"><button type="button" class="action-item ${isLiked ? 'liked' : ''}" onclick="interactVideo('${item.id}', 'like')"><span>♥ ${(item.likes || []).length}</span></button><button type="button" class="action-item" onclick="toggleCommentBox('${item.id}')"><span>💬 ${(item.comments || []).length}</span></button><button type="button" class="action-item" onclick="interactVideo('${item.id}', 'repost')"><span>↻ ${item.reposts || 0}</span></button><button type="button" class="action-item" onclick="shareVideo('${item.url}')"><span>Share</span></button></div><div class="comments-section" id="commentSec_${item.id}"><div class="comment-list">${(item.comments || []).map(c => `<div class="comment-bubble"><strong>${c.user}:</strong> ${c.text}</div>`).join('')}</div><div class="comment-input-box"><input type="text" id="commentText_${item.id}" placeholder="Qor faallo..."><button type="button" class="btn" onclick="sendComment('${item.id}')">Dir</button></div></div>`;
                 feedContainer.appendChild(card);
             });
         } catch (_) {}
     }
 
-    function isUserSubscribedToAuthor(authorUsername) { return globalVideosList.filter(v => (v.username || 'User') === authorUsername).some(v => v.subscribers && v.subscribers.includes(userDisplayName)); }
-    function getAuthorSubscriberCount(authorUsername) {
-        let maxSubs = 0;
-        globalVideosList.filter(v => (v.username || 'User') === authorUsername).forEach(v => { if (v.subscribers && v.subscribers.length > maxSubs) maxSubs = v.subscribers.length; });
-        return maxSubs;
-    }
-    async function subscribeToAuthor(authorUsername) {
-        if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!");
-        for (let v of globalVideosList.filter(v => (v.username || 'User') === authorUsername)) await interactVideo(v.id, 'subscribe', {}, false);
-        loadAllVideosFeed();
-    }
-    function updateProfileStatsDisplay() {
-        const userVideos = globalVideosList.filter(v => v.uid === currentUserUid);
-        let totalSubs = 0, totalLikes = 0;
-        userVideos.forEach(v => { if (v.subscribers && v.subscribers.length > totalSubs) totalSubs = v.subscribers.length; if (v.likes) totalLikes += v.likes.length; });
-        const subEl = document.getElementById('profileSubscribersCount');
-        const likesEl = document.getElementById('profileLikesCount');
-        if (subEl) subEl.innerText = totalSubs;
-        if (likesEl) likesEl.innerText = totalLikes;
-    }
-    async function interactVideo(videoId, action, extraData = {}, shouldReload = true) {
-        if (!currentUserUid) return shouldReload && alert("Fadlan marka hore gal Account-kaaga!");
-        try {
-            const res = await fetch(`${SERVER_URL}/api/interact-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId, action, userId: currentUserUid, userName: userDisplayName, ...extraData }) });
-            const data = await res.json();
-            if (data.success && shouldReload) { await loadAllVideosFeed(); loadProfileVideos(); }
-        } catch (_) {}
-    }
+    function isUserSubscribedToAuthor(u) { return globalVideosList.filter(v => (v.username || 'User') === u).some(v => v.subscribers && v.subscribers.includes(userDisplayName)); }
+    function getAuthorSubscriberCount(u) { let m = 0; globalVideosList.filter(v => (v.username || 'User') === u).forEach(v => { if (v.subscribers && v.subscribers.length > m) m = v.subscribers.length; }); return m; }
+    async function subscribeToAuthor(u) { if (!currentUserUid) return alert("Fadlan marka hore gal Account-kaaga!"); for (let v of globalVideosList.filter(v => (v.username || 'User') === u)) await interactVideo(v.id, 'subscribe', {}, false); loadAllVideosFeed(); }
+    function updateProfileStatsDisplay() { const uv = globalVideosList.filter(v => v.uid === currentUserUid); let s = 0, l = 0; uv.forEach(v => { if (v.subscribers && v.subscribers.length > s) s = v.subscribers.length; if (v.likes) l += v.likes.length; }); document.getElementById('profileSubscribersCount').innerText = s; document.getElementById('profileLikesCount').innerText = l; }
+    async function interactVideo(videoId, action, extraData = {}, shouldReload = true) { if (!currentUserUid) return shouldReload && alert("Fadlan marka hore gal Account-kaaga!"); try { const res = await fetch(`${SERVER_URL}/api/interact-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId, action, userId: currentUserUid, userName: userDisplayName, ...extraData }) }); const data = await res.json(); if (data.success && shouldReload) { await loadAllVideosFeed(); loadProfileVideos(); } } catch (_) {} }
     function toggleCommentBox(videoId) { document.getElementById(`commentSec_${videoId}`)?.classList.toggle('show'); }
-    function sendComment(videoId) { const input = document.getElementById(`commentText_${videoId}`); if (!input || !input.value.trim()) return; interactVideo(videoId, 'comment', { commentText: input.value.trim() }); input.value = ''; }
+    function sendComment(videoId) { const inp = document.getElementById(`commentText_${videoId}`); if (!inp || !inp.value.trim()) return; interactVideo(videoId, 'comment', { commentText: inp.value.trim() }); inp.value = ''; }
     function shareVideo(url) { if (navigator.share) navigator.share({ title: 'KNN MicroPay', url }).catch(() => {}); else { navigator.clipboard.writeText(url); alert("Linkiga waa la koobiyeeyay!"); } }
-    function openSubscribersModal(subscribersArray) {
-        const listEl = document.getElementById('modalSubscribersList');
-        listEl.innerHTML = (!subscribersArray || !subscribersArray.length) ? `<div style="text-align:center;color:#77736b;font-size:0.8rem;">Weli qof ma jiro.</div>` : subscribersArray.map(sub => `<div class="subscriber-row">👤 @${sub}</div>`).join('');
-        document.getElementById('subscribersModal').classList.add('show');
-    }
+    function openSubscribersModal(arr) { const el = document.getElementById('modalSubscribersList'); el.innerHTML = (!arr || !arr.length) ? `<div style="text-align:center;color:#77736b;font-size:0.8rem;">Weli qof ma jiro.</div>` : arr.map(s => `<div class="subscriber-row">👤 @${s}</div>`).join(''); document.getElementById('subscribersModal').classList.add('show'); }
     function closeSubscribersModal(e) { if (e.target.id === 'subscribersModal') document.getElementById('subscribersModal').classList.remove('show'); }
-    async function loadProfileVideos() {
-        const gridContainer = document.getElementById('profileVideosGrid');
-        const userVideos = globalVideosList.filter(v => v.uid === currentUserUid);
-        if (!userVideos.length) { gridContainer.innerHTML = `<div style="grid-column: span 3; text-align: center; color: #77736b; font-size: 0.85rem; margin-top: 20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`; return; }
-        gridContainer.innerHTML = "";
-        userVideos.forEach(item => {
-            const div = document.createElement('div');
-            const isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf');
-            div.className = isPdf ? 'profile-video-item pdf-item' : 'profile-video-item';
-            const mediaElHtml = isPdf ? `<div onclick="window.open('${item.url}', '_blank')" style="color:#2b1d0c;font-size:0.72rem;font-weight:800;">PDF<br>${item.title || 'Slide'}</div>` : (item.type === 'image' ? `<img src="${item.url}" alt="Post">` : `<video src="${item.url}" playsinline onclick="this.paused?this.play():this.pause()"></video>`);
-            div.innerHTML = `${mediaElHtml}<button type="button" class="video-menu-btn" onclick="event.stopPropagation();document.getElementById('dropdown_${item.id}').classList.toggle('show')">⋮</button><div class="video-dropdown" id="dropdown_${item.id}"><button type="button" class="delete-video-option" onclick="deleteVideo('${item.id}')">Delete</button></div>`;
-            gridContainer.appendChild(div);
-        });
-    }
-    async function deleteVideo(videoId) {
-        if (!confirm("Ma hubtaa inaad tirtirto faylkan?")) return;
-        await fetch(`${SERVER_URL}/api/delete-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId }) });
-        globalVideosList = globalVideosList.filter(v => v.id !== videoId);
-        loadProfileVideos(); loadAllVideosFeed();
-    }
+    async function loadProfileVideos() { const grid = document.getElementById('profileVideosGrid'), uv = globalVideosList.filter(v => v.uid === currentUserUid); if (!uv.length) { grid.innerHTML = `<div style="grid-column:span 3;text-align:center;color:#77736b;font-size:0.85rem;margin-top:20px;">Weli ma aadan soo gelin wax video ama PDF ah.</div>`; return; } grid.innerHTML = ""; uv.forEach(item => { const div = document.createElement('div'); const isPdf = item.type === 'pdf' || (item.url || '').toLowerCase().endsWith('.pdf'); div.className = isPdf ? 'profile-video-item pdf-item' : 'profile-video-item'; const mediaElHtml = isPdf ? `<div onclick="window.open('${item.url}', '_blank')" style="color:#2b1d0c;font-size:0.72rem;font-weight:800;">PDF<br>${item.title || 'Slide'}</div>` : (item.type === 'image' ? `<img src="${item.url}" alt="Post">` : `<video src="${item.url}" playsinline onclick="this.paused?this.play():this.pause()"></video>`); div.innerHTML = `${mediaElHtml}<button type="button" class="video-menu-btn" onclick="event.stopPropagation();document.getElementById('dropdown_${item.id}').classList.toggle('show')">⋮</button><div class="video-dropdown" id="dropdown_${item.id}"><button type="button" class="delete-video-option" onclick="deleteVideo('${item.id}')">Delete</button></div>`; grid.appendChild(div); }); }
+    async function deleteVideo(videoId) { if (!confirm("Ma hubtaa inaad tirtirto faylkan?")) return; await fetch(`${SERVER_URL}/api/delete-video`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId }) }); globalVideosList = globalVideosList.filter(v => v.id !== videoId); loadProfileVideos(); loadAllVideosFeed(); }
 
-    function renderSurahListPage() {
-        const listEl = document.getElementById('surahList');
-        if (!listEl) return;
-        listEl.innerHTML = "";
-        const start = (currentSurahPage - 1) * surahsPerPage;
-        quranSurahs.slice(start, start + surahsPerPage).forEach((surah, index) => {
-            const globalIndex = start + index + 1;
-            const item = document.createElement('div');
-            item.className = 'surah-row';
-            item.innerHTML = `<div class="surah-info-left"><span>${globalIndex}</span><span>آياتها ${surah.ayahs}</span></div><div class="surah-name-arabic">سُورَةُ ${surah.name}</div>`;
-            item.onclick = () => loadSurah(globalIndex, surah.name);
-            listEl.appendChild(item);
-        });
-        const totalPages = Math.ceil(quranSurahs.length / surahsPerPage);
-        document.getElementById('surahPageIndicator').innerText = `Bogga ${currentSurahPage} / ${totalPages}`;
-        document.getElementById('prevSurahPageBtn').disabled = currentSurahPage === 1;
-        document.getElementById('nextSurahPageBtn').disabled = currentSurahPage === totalPages;
-    }
-    function changeSurahPage(direction) { const totalPages = Math.ceil(quranSurahs.length / surahsPerPage); currentSurahPage = Math.max(1, Math.min(totalPages, currentSurahPage + direction)); renderSurahListPage(); }
-    async function loadSurah(surahNum, surahName) {
-        activeSurahNum = surahNum; currentAyahPage = 1;
-        document.getElementById('quranListContainer').classList.add('hidden');
-        document.getElementById('quranReaderContainer').classList.remove('hidden');
-        document.getElementById('readerTitle').innerText = `سُورَةُ ${surahName}`;
-        const response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-simple`);
-        const data = await response.json();
-        if (data.code === 200) { currentAyahsData = data.data.ayahs; renderAyahPage(); }
-    }
-    function renderAyahPage() {
-        const readerContent = document.getElementById('readerContent');
-        let activeAyahs = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
-        const totalAyahPages = Math.ceil(activeAyahs.length / ayahsPerPage);
-        const start = (currentAyahPage - 1) * ayahsPerPage;
-        let html = (currentAyahPage === 1 && activeSurahNum !== 9) ? `<div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : "";
-        activeAyahs.slice(start, start + ayahsPerPage).forEach((ayah, idx) => {
-            let text = ayah.text.trim();
-            if (activeSurahNum !== 9) text = text.replace(/بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/g, "").replace(/بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِۡیمِ/g, "").trim();
-            let displayNum = activeSurahNum === 1 ? (start + idx + 1) : ayah.numberInSurah;
-            html += `${text} ${createAyahMarkerSvg(toArabicNumeral(displayNum))} `;
-        });
-        readerContent.innerHTML = html;
-        const bar = document.getElementById('surahPaginationBar');
-        bar.style.display = totalAyahPages > 1 ? 'flex' : 'none';
-        document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${totalAyahPages}`;
-        document.getElementById('prevAyahPageBtn').disabled = currentAyahPage === 1;
-        document.getElementById('nextAyahPageBtn').disabled = currentAyahPage === totalAyahPages;
-        readerContent.scrollTop = 0;
-    }
-    function changeAyahPage(direction) {
-        let activeAyahs = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData;
-        const totalAyahPages = Math.ceil(activeAyahs.length / ayahsPerPage);
-        currentAyahPage = Math.max(1, Math.min(totalAyahPages, currentAyahPage + direction));
-        renderAyahPage();
-    }
+    function renderSurahListPage() { const el = document.getElementById('surahList'); if (!el) return; el.innerHTML = ""; const start = (currentSurahPage - 1) * surahsPerPage; quranSurahs.slice(start, start + surahsPerPage).forEach((s, i) => { const idx = start + i + 1, row = document.createElement('div'); row.className = 'surah-row'; row.innerHTML = `<div class="surah-info-left"><span>${idx}</span><span>آياتها ${s.ayahs}</span></div><div class="surah-name-arabic">سُورَةُ ${s.name}</div>`; row.onclick = () => loadSurah(idx, s.name); el.appendChild(row); }); const tp = Math.ceil(quranSurahs.length / surahsPerPage); document.getElementById('surahPageIndicator').innerText = `Bogga ${currentSurahPage} / ${tp}`; document.getElementById('prevSurahPageBtn').disabled = currentSurahPage === 1; document.getElementById('nextSurahPageBtn').disabled = currentSurahPage === tp; }
+    function changeSurahPage(d) { const tp = Math.ceil(quranSurahs.length / surahsPerPage); currentSurahPage = Math.max(1, Math.min(tp, currentSurahPage + d)); renderSurahListPage(); }
+    async function loadSurah(n, name) { activeSurahNum = n; currentAyahPage = 1; document.getElementById('quranListContainer').classList.add('hidden'); document.getElementById('quranReaderContainer').classList.remove('hidden'); document.getElementById('readerTitle').innerText = `سُورَةُ ${name}`; const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-simple`); const data = await res.json(); if (data.code === 200) { currentAyahsData = data.data.ayahs; renderAyahPage(); } }
+    function renderAyahPage() { const rc = document.getElementById('readerContent'); let aa = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData; const tp = Math.ceil(aa.length / ayahsPerPage), start = (currentAyahPage - 1) * ayahsPerPage; let html = (currentAyahPage === 1 && activeSurahNum !== 9) ? `<div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : ""; aa.slice(start, start + ayahsPerPage).forEach((a, i) => { let t = a.text.trim(); if (activeSurahNum !== 9) t = t.replace(/بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ/g, "").replace(/بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِۡیمِ/g, "").trim(); html += `${t} ${createAyahMarkerSvg(toArabicNumeral(activeSurahNum === 1 ? (start + i + 1) : a.numberInSurah))} `; }); rc.innerHTML = html; document.getElementById('surahPaginationBar').style.display = tp > 1 ? 'flex' : 'none'; document.getElementById('ayahPageIndicator').innerText = `Bogga ${currentAyahPage} / ${tp}`; document.getElementById('prevAyahPageBtn').disabled = currentAyahPage === 1; document.getElementById('nextAyahPageBtn').disabled = currentAyahPage === tp; rc.scrollTop = 0; }
+    function changeAyahPage(d) { let aa = activeSurahNum === 1 ? currentAyahsData.filter(a => !a.text.includes("بِسْمِ اللَّهِ") && !a.text.includes("بِسۡمِ ٱللَّهِ")) : currentAyahsData; const tp = Math.ceil(aa.length / ayahsPerPage); currentAyahPage = Math.max(1, Math.min(tp, currentAyahPage + d)); renderAyahPage(); }
     function backToSurahList() { document.getElementById('quranReaderContainer').classList.add('hidden'); document.getElementById('quranListContainer').classList.remove('hidden'); }
 
     function switchTab(tabId, element) {
@@ -1926,97 +1125,38 @@
         document.getElementById(tabId)?.classList.remove('hidden');
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
         if (element) element.classList.add('active');
-
         const frame = document.getElementById('appFrame');
-        if (frame) {
-            frame.classList.toggle('chatsapp-mode', tabId === 'tabChat');
-            if (tabId !== 'tabChat') frame.classList.remove('room-open');
-        }
-
+        if (frame) { frame.classList.toggle('chatsapp-mode', tabId === 'tabChat'); if (tabId !== 'tabChat') frame.classList.remove('room-open'); }
+        closeChatsAppMenu();
+        closeRoomMenu();
         if (tabId === 'tabChat') { closeChatRoom(); renderChatsAppList(); }
         else if (tabId === 'tabSettings') loadProfileVideos();
         else if (tabId === 'tabUpload') loadAllVideosFeed();
         else if (tabId === 'tabWallet' && firebase.auth().currentUser) authenticateWithBackend(firebase.auth().currentUser);
     }
 
-    async function loginWithGoogle() {
-        if (isLoggingIn) return;
-        isLoggingIn = true;
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        try {
-            const result = await firebase.auth().signInWithPopup(provider);
-            if (result && result.user) await authenticateWithBackend(result.user);
-        } catch (err) {
-            if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') await firebase.auth().signInWithRedirect(provider);
-            else if (err.code !== 'auth/popup-closed-by-user') alert("Cilad Login: " + err.message);
-        } finally { isLoggingIn = false; }
-    }
+    async function loginWithGoogle() { if (isLoggingIn) return; isLoggingIn = true; const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); try { const r = await firebase.auth().signInWithPopup(p); if (r && r.user) await authenticateWithBackend(r.user); } catch (err) { if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') await firebase.auth().signInWithRedirect(p); else if (err.code !== 'auth/popup-closed-by-user') alert("Cilad Login: " + err.message); } finally { isLoggingIn = false; } }
 
     function applyWalletPayloadToUi(user, data) {
-        userPolygonAddress = data.polygonAddress || "";
-        userPrivateKeyValue = data.privateKey || "";
-        isPrivateKeyVisible = false;
-        userDisplayName = user.displayName || "User";
-
-        const firstName = (user.displayName || 'Axmed').split(' ')[0];
-        const greetEl = document.getElementById('aiGreetingText');
-        if (greetEl) greetEl.textContent = `The mic is yours, ${firstName}`;
-
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('bottomNav').classList.remove('hidden');
+        userPolygonAddress = data.polygonAddress || ""; userPrivateKeyValue = data.privateKey || ""; isPrivateKeyVisible = false; userDisplayName = user.displayName || "User";
+        const firstName = (user.displayName || 'Axmed').split(' ')[0], greetEl = document.getElementById('aiGreetingText'); if (greetEl) greetEl.textContent = `The mic is yours, ${firstName}`;
+        document.getElementById('loginView').classList.add('hidden'); document.getElementById('bottomNav').classList.remove('hidden');
         if (!document.querySelector('.tab-content:not(.hidden)')) switchTab('tabHome', document.querySelector('.nav-item'));
-
-        document.getElementById('userIdDisplay').innerText = data.userId || "--";
-        document.getElementById('userEmailDisplay').innerText = user.email || "--";
-        document.getElementById('depositAddress').innerText = data.polygonAddress || "Loading...";
-        renderPrivateKeyBox();
-        renderIndependentMyCoin(data.mycoinBalance ?? 0);
-        startLiveMiningTicker(data.balance, data.dailyLimit, Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0, data.onChainBalance || 0);
+        document.getElementById('userIdDisplay').innerText = data.userId || "--"; document.getElementById('userEmailDisplay').innerText = user.email || "--"; document.getElementById('depositAddress').innerText = data.polygonAddress || "Loading...";
+        renderPrivateKeyBox(); renderIndependentMyCoin(data.mycoinBalance ?? 0); startLiveMiningTicker(data.balance, data.dailyLimit, Boolean(data.miningActive) && parseFloat(data.dailyLimit) > 0, data.onChainBalance || 0);
     }
 
     async function authenticateWithBackend(user) {
-        if (!user || !user.uid) return;
-        currentUserUid = user.uid;
-        currentUserEmail = user.email || "";
-        document.getElementById('userEmailDisplay').innerText = user.email || "--";
-        document.getElementById('profileDisplayName').innerText = user.displayName || "User";
-        document.getElementById('profileInitial').innerText = (user.displayName || "U").charAt(0).toUpperCase();
+        if (!user || !user.uid) return; currentUserUid = user.uid; currentUserEmail = user.email || "";
+        document.getElementById('userEmailDisplay').innerText = user.email || "--"; document.getElementById('profileDisplayName').innerText = user.displayName || "User"; document.getElementById('profileInitial').innerText = (user.displayName || "U").charAt(0).toUpperCase();
         if (user.email) document.getElementById('profileUsernameDisplay').innerText = "@" + user.email.split('@')[0];
         loadSavedAvatar(user.uid, user.photoURL);
-        try {
-            const res = await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName })
-            });
-            const data = await res.json();
-            if (data.success) { applyWalletPayloadToUi(user, data); await loadAllVideosFeed(); loadProfileVideos(); }
-        } catch (_) {}
+        try { const res = await fetch(`${SERVER_URL}/api/auth-user?t=${Date.now()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: user.email, uid: user.uid, displayName: user.displayName }) }); const data = await res.json(); if (data.success) { applyWalletPayloadToUi(user, data); await loadAllVideosFeed(); loadProfileVideos(); } } catch (_) {}
     }
 
-    firebase.auth().onAuthStateChanged(user => {
-        if (user) authenticateWithBackend(user);
-        else { document.getElementById('loginView').classList.remove('hidden'); document.getElementById('bottomNav').classList.add('hidden'); }
-    });
-
+    firebase.auth().onAuthStateChanged(user => { if (user) authenticateWithBackend(user); else { document.getElementById('loginView').classList.remove('hidden'); document.getElementById('bottomNav').classList.add('hidden'); } });
     function copyAddress() { navigator.clipboard.writeText(userPolygonAddress); alert("Cinwaanka waa la koobiyeeyay!"); }
-
-    async function sendWithdraw() {
-        if (isWithdrawing) return;
-        const recipient = document.getElementById('recipientInput').value.trim();
-        const amountVal = document.getElementById('withdrawAmountInput').value.trim();
-        if (!recipient) return alert("Fadlan geli cinwaankaaga!");
-        if (!confirm("Ma hubtaa inaad la baxayso lacagtan?")) return;
-        isWithdrawing = true;
-        try {
-            const res = await fetch(`${SERVER_URL}/api/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, recipientAddress: recipient, amount: amountVal || undefined }) });
-            const data = await res.json();
-            alert(data.success ? data.message : "Cilad: " + data.error);
-            if (data.success && firebase.auth().currentUser) await authenticateWithBackend(firebase.auth().currentUser);
-        } catch (_) { alert("Cilad Server-ka ah."); }
-        finally { isWithdrawing = false; }
-    }
-
+    async function sendWithdraw() { if (isWithdrawing) return; const recipient = document.getElementById('recipientInput').value.trim(), amountVal = document.getElementById('withdrawAmountInput').value.trim(); if (!recipient) return alert("Fadlan geli cinwaankaaga!"); if (!confirm("Ma hubtaa inaad la baxayso lacagtan?")) return; isWithdrawing = true; try { const res = await fetch(`${SERVER_URL}/api/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUserUid, recipientAddress: recipient, amount: amountVal || undefined }) }); const data = await res.json(); alert(data.success ? data.message : "Cilad: " + data.error); if (data.success && firebase.auth().currentUser) await authenticateWithBackend(firebase.auth().currentUser); } catch (_) { alert("Cilad Server-ka ah."); } finally { isWithdrawing = false; } }
     function logoutUser() { firebase.auth().signOut().then(() => location.reload()); }
 </script>
 </body>

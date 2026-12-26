@@ -223,7 +223,7 @@
             position: absolute; top: -2px; right: 10px; background: #7a5617; color: #fff8e8;
             font-size: 0.65rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
         }
-        .chatsapp-tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .chatsapp-tab svg { width: 23px; height: 23px; }
 
         /* Chat Room */
         .chatsapp-room {
@@ -436,7 +436,7 @@
         .tab.active { color: var(--gold-dark); }
         .tab.active::before { content: ""; position: absolute; top: -2px; left: 10%; width: 80%; height: 3px; background: var(--gold); border-radius: 5px; }
 
-        /* Override ugu dambeeya: Search, Message, & ChatsApp tabs isku mid */
+        /* Override ugu dambeeya: Search, Message, & ChatsApp tabs qufulan */
         .chatsapp-search-box,
         .chatsapp-search-box:focus-within {
             height: 48px !important;
@@ -505,10 +505,10 @@
             justify-content: space-around !important;
             padding: 6px 10px 10px !important;
         }
-        .chatsapp-tab {
+        .chatsapp-bottom .chatsapp-tab {
             color: #5c4212 !important;
         }
-        .chatsapp-tab-pill {
+        .chatsapp-bottom .chatsapp-tab-pill {
             padding: 5px 22px !important;
             border-radius: 999px !important;
             display: flex !important;
@@ -516,20 +516,24 @@
             justify-content: center !important;
             position: relative !important;
         }
-        .chatsapp-tab.active .chatsapp-tab-pill {
+        .chatsapp-bottom .chatsapp-tab.active .chatsapp-tab-pill {
             background: #ebd29b !important;
             color: #5c4212 !important;
         }
-        .chatsapp-tab svg {
-            width: 22px !important;
-            height: 22px !important;
-            stroke: currentColor !important;
-            fill: none !important;
-            stroke-width: 2.2 !important;
-            stroke-linecap: round !important;
-            stroke-linejoin: round !important;
+        .chatsapp-bottom .chatsapp-tab svg {
+            width: 23px !important;
+            height: 23px !important;
         }
-        .chatsapp-badge {
+        .chatsapp-bottom #caTabChats svg,
+        .chatsapp-bottom #caTabCalls svg {
+            fill: currentColor !important;
+            stroke: none !important;
+        }
+        .chatsapp-bottom #caTabStatus svg {
+            fill: none !important;
+            stroke: currentColor !important;
+        }
+        .chatsapp-bottom .chatsapp-badge {
             position: absolute !important;
             top: -2px !important;
             right: 10px !important;
@@ -694,8 +698,8 @@
                 <div class="chatsapp-bottom">
                     <button type="button" class="chatsapp-tab active" id="caTabChats" onclick="setChatsAppTab('chats')">
                         <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.4L5 20.6V17H6a2 2 0 0 1-2-2V5zm3 3.5v1.8h10V8.5H7zm0 3.7v1.8h6.5v-1.8H7z"/>
                             </svg>
                             <span class="chatsapp-badge" id="caUnreadBadge">3</span>
                         </div>
@@ -703,17 +707,21 @@
                     </button>
                     <button type="button" class="chatsapp-tab" id="caTabStatus" onclick="setChatsAppTab('status')">
                         <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9"/>
-                                <circle cx="12" cy="12" r="3"/>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                                <path d="M12 3.2a8.8 8.8 0 0 1 7.6 4.4"/>
+                                <path d="M20.7 11.4a8.8 8.8 0 0 1-5.5 8.8"/>
+                                <path d="M11.3 20.8a8.8 8.8 0 0 1-7.6-7.2"/>
+                                <path d="M3.5 9.6A8.8 8.8 0 0 1 9 3.6"/>
+                                <circle cx="12" cy="12" r="4.3" stroke-width="2.1"/>
+                                <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
                             </svg>
                         </div>
                         <span>Status</span>
                     </button>
                     <button type="button" class="chatsapp-tab" id="caTabCalls" onclick="setChatsAppTab('calls')">
                         <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1L6.6 10.8z"/>
                             </svg>
                         </div>
                         <span>Calls</span>

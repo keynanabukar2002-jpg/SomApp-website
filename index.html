@@ -64,7 +64,6 @@
             display: none !important;
         }
 
-        /* Marka Chat Room furan yahay: bottom-nav-ka app-ka ayaa muuqanaya */
         .app-frame.chatsapp-mode.room-open .content-body {
             margin-bottom: 85px;
             overflow: hidden;
@@ -76,7 +75,6 @@
             bottom: 85px;
         }
 
-        /* Bottom Nav — Cream & Gold */
         .bottom-nav,
         .app-frame.chatsapp-mode.room-open .bottom-nav,
         .app-frame.ai-composing .bottom-nav {
@@ -108,13 +106,14 @@
             gap: 3px;
             cursor: pointer;
             flex: 1;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
         }
         .nav-item span,
         .app-frame.ai-composing .nav-item span { color: #817b70 !important; font-size: 0.65rem; font-weight: 800; }
         .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
         .nav-quran-icon { width: 26px !important; height: 26px !important; filter: drop-shadow(0 2px 4px rgba(184, 134, 11, 0.35)); }
         .nav-item.active,
-        .app-frame.ai-composing .nav-item.active { color: var(--gold-dark) !important; }
+        .app-frame.ai-composing .nav-item.active { color: var(--gold-dark) !important; transform: translateY(-4px) scale(1.06); }
         .nav-item.active span,
         .app-frame.ai-composing .nav-item.active span { color: var(--gold-dark) !important; }
         .nav-item.active .nav-quran-icon { transform: scale(1.2); filter: drop-shadow(0 3px 6px rgba(212, 175, 55, 0.65)); }
@@ -235,7 +234,7 @@
             flex: 1; height: 100%; border-radius: 999px;
             border: none; background: transparent; display: flex; flex-direction: column;
             align-items: center; justify-content: center; gap: 3px;
-            color: #5b564e; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+            color: #817b70; font-size: 0.84rem; font-weight: 800; cursor: pointer;
             position: relative;
         }
         .chatsapp-tab:not(:last-child)::after {
@@ -247,7 +246,7 @@
             width: 1px;
             background: #efe0ba;
         }
-        .chatsapp-tab.active { background: #f7e3a8; color: #5c3b08; }
+        .chatsapp-tab.active { background: transparent; color: #8e6726; }
         .chatsapp-badge { display: none !important; }
         .chatsapp-tab svg { width: 22px; height: 22px; }
 
@@ -535,20 +534,57 @@
             padding: 6px !important;
             box-shadow: 0 8px 24px rgba(142, 103, 38, 0.12) !important;
         }
-        .chatsapp-bottom .chatsapp-tab {
+        .chatsapp-bottom .chatsapp-tab,
+        .chatsapp-bottom .chatsapp-tab:hover,
+        .chatsapp-bottom .chatsapp-tab:focus {
             flex: 1 !important;
             height: 100% !important;
             border-radius: 999px !important;
-            color: #5b564e !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            color: #817b70 !important;
+            box-shadow: none !important;
+            transform: translateY(0) scale(1) !important;
             font-size: 0.84rem !important;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease !important;
+            -webkit-tap-highlight-color: transparent;
         }
-        .chatsapp-bottom .chatsapp-tab.active {
-            background: #f7e3a8 !important;
-            color: #5c3b08 !important;
+        .chatsapp-bottom .chatsapp-tab span {
+            color: #817b70 !important;
+            transition: color 0.22s ease !important;
         }
         .chatsapp-bottom .chatsapp-tab svg {
             width: 22px !important;
             height: 22px !important;
+            color: #817b70 !important;
+            transition: transform 0.22s ease, color 0.22s ease !important;
+        }
+        .chatsapp-bottom .chatsapp-tab.active,
+        .chatsapp-bottom .chatsapp-tab.active:hover,
+        .chatsapp-bottom .chatsapp-tab.active:focus {
+            background: transparent !important;
+            background-color: transparent !important;
+            color: #8e6726 !important;
+            box-shadow: none !important;
+            transform: translateY(-4px) scale(1.06) !important;
+        }
+        .chatsapp-bottom .chatsapp-tab.active span,
+        .chatsapp-bottom .chatsapp-tab.active svg {
+            color: #8e6726 !important;
+        }
+        .chatsapp-bottom .chatsapp-tab.active svg {
+            transform: scale(1.14) !important;
+        }
+        .chatsapp-bottom .chatsapp-tab:active,
+        .chatsapp-bottom .chatsapp-tab.active:active {
+            background: transparent !important;
+            background-color: transparent !important;
+            color: #8e6726 !important;
+            transform: translateY(-6px) scale(1.08) !important;
+        }
+        .chatsapp-bottom .chatsapp-tab:active span,
+        .chatsapp-bottom .chatsapp-tab:active svg {
+            color: #8e6726 !important;
         }
         .chatsapp-bottom #caTabChats svg,
         .chatsapp-bottom #caTabCalls svg {

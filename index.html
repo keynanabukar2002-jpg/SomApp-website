@@ -64,7 +64,7 @@
             display: none !important;
         }
 
-        /* Marka Chat Room furan yahay: bottom-nav-ka app-ka ayaa muuqanaya sida 1000101191_2.png */
+        /* Marka Chat Room furan yahay: bottom-nav-ka app-ka ayaa muuqanaya */
         .app-frame.chatsapp-mode.room-open .content-body {
             margin-bottom: 85px;
             overflow: hidden;
@@ -224,7 +224,7 @@
         }
         .chatsapp-tab svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-        /* Chat Room — Sawirka 1000101191_2.png */
+        /* Chat Room */
         .chatsapp-room {
             position: absolute;
             inset: 0;
@@ -434,6 +434,67 @@
         .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
         .tab.active { color: var(--gold-dark); }
         .tab.active::before { content: ""; position: absolute; top: -2px; left: 10%; width: 80%; height: 3px; background: var(--gold); border-radius: 5px; }
+
+        /* Override ugu dambeeya: Search & Message bar hal midab isku jira */
+        .chatsapp-search-box,
+        .chatsapp-search-box:focus-within {
+            height: 48px !important;
+            border-radius: 999px !important;
+            background: #efe5cf !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 0 16px !important;
+        }
+        .chatsapp-search-box input,
+        .chatsapp-search-box input[type="text"],
+        .chatsapp-search-box input:focus {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            height: 100% !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+        }
+        .chatsapp-room-pill,
+        .chatsapp-room-pill:focus-within {
+            flex: 1 1 auto !important;
+            height: 48px !important;
+            border-radius: 999px !important;
+            background: #ffffff !important;
+            border: 1px solid #e7e1d5 !important;
+            box-shadow: 0 2px 8px rgba(142, 103, 38, 0.08) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 0 12px !important;
+        }
+        .chatsapp-room-pill input,
+        .chatsapp-room-pill input[type="text"],
+        .chatsapp-room-pill input:focus {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            height: 100% !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+        }
     </style>
 </head>
 <body>
@@ -588,7 +649,7 @@
                     </button>
                 </div>
 
-                <!-- Chat Room — Sawirka 1000101191_2.png -->
+                <!-- Chat Room -->
                 <div class="chatsapp-room hidden" id="chatsAppRoom">
                     <div class="chatsapp-room-head">
                         <div class="chatsapp-room-left">

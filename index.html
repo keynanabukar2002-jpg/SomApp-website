@@ -87,7 +87,6 @@
             height: 85px;
             background: #fffdf9ed !important;
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 -4px 20px rgba(142, 103, 38, 0.10);
             border-top: 1px solid var(--line) !important;
             display: flex !important;
@@ -125,24 +124,25 @@
         /* ChatsApp UI */
         .chatsapp-shell {
             height: 100dvh;
-            background: #f7f0df;
+            background: #fcf9ee;
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
         }
         .chatsapp-top {
-            padding: 18px 18px 10px;
+            padding: 18px 20px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f7f0df;
+            background: #fcf9ee;
         }
-        .chatsapp-title { font-size: 1.52rem; font-weight: 900; color: #5c4212; letter-spacing: -0.4px; }
+        .chatsapp-title { font-size: 1.9rem; font-weight: 900; color: #5c3b08; letter-spacing: -0.4px; }
+        .chatsapp-title .ca-gold { color: #d49b00; }
         .chatsapp-menu-wrap, .chatsapp-room-menu-wrap { position: relative; }
         .chatsapp-menu-btn {
             width: 34px; height: 34px; border: none; background: transparent;
-            color: #5c4212; font-size: 1.35rem; font-weight: 900; cursor: pointer; border-radius: 50%;
+            color: #5c3b08; font-size: 1.35rem; font-weight: 900; cursor: pointer; border-radius: 50%;
         }
         .chatsapp-menu-dropdown, .chatsapp-room-dropdown {
             position: absolute;
@@ -175,17 +175,30 @@
 
         .chatsapp-search-wrap { padding: 4px 18px 12px; }
         .chatsapp-search-box {
-            height: 48px; border-radius: 999px; background: #efe5cf;
+            height: 52px; border-radius: 999px; background: #fdf7e6;
+            border: 1.5px solid #ebd29b;
             display: flex; align-items: center; gap: 10px; padding: 0 16px;
         }
-        .chatsapp-search-box svg { width: 18px; height: 18px; stroke: #7d6d52; fill: none; stroke-width: 2.2; flex-shrink: 0; }
+        .chatsapp-search-box svg { width: 19px; height: 19px; stroke: #c79616; fill: none; stroke-width: 2.2; flex-shrink: 0; }
         .chatsapp-search-box input {
             flex: 1; border: none; background: transparent; outline: none;
-            color: #2b2214; font-size: 0.92rem; font-weight: 600; margin-top: 0; padding: 0;
+            color: #2b2214; font-size: 0.98rem; font-weight: 600; margin-top: 0; padding: 0;
         }
         .chatsapp-search-box input::placeholder { color: #7d6d52; }
 
-        .chatsapp-list { flex: 1; overflow-y: auto; padding: 6px 0 92px; }
+        .chatsapp-list { flex: 1; overflow-y: auto; padding: 6px 0 110px; }
+        .ca-empty-state {
+            min-height: 58vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .ca-empty-title { font-size: 1.65rem; font-weight: 900; color: #5c3b08; margin-bottom: 8px; }
+        .ca-empty-sub { font-size: 1.02rem; font-weight: 600; color: #6b665e; line-height: 1.4; max-width: 270px; }
+
         .chatsapp-skeleton-row {
             display: flex; align-items: center; gap: 14px; padding: 15px 18px;
             border-bottom: 1px solid #eadec6; cursor: pointer;
@@ -197,35 +210,46 @@
         }
         .chatsapp-skel-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .chatsapp-skel-lines { flex: 1; min-width: 0; }
-        .chatsapp-row-title { font-size: 0.9rem; font-weight: 800; color: #261e12; }
-        .chatsapp-row-sub { font-size: 0.74rem; color: #7d6d52; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chatsapp-row-title { font-size: 0.98rem; font-weight: 800; color: #261e12; }
+        .chatsapp-row-sub { font-size: 0.8rem; color: #7d6d52; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .chatsapp-fab {
-            position: absolute; right: 20px; bottom: 86px; width: 58px; height: 58px;
-            border-radius: 18px; border: none; background: #e8c46a; color: #47320d;
-            box-shadow: 0 10px 24px rgba(142, 103, 38, 0.22);
+            position: absolute; right: 20px; bottom: 108px; width: 66px; height: 66px;
+            border-radius: 22px; border: none; background: #f5d458; color: #4a3508;
+            box-shadow: 0 10px 22px rgba(180, 134, 11, 0.25);
             cursor: pointer; display: grid; place-items: center; z-index: 20;
         }
 
         .chatsapp-bottom {
-            height: 76px; background: #fffdf9ed; border-top: 1px solid var(--line);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            display: flex; align-items: center; justify-content: space-around; padding: 6px 10px 10px;
+            position: relative;
+            margin: 0 14px 14px;
+            height: 76px;
+            background: #fcf8ec;
+            border: 1.5px solid #efe0ba;
+            border-radius: 999px;
+            display: flex; align-items: center; justify-content: space-around;
+            padding: 6px;
+            box-shadow: 0 8px 24px rgba(142, 103, 38, 0.12);
         }
         .chatsapp-tab {
+            flex: 1; height: 100%; border-radius: 999px;
             border: none; background: transparent; display: flex; flex-direction: column;
-            align-items: center; gap: 3px; color: #5c4212; font-size: 0.7rem; font-weight: 800; cursor: pointer;
+            align-items: center; justify-content: center; gap: 3px;
+            color: #5b564e; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+            position: relative;
         }
-        .chatsapp-tab-pill {
-            padding: 5px 22px; border-radius: 999px; display: flex;
-            align-items: center; justify-content: center; position: relative;
+        .chatsapp-tab:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 22%;
+            height: 56%;
+            width: 1px;
+            background: #efe0ba;
         }
-        .chatsapp-tab.active .chatsapp-tab-pill { background: #ebd29b; color: #5c4212; }
-        .chatsapp-badge {
-            position: absolute; top: -2px; right: 10px; background: #7a5617; color: #fff8e8;
-            font-size: 0.65rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
-        }
-        .chatsapp-tab svg { width: 23px; height: 23px; }
+        .chatsapp-tab.active { background: #f7e3a8; color: #5c3b08; }
+        .chatsapp-badge { display: none !important; }
+        .chatsapp-tab svg { width: 22px; height: 22px; }
 
         /* Chat Room */
         .chatsapp-room {
@@ -251,7 +275,7 @@
             border: 1px solid #e3c77e; display: grid; place-items: center; font-weight: 900; color: #6f4b12; overflow: hidden; flex-shrink: 0;
         }
         .chatsapp-room-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .chatsapp-room-title { font-size: 1rem; font-weight: 800; color: #5c4212; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chatsapp-room-title { font-size: 1.05rem; font-weight: 800; color: #5c4212; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .chatsapp-room-actions { display: flex; align-items: center; gap: 6px; }
         .chatsapp-room-icon-btn {
             width: 36px; height: 36px; border: none; background: transparent;
@@ -271,7 +295,7 @@
         }
         .chatsapp-pill-btn { width: 30px; height: 30px; border: none; background: transparent; color: #6f6a60; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
         .chatsapp-pill-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-        .chatsapp-room-pill input { flex: 1; border: none; background: transparent; outline: none; margin-top: 0; padding: 0; font-size: 0.92rem; font-weight: 500; color: #2b2214; }
+        .chatsapp-room-pill input { flex: 1; border: none; background: transparent; outline: none; margin-top: 0; padding: 0; font-size: 0.96rem; font-weight: 500; color: #2b2214; }
         .chatsapp-room-pill input::placeholder { color: #7c766b; }
         .chatsapp-mic-btn {
             width: 50px; height: 50px; border-radius: 50%; border: none; background: #e5c685;
@@ -438,13 +462,13 @@
         .tab.active { color: var(--gold-dark); }
         .tab.active::before { content: ""; position: absolute; top: -2px; left: 10%; width: 80%; height: 3px; background: var(--gold); border-radius: 5px; }
 
-        /* Override ugu dambeeya: Search, Message, Navs & ChatsApp text */
+        /* Override ugu dambeeya: Search, Message, & ChatsApp capsule nav */
         .chatsapp-search-box,
         .chatsapp-search-box:focus-within {
-            height: 48px !important;
+            height: 52px !important;
             border-radius: 999px !important;
-            background: #efe5cf !important;
-            border: none !important;
+            background: #fdf7e6 !important;
+            border: 1.5px solid #ebd29b !important;
             box-shadow: none !important;
             display: flex !important;
             align-items: center !important;
@@ -498,71 +522,33 @@
             appearance: none !important;
             -webkit-appearance: none !important;
         }
-
-        /* Isku-waafajinta background-ka labada navigation bar */
-        .bottom-nav,
-        .app-frame.chatsapp-mode.room-open .bottom-nav,
-        .app-frame.ai-composing .bottom-nav,
         .chatsapp-bottom {
-            background: #fffdf9ed !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            border-top: 1px solid var(--line) !important;
-            box-shadow: 0 -4px 20px rgba(142, 103, 38, 0.10) !important;
-        }
-        .chatsapp-bottom {
+            position: relative !important;
+            margin: 0 14px 14px !important;
             height: 76px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-around !important;
-            padding: 6px 10px 10px !important;
-        }
-
-        /* Qoraalka ChatsApp: iftiin caddaan-cream ah + cabbir wax yar la yareeyay */
-        .chatsapp-shell .chatsapp-title {
-            font-size: 1.52rem !important;
-            color: #fffdf5 !important;
-            text-shadow: 0 1px 6px rgba(23, 23, 23, 0.22) !important;
-        }
-        .chatsapp-shell .chatsapp-menu-btn {
-            color: #fffdf5 !important;
-        }
-        .chatsapp-shell .chatsapp-row-title {
-            font-size: 0.9rem !important;
-            color: #fffdf5 !important;
-        }
-        .chatsapp-shell .chatsapp-row-sub {
-            font-size: 0.74rem !important;
-            color: #f3ead4 !important;
-        }
-        .chatsapp-bottom .chatsapp-tab {
-            font-size: 0.7rem !important;
-            color: #f8eed6 !important;
-            text-shadow: 0 1px 2px rgba(92, 66, 18, 0.35) !important;
-        }
-        .chatsapp-bottom .chatsapp-tab span {
-            font-size: 0.68rem !important;
-            color: #f8eed6 !important;
-        }
-        .chatsapp-bottom .chatsapp-tab.active,
-        .chatsapp-bottom .chatsapp-tab.active span {
-            color: #fff6dc !important;
-        }
-        .chatsapp-bottom .chatsapp-tab-pill {
-            padding: 5px 22px !important;
+            background: #fcf8ec !important;
+            border: 1.5px solid #efe0ba !important;
             border-radius: 999px !important;
             display: flex !important;
             align-items: center !important;
-            justify-content: center !important;
-            position: relative !important;
+            justify-content: space-around !important;
+            padding: 6px !important;
+            box-shadow: 0 8px 24px rgba(142, 103, 38, 0.12) !important;
         }
-        .chatsapp-bottom .chatsapp-tab.active .chatsapp-tab-pill {
-            background: #ebd29b !important;
-            color: #5c4212 !important;
+        .chatsapp-bottom .chatsapp-tab {
+            flex: 1 !important;
+            height: 100% !important;
+            border-radius: 999px !important;
+            color: #5b564e !important;
+            font-size: 0.84rem !important;
+        }
+        .chatsapp-bottom .chatsapp-tab.active {
+            background: #f7e3a8 !important;
+            color: #5c3b08 !important;
         }
         .chatsapp-bottom .chatsapp-tab svg {
-            width: 23px !important;
-            height: 23px !important;
+            width: 22px !important;
+            height: 22px !important;
         }
         .chatsapp-bottom #caTabChats svg,
         .chatsapp-bottom #caTabCalls svg {
@@ -573,29 +559,17 @@
             fill: none !important;
             stroke: currentColor !important;
         }
-        .chatsapp-bottom .chatsapp-badge {
-            position: absolute !important;
-            top: -2px !important;
-            right: 10px !important;
-            background: #7a5617 !important;
-            color: #fff8e8 !important;
-            font-size: 0.65rem !important;
-            font-weight: 900 !important;
-            padding: 1px 5px !important;
-            border-radius: 999px !important;
-            border: none !important;
-        }
         .chatsapp-fab {
             position: absolute !important;
             right: 20px !important;
-            bottom: 86px !important;
-            width: 58px !important;
-            height: 58px !important;
-            border-radius: 18px !important;
-            background: #e8c46a !important;
-            color: #47320d !important;
+            bottom: 108px !important;
+            width: 66px !important;
+            height: 66px !important;
+            border-radius: 22px !important;
+            background: #f5d458 !important;
+            color: #4a3508 !important;
             border: none !important;
-            box-shadow: 0 10px 24px rgba(142, 103, 38, 0.22) !important;
+            box-shadow: 0 10px 22px rgba(180, 134, 11, 0.25) !important;
             display: grid !important;
             place-items: center !important;
         }
@@ -706,7 +680,7 @@
         <div id="tabChat" class="tab-content hidden" style="padding: 0;">
             <div class="chatsapp-shell">
                 <div class="chatsapp-top">
-                    <div class="chatsapp-title" id="chatsAppTitle">ChatsApp</div>
+                    <div class="chatsapp-title" id="chatsAppTitle"><span>Chats</span><span class="ca-gold">App</span></div>
                     <div class="chatsapp-menu-wrap" onclick="event.stopPropagation()">
                         <button type="button" class="chatsapp-menu-btn" onclick="toggleChatsAppMenu(event)" title="Options">⋮</button>
                         <div class="chatsapp-menu-dropdown hidden" id="chatsAppMenu">
@@ -730,40 +704,33 @@
                 <div class="chatsapp-list" id="chatsAppList"></div>
 
                 <button type="button" class="chatsapp-fab" onclick="createNewChatPrompt()" title="Add Chat" aria-label="Add Chat">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
                 </button>
 
                 <div class="chatsapp-bottom">
                     <button type="button" class="chatsapp-tab active" id="caTabChats" onclick="setChatsAppTab('chats')">
-                        <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.4L5 20.6V17H6a2 2 0 0 1-2-2V5zm3 3.5v1.8h10V8.5H7zm0 3.7v1.8h6.5v-1.8H7z"/>
-                            </svg>
-                            <span class="chatsapp-badge" id="caUnreadBadge">3</span>
-                        </div>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.4L5 20.6V17H6a2 2 0 0 1-2-2V5zm3 3.5v1.8h10V8.5H7zm0 3.7v1.8h6.5v-1.8H7z"/>
+                        </svg>
                         <span>Chats</span>
                     </button>
                     <button type="button" class="chatsapp-tab" id="caTabStatus" onclick="setChatsAppTab('status')">
-                        <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-                                <path d="M12 3.2a8.8 8.8 0 0 1 7.6 4.4"/>
-                                <path d="M20.7 11.4a8.8 8.8 0 0 1-5.5 8.8"/>
-                                <path d="M11.3 20.8a8.8 8.8 0 0 1-7.6-7.2"/>
-                                <path d="M3.5 9.6A8.8 8.8 0 0 1 9 3.6"/>
-                                <circle cx="12" cy="12" r="4.3" stroke-width="2.1"/>
-                                <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
-                            </svg>
-                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                            <path d="M12 3.2a8.8 8.8 0 0 1 7.6 4.4"/>
+                            <path d="M20.7 11.4a8.8 8.8 0 0 1-5.5 8.8"/>
+                            <path d="M11.3 20.8a8.8 8.8 0 0 1-7.6-7.2"/>
+                            <path d="M3.5 9.6A8.8 8.8 0 0 1 9 3.6"/>
+                            <circle cx="12" cy="12" r="4.2" stroke-width="2"/>
+                            <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+                        </svg>
                         <span>Status</span>
                     </button>
                     <button type="button" class="chatsapp-tab" id="caTabCalls" onclick="setChatsAppTab('calls')">
-                        <div class="chatsapp-tab-pill">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1L6.6 10.8z"/>
-                            </svg>
-                        </div>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1L6.6 10.8z"/>
+                        </svg>
                         <span>Calls</span>
                     </button>
                 </div>
@@ -949,11 +916,7 @@
     let aiMode = 'Chat', hasAiMessages = false, isAiPinned = false, aiChatTitle = 'KNN';
     let activeChatsAppTab = 'chats', activeChatId = null;
 
-    let chatsAppData = [
-        { id: 'c1', name: '+252 61 6336134', username: '@somalia', avatar: '', lastMsg: '', unread: 1, messages: [] },
-        { id: 'c2', name: 'KNN Support', username: '@knnsupport', avatar: '', lastMsg: '', unread: 1, messages: [] },
-        { id: 'c3', name: 'Polygon Group', username: '@polygongroup', avatar: '', lastMsg: '', unread: 1, messages: [] }
-    ];
+    let chatsAppData = [];
 
     const quranSurahs = [
         {name: "الفاتحة", ayahs: 6}, {name: "البقرة", ayahs: 286}, {name: "آل عمران", ayahs: 200}, {name: "النساء", ayahs: 176}, {name: "المائدة", ayahs: 120},
@@ -999,7 +962,12 @@
         document.getElementById('caTabChats')?.classList.toggle('active', tab === 'chats');
         document.getElementById('caTabStatus')?.classList.toggle('active', tab === 'status');
         document.getElementById('caTabCalls')?.classList.toggle('active', tab === 'calls');
-        document.getElementById('chatsAppTitle').textContent = tab === 'chats' ? 'ChatsApp' : (tab === 'status' ? 'Status' : 'Calls');
+        const titleEl = document.getElementById('chatsAppTitle');
+        if (titleEl) {
+            titleEl.innerHTML = tab === 'chats'
+                ? '<span>Chats</span><span class="ca-gold">App</span>'
+                : (tab === 'status' ? 'Status' : 'Calls');
+        }
         renderChatsAppList();
     }
 
@@ -1008,23 +976,21 @@
         if (!list) return;
         const q = (document.getElementById('chatsAppSearch')?.value || '').trim().toLowerCase();
 
-        if (!q && activeChatsAppTab === 'chats') {
-            list.innerHTML = '';
-        } else if (activeChatsAppTab === 'status') {
+        if (activeChatsAppTab === 'status') {
             list.innerHTML = `<div class="chatsapp-skeleton-row"><div class="chatsapp-skel-avatar">+</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">My status</div><div class="chatsapp-row-sub">Tap to add status update</div></div></div>`;
         } else if (activeChatsAppTab === 'calls') {
             list.innerHTML = `<div class="chatsapp-skeleton-row"><div class="chatsapp-skel-avatar">📞</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">No recent calls</div><div class="chatsapp-row-sub">Tap + to start a call</div></div></div>`;
         } else {
-            const filtered = chatsAppData.filter(c => (c.name || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
-            list.innerHTML = filtered.map(c => {
-                const avatarHtml = c.avatar ? `<img src="${c.avatar}" alt="${c.name}">` : (c.name || '+').charAt(0).toUpperCase();
-                return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${avatarHtml}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${c.lastMsg || 'Tap to open chat'}</div></div></div>`;
-            }).join('');
+            const filtered = chatsAppData.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.lastMsg || '').toLowerCase().includes(q));
+            if (!filtered.length) {
+                list.innerHTML = `<div class="ca-empty-state" id="caEmptyState"><div class="ca-empty-title">No Chats Yet</div><div class="ca-empty-sub">Start a new chat to connect with friends and family.</div></div>`;
+            } else {
+                list.innerHTML = filtered.map(c => {
+                    const avatarHtml = c.avatar ? `<img src="${c.avatar}" alt="${c.name}">` : (c.name || '+').charAt(0).toUpperCase();
+                    return `<div class="chatsapp-skeleton-row" onclick="openChatRoom('${c.id}')"><div class="chatsapp-skel-avatar">${avatarHtml}</div><div class="chatsapp-skel-lines"><div class="chatsapp-row-title">${c.name}</div><div class="chatsapp-row-sub">${c.lastMsg || 'Tap to open chat'}</div></div></div>`;
+                }).join('');
+            }
         }
-
-        const totalUnread = chatsAppData.reduce((sum, c) => sum + (c.unread || 0), 0);
-        const badge = document.getElementById('caUnreadBadge');
-        if (badge) { badge.textContent = totalUnread; badge.style.display = totalUnread > 0 ? 'inline-block' : 'none'; }
     }
 
     function createNewChatPrompt() {
@@ -1032,8 +998,8 @@
         if (!name || !name.trim()) return;
         const id = 'c_' + Date.now();
         chatsAppData.unshift({ id, name: name.trim(), username: '', avatar: '', lastMsg: '', unread: 0, messages: [] });
-        document.getElementById('chatsAppSearch').value = name.trim();
-        renderChatsAppList();
+        document.getElementById('chatsAppSearch').value = '';
+        setChatsAppTab('chats');
         openChatRoom(id);
     }
 
